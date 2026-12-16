@@ -609,6 +609,51 @@ html{background:#060918}
 @media (max-height:860px) and (min-width:761px){.pgrid{margin-top:10px;gap:22px}.stack .d{height:26px}.stack .lv i{line-height:26px}.ppts{margin-top:10px}.ppts span{font-size:12px}}
 @media (max-width:760px){.pgrid{grid-template-columns:1fr}.ppts{grid-template-columns:1fr}}
 .ppts li{align-items:flex-start;text-align:left}
+.ehero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ehero div{display:flex;flex-direction:column;gap:2px}
+.ehero b{font:300 clamp(30px,3vw,44px)/1.1 "Inter Tight",Inter,system-ui,sans-serif;color:var(--warm);padding-bottom:.06em}
+.ehero span{font-size:13px;color:var(--mute);line-height:1.35}
+.ebars{margin-top:18px;display:flex;flex-direction:column;gap:7px}
+.ebars h5{margin:0 0 4px;font-size:13px;font-weight:500;color:var(--ink)}
+.eb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.2em;gap:10px;align-items:center;font-size:13px}
+.eb span{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eb i{height:10px;border-radius:6px;background:rgba(255,255,255,.07);overflow:hidden}
+.eb s{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--cy),var(--lav))}
+.eb b{font-weight:600;text-align:right}
+.etake{margin:14px 0 0;padding-top:10px;border-top:1px solid rgba(243,200,150,.35);font-size:15px}.etake b{color:#f3c896;font-weight:500}
+.equip .pgrid{grid-template-columns:minmax(0,6fr) minmax(0,8fr)}
+.equip.go .ehero div,.equip.go .eb{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.equip.go .eb s{animation:grow 1s cubic-bezier(.2,.8,.2,1) .3s both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-height:860px) and (min-width:761px){.ebars{margin-top:12px;gap:5px}}
+@media (max-width:760px){.ehero{grid-template-columns:1fr 1fr 1fr}}
+.equip .ehero{margin-top:10px;grid-template-columns:repeat(3,max-content);gap:42px}
+.equip .ehero b{font-size:clamp(26px,2.4vw,36px)}
+.egal{margin-top:16px;display:grid;grid-template-columns:1.45fr 1.05fr .75fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(230px,calc(100vh - 520px),560px)}
+.egal figure{position:relative;margin:0;background:#f4f1ec;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px 6px 26px}
+.egal img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.egal figcaption{position:absolute;left:8px;right:8px;bottom:5px;font-size:12px;color:#1b2140;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.egal .t1{grid-row:1/3;grid-column:1}.egal .t2{grid-column:2;grid-row:1}.egal .t3{grid-column:2;grid-row:2}.egal .t4{grid-column:3;grid-row:1}.egal .t5{grid-column:3;grid-row:2}
+.equip.go .egal figure{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.equip.go .egal figure:nth-child(n+2){animation-delay:.12s}.equip.go .egal figure:nth-child(n+4){animation-delay:.24s}
+.cflow{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:c}
+.cflow li{position:relative;display:flex;flex-direction:column;gap:6px;padding:18px 16px 18px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--edge);text-align:left;align-items:flex-start}
+.cflow li:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:22px;color:#f3c896;font-size:16px}
+.cflow i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(243,200,150,.18);color:#f3c896;font-size:13px;font-weight:600}
+.cflow b{font-size:18px;font-weight:500;line-height:1.2}.cflow span{font-size:14px;color:var(--mute);line-height:1.4}
+.cwhy{margin-top:22px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cwhy div{padding-top:12px;border-top:1px solid rgba(243,200,150,.35);display:flex;flex-direction:column;gap:4px}
+.cwhy b{font-size:16px;font-weight:500}.cwhy span{font-size:14px;color:var(--mute)}
+.cuts.go .cflow li{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}.cuts.go .cflow li:nth-child(2){animation-delay:.1s}.cuts.go .cflow li:nth-child(3){animation-delay:.2s}.cuts.go .cflow li:nth-child(4){animation-delay:.3s}.cuts.go .cflow li:nth-child(5){animation-delay:.4s}
+.cuts.go .cwhy{animation:rise .7s ease .6s both}
+@media (max-height:860px) and (min-width:761px){.cflow{margin-top:16px}.cflow li{padding:14px 14px}.cwhy{margin-top:14px}}
+@media (max-width:760px){.egal{grid-template-columns:1fr;grid-template-rows:none;height:auto}.egal figure{grid-row:auto!important;grid-column:auto!important}.cflow,.cwhy{grid-template-columns:1fr}.cflow li::after{display:none}.equip .ehero{grid-template-columns:1fr 1fr 1fr;gap:12px}}
+.cstats{margin-top:12px;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:24px!important}
+.cuts .cflow{margin-top:18px}
+.cchk{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cchk span{font-size:13px;padding:6px 12px;border-radius:999px;background:rgba(127,216,230,.1);border:1px solid rgba(127,216,230,.3)}
+.cchk .ck{background:none;border:0;padding:6px 4px 6px 0;color:var(--mute)}
+@media (max-height:860px) and (min-width:761px){.cuts .cflow{margin-top:12px}.cchk{margin-top:10px}.cuts .etake{margin-top:10px}.cflow b{font-size:16px}.cflow span{font-size:13px}}
+.journey .cflow li i{margin:0;width:28px;height:28px;border:0;background:rgba(243,200,150,.18);box-shadow:none}
 
 </style>
 </head>
@@ -707,9 +752,13 @@ html{background:#060918}
 
 <section class="journey" id="journey" hidden aria-label="Case study"><button class="x" id="journeyX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
 
-<section class="journey plans" id="plans" hidden aria-label="Case study"><button class="x" id="plansX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
 
-<section class="qrov" id="qrov" hidden aria-label="Follow on your phone">
+
+<section class="journey plans equip" id="equip" hidden aria-label="Case study"><button class="x" id="equipX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
+
+<section class="journey plans cuts" id="cuts" hidden aria-label="Case study"><button class="x" id="cutsX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
+
+<section class="journey plans" id="plans" hidden aria-label="Case study"><button class="x" id="plansX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section><section class="qrov" id="qrov" hidden aria-label="Follow on your phone">
   <div class="qrcard">
     <p class="pk">Follow along on your phone</p>
     <h2>Scan to follow each slide</h2>
@@ -4541,7 +4590,7 @@ const TOUR = [
   nodeStep("l0-chal", P3), nodeStep("l1-ch", P3), chainStep("ch-resil", P3),
   {k: "future", part: P4, t: "Now we switch to the future", s: "How the hospital itself is being reimagined, and how we will design, build and operate it."},
   nodeStep("l2", P4), ...L2.branches.map(b => nodeStep(b.id, P4)), chainStep("ch-robot", P4),
-  nodeStep("l3", P4), ...L3.branches.flatMap(b => [nodeStep(b.id, P4), ...b.subs.filter(s => s.case).flatMap(s => [nodeStep(s.id, P4), {k: "journey", part: P4, t: "Case study", s: "A full model of every trade. Next: systems and assets linked."}, {k: "plans", part: P4, t: "How the case study is planned", s: "One repeatable floor plate, ICU beside telemetry, and shell floors for growth."}])]), chainStep("ch-ai", P4), chainStep("ch-carbon", P4),
+  nodeStep("l3", P4), ...L3.branches.flatMap(b => [nodeStep(b.id, P4), ...b.subs.filter(s => s.case).flatMap(s => [nodeStep(s.id, P4), {k: "journey", part: P4, t: "Case study", s: "A full model of every trade. Next: systems and assets linked."}, {k: "plans", part: P4, t: "How the case study is planned", s: "One repeatable floor plate, ICU beside telemetry, and shell floors for growth."}, {k: "equip", part: P4, t: "the case study: equipment coordination", s: "Patient rooms, headwalls, imaging and nourishment rooms, equipment placed and tagged."}, {k: "cuts", part: P4, t: "From cut sheet to model", s: "Every cut sheet checked against the equipment schedule, then placed and serviced in the model."}])]), chainStep("ch-ai", P4), chainStep("ch-carbon", P4),
   {k: "vision", part: "Hospital 2035", t: "From a static building…", s: "Designed for a fixed brief; data trapped in drawings.", v: "then"},
   {k: "vision", part: "Hospital 2035", t: "…to an intelligent healthcare ecosystem", s: "Hospital, home, community and digital twin share one data thread.", v: "now"},
   {k: "vision", part: "Hospital 2035", t: "How the hospital evolves", s: "Building → connected building → intelligent ecosystem.", v: "evo"},
@@ -4561,6 +4610,8 @@ function tourGo(i) {
   if (st.k !== "vision") closeVision();
   if (st.k === "journey") { cap.hidden = false; showJourney(); } else hideJourney();
   if (st.k === "plans") { cap.hidden = false; showPlans(); } else hidePlans();
+  if (st.k === "equip") { cap.hidden = false; showPlans("equip"); } else hidePlans("equip");
+  if (st.k === "cuts") { cap.hidden = false; showPlans("cuts"); } else hidePlans("cuts");
   if (st.k === "home") { cap.hidden = false; home(); }
   if (st.k === "node") { cap.hidden = false; go(st.id); }
   if (st.k === "chain") { cap.hidden = false; showChain(st.id); }
@@ -4573,7 +4624,7 @@ function startTour() { hideIntro(); document.body.classList.add("touring"); cap.
   const popped = openNotes();
   if (popped) { const r = document.documentElement, f = r.requestFullscreen || r.webkitRequestFullscreen; let ok = false; try { const pr = f && f.call(r); ok = !!pr; if (pr && pr.catch) pr.catch(() => toast("Speaker notes opened in a separate window. Move it to your own screen, then click Full screen or press Shift+F.")); } catch (e) {} if (!ok) toast("Speaker notes opened in a separate window. Move it to your own screen, then click Full screen or press Shift+F."); }
   else enterFs(); }
-function endTour() { S.tour = -1; tourPrev = -1; hideJourney(); hidePlans(); cap.hidden = true; document.body.classList.remove("touring"); $("#dock").hidden = true; exitFs(); renderNotes(); }
+function endTour() { S.tour = -1; tourPrev = -1; hideJourney(); hidePlans(); hidePlans("equip"); hidePlans("cuts"); cap.hidden = true; document.body.classList.remove("touring"); $("#dock").hidden = true; exitFs(); renderNotes(); }
 
 /* ---------- full screen ---------- */
 const toast = msg => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 5200); };
@@ -4590,7 +4641,7 @@ $("#fsBtn").onclick = () => fsEl() ? exitFs() : enterFs();
 
 /* ---------- speaker notes (separate window, with in-page fallback) ---------- */
 let nw = null, t0 = Date.now();
-const noteKey = st => st.k === "journey" ? "journey" : st.k === "plans" ? "plans" : st.k === "home" ? "home" : st.k === "future" ? "future" : st.k === "vision" ? "v-" + st.v : st.id;
+const noteKey = st => st.k === "journey" ? "journey" : st.k === "plans" ? "plans" : st.k === "equip" ? "equip" : st.k === "cuts" ? "cuts" : st.k === "home" ? "home" : st.k === "future" ? "future" : st.k === "vision" ? "v-" + st.v : st.id;
 const notesHTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Speaker notes · The future of hospital planning</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 body{margin:0;background:#080c22;color:#f6f1ea;font:18px/1.55 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
 header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -4825,13 +4876,15 @@ function showJourney() {
       const step = now => { const t = Math.max(0, Math.min(1, (now - t0) / 800)), v = Math.round(to * (1 - (1 - t) ** 4)); b.textContent = pre + v.toLocaleString("en-US"); if (t < 1) requestAnimationFrame(step); };
       b.textContent = pre + "0"; requestAnimationFrame(step); }); }
 }
-function hideJourney() { const j = $("#journey"); if (j && !j.hidden) { j.hidden = true; if (!$("#plans") || $("#plans").hidden) document.body.classList.remove("jy"); } }
-function showPlans() {
+function hideJourney() { const j = $("#journey"); if (j && !j.hidden) { j.hidden = true; if ([...document.querySelectorAll(".plans")].every(x => x.hidden)) document.body.classList.remove("jy"); } }
+function showPlans(id = "plans") {
   hideIntro(); closeVision(); S.chain = null; closePanel();
-  const p = $("#plans"); if (!p) return; const was = !p.hidden; p.hidden = false; document.body.classList.add("jy");
+  const p = $("#" + id); if (!p) return; const was = !p.hidden; p.hidden = false; document.body.classList.add("jy");
   if (!was && !reduce) { p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); }
 }
-function hidePlans() { const p = $("#plans"); if (p && !p.hidden) { p.hidden = true; if ($("#journey").hidden) document.body.classList.remove("jy"); } }
+function hidePlans(id = "plans") { const p = $("#" + id); if (p && !p.hidden) { p.hidden = true; if ($("#journey").hidden && [...document.querySelectorAll(".plans")].every(x => x.hidden)) document.body.classList.remove("jy"); } }
+if ($("#equipX")) $("#equipX").onclick = () => hidePlans("equip");
+if ($("#cutsX")) $("#cutsX").onclick = () => hidePlans("cuts");
 if ($("#plansX")) $("#plansX").onclick = () => hidePlans();
 $("#journeyX").onclick = () => { hideJourney(); if (S.tour < 0) { S.sel = null; draw(); } };
 
@@ -4863,7 +4916,7 @@ const cardFor = st => {
   const head = (k, t, s) => `<p class="pk">${esc(k)}</p><h2>${esc(t)}</h2>${s ? `<p class="lead">${esc(s)}</p>` : ""}`;
   if (st.k === "node") { const n = N[st.id]; return n.type === "hub" ? hubHTML(n.data) : n.type === "branch" ? branchHTML(n.data) : subHTML(n.data); }
   if (st.k === "chain") return chainHTML(CHAINS.find(c => c.id === st.id));
-  if (st.k === "plans") { const j = $("#plans"); if (!j) return head(st.part, st.t); const c = j.cloneNode(true); c.querySelectorAll(".x").forEach(x => x.remove()); return `<section class="journey plans phj">${c.innerHTML}</section>`; }
+  if (st.k === "plans" || st.k === "equip" || st.k === "cuts") { const j = $("#" + st.k); if (!j) return head(st.part, st.t); const c = j.cloneNode(true); c.querySelectorAll(".x").forEach(x => x.remove()); return `<section class="journey plans phj">${c.innerHTML}</section>`; }
   if (st.k === "journey") { const j = $("#journey").cloneNode(true); j.querySelectorAll(".x").forEach(x => x.remove()); j.querySelectorAll("[data-n]").forEach(b => b.removeAttribute("data-n")); return `<section class="journey phj">${j.innerHTML}</section>`; }
   if (st.k === "vision") {
     if (st.v === "evo") return head(st.part, st.t) + `<div class="evo">${$("#evo").innerHTML}</div>`;
