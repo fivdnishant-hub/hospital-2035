@@ -4733,7 +4733,7 @@ const phRender = () => {
 };
 const setPhone = on => { phoneOn = on; $("#phone").hidden = !on; document.body.classList.toggle("phoneon", on); if (on) phRender(); };
 const PUBLIC_PAGE = typeof RELAY_CFG !== "undefined" && RELAY_CFG && RELAY_CFG.public;
-if (PUBLIC_PAGE || matchMedia("(max-width: 760px)").matches || /[?&]phone/.test(location.search)) setPhone(true);
+if (PUBLIC_PAGE || /[?&]phone/.test(location.search)) setPhone(true);
 
 // live sync through the artifact's room: the presenter's slide reaches every phone that has the page open
 let room = null;
