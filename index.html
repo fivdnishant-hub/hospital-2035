@@ -581,6 +581,34 @@ body.phoneon>*:not(.phone):not(#fx){display:none!important}
 .qrstat{margin:10px 0 0;font-size:15px;color:var(--mute)}.qrstat.on{color:var(--cy)}.qrstat.off{color:#ffb3a8}
 .lin .ring,.lin .core{stroke:#f3c98f} .lin .core{fill:#f3c98f}
 html{background:#060918}
+.plans{padding-bottom:22px}
+.pgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:28px;margin-top:18px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:5px}
+.stack .lv{display:flex;gap:5px;align-items:stretch}
+.stack .lv i{flex:none;width:30px;font:500 13px/30px Inter,system-ui,sans-serif;font-style:normal;color:var(--mute);text-align:right;padding-right:6px}
+.stack .d{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:6px;height:30px;padding:0 10px;border-radius:8px;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1px solid transparent}
+.stack .d b{font-weight:600;font-size:14px}
+.stack .ip{background:rgba(184,169,255,.22);border-color:rgba(184,169,255,.35)}
+.stack .ip.on{background:rgba(184,169,255,.45);border-color:#d4caff;box-shadow:0 0 18px rgba(184,169,255,.35)}
+.stack .cc{background:rgba(127,216,230,.3);border-color:rgba(127,216,230,.5)}
+.stack .wm{background:rgba(243,200,150,.25);border-color:rgba(243,200,150,.45)}
+.stack .pr{background:rgba(159,180,255,.16);border-color:rgba(159,180,255,.3)}
+.stack .sp{background:rgba(255,255,255,.08);border-color:var(--edge)}
+.stack .shell{background:transparent;border:1px dashed rgba(255,255,255,.25);color:var(--mute)}
+.pkey{margin:8px 0 0 36px;font-size:12px;color:var(--dim)}
+.pplan{margin:0}
+.pimg{background:#f4f1ec;border-radius:14px;padding:8px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.pimg img{display:block;width:100%;height:auto;border-radius:8px}
+.pplan figcaption{margin-top:10px;font-size:14px;color:var(--mute)}.pplan figcaption b{color:var(--ink);font-weight:500}
+.ppts{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ppts li{display:flex;flex-direction:column;gap:3px;padding-top:10px;border-top:1px solid rgba(243,200,150,.35)}
+.ppts b{font-weight:500;font-size:15px;line-height:1.25}.ppts span{font-size:13px;color:var(--mute);line-height:1.4}
+.plans.go .stack .lv{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.plans.go .stack .lv:nth-child(n+5){animation-delay:.12s}.plans.go .stack .lv:nth-child(n+7){animation-delay:.24s}
+.plans.go .pplan{animation:rise .7s cubic-bezier(.2,.8,.2,1) .2s both}
+@media (max-height:860px) and (min-width:761px){.pgrid{margin-top:10px;gap:22px}.stack .d{height:26px}.stack .lv i{line-height:26px}.ppts{margin-top:10px}.ppts span{font-size:12px}}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}.ppts{grid-template-columns:1fr}}
+.ppts li{align-items:flex-start;text-align:left}
 
 </style>
 </head>
@@ -678,6 +706,8 @@ html{background:#060918}
 </div>
 
 <section class="journey" id="journey" hidden aria-label="Case study"><button class="x" id="journeyX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
+
+<section class="journey plans" id="plans" hidden aria-label="Case study"><button class="x" id="plansX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
 
 <section class="qrov" id="qrov" hidden aria-label="Follow on your phone">
   <div class="qrcard">
@@ -4511,7 +4541,7 @@ const TOUR = [
   nodeStep("l0-chal", P3), nodeStep("l1-ch", P3), chainStep("ch-resil", P3),
   {k: "future", part: P4, t: "Now we switch to the future", s: "How the hospital itself is being reimagined, and how we will design, build and operate it."},
   nodeStep("l2", P4), ...L2.branches.map(b => nodeStep(b.id, P4)), chainStep("ch-robot", P4),
-  nodeStep("l3", P4), ...L3.branches.flatMap(b => [nodeStep(b.id, P4), ...b.subs.filter(s => s.case).flatMap(s => [nodeStep(s.id, P4), {k: "journey", part: P4, t: "Case study", s: "A full model of every trade. Next: systems and assets linked."}])]), chainStep("ch-ai", P4), chainStep("ch-carbon", P4),
+  nodeStep("l3", P4), ...L3.branches.flatMap(b => [nodeStep(b.id, P4), ...b.subs.filter(s => s.case).flatMap(s => [nodeStep(s.id, P4), {k: "journey", part: P4, t: "Case study", s: "A full model of every trade. Next: systems and assets linked."}, {k: "plans", part: P4, t: "How the case study is planned", s: "One repeatable floor plate, ICU beside telemetry, and shell floors for growth."}])]), chainStep("ch-ai", P4), chainStep("ch-carbon", P4),
   {k: "vision", part: "Hospital 2035", t: "From a static building…", s: "Designed for a fixed brief; data trapped in drawings.", v: "then"},
   {k: "vision", part: "Hospital 2035", t: "…to an intelligent healthcare ecosystem", s: "Hospital, home, community and digital twin share one data thread.", v: "now"},
   {k: "vision", part: "Hospital 2035", t: "How the hospital evolves", s: "Building → connected building → intelligent ecosystem.", v: "evo"},
@@ -4530,6 +4560,7 @@ function tourGo(i) {
   $("#prev").disabled = i === 0; $("#next").setAttribute("aria-label", i === TOUR.length - 1 ? "Finish" : "Next step");
   if (st.k !== "vision") closeVision();
   if (st.k === "journey") { cap.hidden = false; showJourney(); } else hideJourney();
+  if (st.k === "plans") { cap.hidden = false; showPlans(); } else hidePlans();
   if (st.k === "home") { cap.hidden = false; home(); }
   if (st.k === "node") { cap.hidden = false; go(st.id); }
   if (st.k === "chain") { cap.hidden = false; showChain(st.id); }
@@ -4542,7 +4573,7 @@ function startTour() { hideIntro(); document.body.classList.add("touring"); cap.
   const popped = openNotes();
   if (popped) { const r = document.documentElement, f = r.requestFullscreen || r.webkitRequestFullscreen; let ok = false; try { const pr = f && f.call(r); ok = !!pr; if (pr && pr.catch) pr.catch(() => toast("Speaker notes opened in a separate window. Move it to your own screen, then click Full screen or press Shift+F.")); } catch (e) {} if (!ok) toast("Speaker notes opened in a separate window. Move it to your own screen, then click Full screen or press Shift+F."); }
   else enterFs(); }
-function endTour() { S.tour = -1; tourPrev = -1; hideJourney(); cap.hidden = true; document.body.classList.remove("touring"); $("#dock").hidden = true; exitFs(); renderNotes(); }
+function endTour() { S.tour = -1; tourPrev = -1; hideJourney(); hidePlans(); cap.hidden = true; document.body.classList.remove("touring"); $("#dock").hidden = true; exitFs(); renderNotes(); }
 
 /* ---------- full screen ---------- */
 const toast = msg => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 5200); };
@@ -4559,7 +4590,7 @@ $("#fsBtn").onclick = () => fsEl() ? exitFs() : enterFs();
 
 /* ---------- speaker notes (separate window, with in-page fallback) ---------- */
 let nw = null, t0 = Date.now();
-const noteKey = st => st.k === "journey" ? "journey" : st.k === "home" ? "home" : st.k === "future" ? "future" : st.k === "vision" ? "v-" + st.v : st.id;
+const noteKey = st => st.k === "journey" ? "journey" : st.k === "plans" ? "plans" : st.k === "home" ? "home" : st.k === "future" ? "future" : st.k === "vision" ? "v-" + st.v : st.id;
 const notesHTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Speaker notes · The future of hospital planning</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 body{margin:0;background:#080c22;color:#f6f1ea;font:18px/1.55 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
 header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -4794,7 +4825,14 @@ function showJourney() {
       const step = now => { const t = Math.max(0, Math.min(1, (now - t0) / 800)), v = Math.round(to * (1 - (1 - t) ** 4)); b.textContent = pre + v.toLocaleString("en-US"); if (t < 1) requestAnimationFrame(step); };
       b.textContent = pre + "0"; requestAnimationFrame(step); }); }
 }
-function hideJourney() { const j = $("#journey"); if (j && !j.hidden) { j.hidden = true; document.body.classList.remove("jy"); } }
+function hideJourney() { const j = $("#journey"); if (j && !j.hidden) { j.hidden = true; if (!$("#plans") || $("#plans").hidden) document.body.classList.remove("jy"); } }
+function showPlans() {
+  hideIntro(); closeVision(); S.chain = null; closePanel();
+  const p = $("#plans"); if (!p) return; const was = !p.hidden; p.hidden = false; document.body.classList.add("jy");
+  if (!was && !reduce) { p.classList.remove("go"); void p.offsetWidth; p.classList.add("go"); }
+}
+function hidePlans() { const p = $("#plans"); if (p && !p.hidden) { p.hidden = true; if ($("#journey").hidden) document.body.classList.remove("jy"); } }
+if ($("#plansX")) $("#plansX").onclick = () => hidePlans();
 $("#journeyX").onclick = () => { hideJourney(); if (S.tour < 0) { S.sel = null; draw(); } };
 
 /* ---------- audience phones: QR code, follow-along cards, live sync ---------- */
@@ -4825,6 +4863,7 @@ const cardFor = st => {
   const head = (k, t, s) => `<p class="pk">${esc(k)}</p><h2>${esc(t)}</h2>${s ? `<p class="lead">${esc(s)}</p>` : ""}`;
   if (st.k === "node") { const n = N[st.id]; return n.type === "hub" ? hubHTML(n.data) : n.type === "branch" ? branchHTML(n.data) : subHTML(n.data); }
   if (st.k === "chain") return chainHTML(CHAINS.find(c => c.id === st.id));
+  if (st.k === "plans") { const j = $("#plans"); if (!j) return head(st.part, st.t); const c = j.cloneNode(true); c.querySelectorAll(".x").forEach(x => x.remove()); return `<section class="journey plans phj">${c.innerHTML}</section>`; }
   if (st.k === "journey") { const j = $("#journey").cloneNode(true); j.querySelectorAll(".x").forEach(x => x.remove()); j.querySelectorAll("[data-n]").forEach(b => b.removeAttribute("data-n")); return `<section class="journey phj">${j.innerHTML}</section>`; }
   if (st.k === "vision") {
     if (st.v === "evo") return head(st.part, st.t) + `<div class="evo">${$("#evo").innerHTML}</div>`;
