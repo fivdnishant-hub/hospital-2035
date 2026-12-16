@@ -547,7 +547,7 @@ body.phoneon>*:not(.phone):not(#fx){display:none!important}
 .phcard{padding:6px 2px 0}
 .phcard h2{font:400 28px/1.18 "Inter Tight",Inter,system-ui,sans-serif;margin:4px 0 0}
 .phcard .pk{margin:10px 0 4px}
-.phcard .more{display:none}
+.phcard .more{display:block;margin-top:26px}
 .phcard .stats{grid-template-columns:repeat(auto-fit,minmax(100px,1fr))}
 .phcard .evo,.phcard .qs{display:grid;grid-template-columns:1fr;gap:10px;margin-top:16px}
 .phcard .qs .q{padding:16px 18px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--edge)}
@@ -579,6 +579,8 @@ body.phoneon>*:not(.phone):not(#fx){display:none!important}
 .phcard{pointer-events:none;user-select:text}.phcard button{background:none;border:0;padding:0;color:inherit;text-align:left}.phwait{margin-top:18vh}.phwait h2{font-size:30px}
 .phone{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
 .qrstat{margin:10px 0 0;font-size:15px;color:var(--mute)}.qrstat.on{color:var(--cy)}.qrstat.off{color:#ffb3a8}
+.lin .ring,.lin .core{stroke:#f3c98f} .lin .core{fill:#f3c98f}
+html{background:#060918}
 
 </style>
 </head>
@@ -637,7 +639,7 @@ body.phoneon>*:not(.phone):not(#fx){display:none!important}
 <section class="intro" id="intro">
   <p class="eyebrow">An interactive exploration</p>
   <h1>What will the hospital of the future look like, and how will we design, plan, build and operate it?</h1>
-  <p>First how we plan hospitals today, then what is changing and the challenges we face, then the future: the hospital, its design and delivery, and Hospital 2035. Click any node.</p>
+  <p id="introRoute">First how we plan hospitals today, then what is changing and the challenges we face, then the future: the hospital, its design and delivery, and Hospital 2035. Click any node.</p>
   <div class="row">
     <button class="cta" id="startTour">Start the presentation</button>
     <button class="ghost" id="explore">Explore freely</button>
@@ -3820,6 +3822,120 @@ const IG = {
   ]
 };
 
+/* CONTEXT: Healthcare in India. A self-contained section.
+   To leave it out, set INDIA = False in build.py. Nothing else needs to change:
+   app.js only adds this section when LIN exists. */
+SRC.in_nha = {t:"NHSRC / MoHFW, National Health Accounts estimates 2022-23, via AIR News (May 2026)", u:"https://newsonair.gov.in/national-health-accounts-report-indicates-sustained-efforts-to-strengthen-public-investment-in-health-sector/"};
+SRC.in_nha21 = {t:"MoHFW, National Health Accounts estimates 2020-21 and 2021-22 (PIB, Sep 2024)", u:"https://pib.gov.in/PressReleasePage.aspx?PRID=2058791"};
+SRC.in_beds = {t:"Business Standard, Battle for beds: private hospital capacity rises (Sep 2026)", u:"https://www.business-standard.com/health/battle-for-beds-private-hospital-capacity-rises-but-demand-keeps-pace-126090101615_1.html"};
+SRC.in_chains = {t:"Business Standard, Hospital chains plan expansion with 34,000 new beds (Apr 2025)", u:"https://www.business-standard.com/health/india-s-leading-hospital-chains-plan-expansion-with-34-000-new-beds-125040700933_1.html"};
+SRC.in_age = {t:"UNFPA India, India Ageing Report 2023", u:"https://india.unfpa.org/en/news/india-ageing-elderly-make-20-population-2050-unfpa-report"};
+SRC.in_ncd = {t:"WHO, Noncommunicable diseases country profile: India (2018)", u:"https://www.who.int/publications/m/item/noncommunicable-diseases-ind-country-profile-2018"};
+SRC.in_jay = {t:"PIB, Ayushman Bharat initiatives and achievements 2025 (Jan 2026)", u:"https://pib.gov.in/PressReleasePage.aspx?PRID=2210432"};
+SRC.in_jay26 = {t:"PIB, PM-JAY coverage, Rajya Sabha reply (Jul 2026)", u:"https://pib.gov.in/PressReleasePage.aspx?PRID=2290627"};
+SRC.in_abhim = {t:"PIB, PM-ABHIM progress (Nov 2026)", u:"https://pib.gov.in/PressReleasePage.aspx?PRID=2341965"};
+SRC.in_aam = {t:"MoHFW, Update on Ayushman Arogya Mandirs (Dec 2025)", u:"https://mohfw.gov.in/en/pressrelease/update-ayushman-arogya-mandir-aams"};
+SRC.in_abdm = {t:"AIR News, 104 crore health records linked to 93 crore ABHA accounts (Jul 2026)", u:"https://newsonair.gov.in/over-104-crore-health-records-linked-to-over-93-crore-abha-accounts/"};
+
+const LIN = {
+  id:"lin", title:"Healthcare in India", kicker:"Context · Healthcare in India",
+  intro:"A short look at the landscape we plan in: huge and rising demand, a mostly private hospital sector, and a state building insurance, primary care and digital records at national scale.",
+  branches:[
+  {
+    id:"lin-dem", label:"Scale and Demand", lead:"More patients, older patients, and not enough beds.",
+    what:"India serves 1.4 billion people with an estimated 1.4 hospital beds per 1,000 people, well short of the 2 per 1,000 the National Health Policy 2017 recommends. Government hospitals alone provide about 0.6.",
+    why:"The population is ageing quickly and the disease burden has shifted from infections to chronic, noncommunicable disease.",
+    solves:"Seeing the size of the gap explains why so much new capacity is being built, and why it has to be planned for the next 25 years, not the last 10.",
+    planning:"Plan for chronic care, diagnostics, dialysis, cancer and cardiac services, and for frail older patients, not only for acute episodes.",
+    examples:[["About 1.4 beds per 1,000 people in 2020, and about 0.6 in government hospitals.","in_beds"],["The share of people aged 60+ is projected to double to over 20% by 2050; older people are expected to outnumber children by 2046.","in_age"],["NCDs account for an estimated 63% of deaths.","in_ncd"]],
+    arch:"Design wards, outpatient and diagnostic zones that can grow, and treat dementia- and frailty-friendly design as standard.",
+    bim:"Capture bed, room and service capacity as data so district and state planners can see the network, not just one building.",
+    next:"Expect more beds in tier-2 and tier-3 cities, more day-care and diagnostic capacity, and geriatric services as a planned department.",
+    stats:[["1.4","hospital beds per 1,000 people (2020)","in_beds"],["20%+","of Indians will be 60 or over by 2050","in_age"],["63%","of deaths are from noncommunicable diseases","in_ncd"]],
+    subs:[
+      {id:"lin-dem-beds", label:"The bed gap", st:"now", d:"About 1.4 beds per 1,000 people against a policy target of 2.", p:"New capacity, but planned as a network across cities and districts.", s:["in_beds"]},
+      {id:"lin-dem-age", label:"An ageing India", st:"now", d:"The 60+ share doubles to over 20% by 2050.", p:"Frailty, rehabilitation and long-term care need space of their own.", s:["in_age"]},
+      {id:"lin-dem-ncd", label:"Chronic disease", st:"now", d:"An estimated 63% of deaths are from NCDs.", p:"Shift space toward diagnostics, dialysis, oncology and day care.", s:["in_ncd"]}
+    ]
+  },
+  {
+    id:"lin-fin", label:"Who Pays, Who Provides", lead:"Mostly private beds, rising public money and insurance at scale.",
+    what:"Most hospital beds are private. Public spending is rising but low, and households still pay a large share of costs directly. PM-JAY, the national insurance scheme, now pays for hospital care for 12 crore families.",
+    why:"Out-of-pocket costs push families into poverty, so the state is paying for hospital care through insurance rather than only building and running hospitals itself.",
+    solves:"Insurance turns demand into paying patients in places that had too few hospitals, which is why private chains are moving into smaller cities.",
+    planning:"Payment now follows the patient, so hospitals compete on access, quality and accreditation. Business cases and briefs are tied to scheme packages and patient volumes.",
+    examples:[["Government health spending is 1.48% of GDP (2022-23, new GDP series), up from 1.15% in 2013-14 (old series).","in_nha"],["Out-of-pocket spending fell to 39.4% of total health spending in 2021-22.","in_nha21"],["PM-JAY covers 12 crore families, plus 6 crore senior citizens aged 70 and over.","in_jay26"],["By December 2025: 10.98 crore hospital admissions worth ₹1.60 lakh crore, across 32,574 empanelled hospitals.","in_jay"]],
+    arch:"Expect briefs shaped by insurance packages: high-volume procedures, short stays and efficient day-care flows.",
+    bim:"Room and equipment data linked to accreditation and scheme requirements makes audits faster.",
+    next:"More public money through insurance, more private capacity in tier-2 and tier-3 cities, and stronger pressure on quality standards.",
+    stats:[["1.48%","of GDP is government health spending (2022-23)","in_nha"],["39.4%","of health spending is paid out of pocket (2021-22)","in_nha21"],["12 crore","families covered by PM-JAY","in_jay26"]],
+    subs:[
+      {id:"lin-fin-jay", label:"PM-JAY insurance", st:"now", d:"10.98 crore admissions worth ₹1.60 lakh crore by December 2025.", p:"Demand follows the scheme: plan for its high-volume packages.", s:["in_jay"]},
+      {id:"lin-fin-pvt", label:"Private hospital chains", st:"now", d:"18 large chains plan 34,000+ beds between FY26 and FY30, about ₹40,000 crore.", p:"A wave of new projects with short programmes and repeatable designs.", s:["in_beds"]},
+      {id:"lin-fin-tier", label:"Tier-2 and tier-3 cities", st:"emerging", d:"About 38–40% of planned private capacity, roughly 14,000 beds, is aimed at smaller cities.", p:"Compact, modular hospitals that can be built fast and grown later.", s:["in_chains"]}
+    ]
+  },
+  {
+    id:"lin-pub", label:"Building the Public System", lead:"Primary care everywhere, and critical care in every district.",
+    what:"The government is building a tiered public network: Ayushman Arogya Mandirs for primary care close to home, block public health units, district labs and critical care blocks, backed by PM-ABHIM's ₹64,180 crore outlay.",
+    why:"COVID-19 exposed gaps in critical care, testing and surveillance, especially outside big cities.",
+    solves:"It keeps routine care near home and gives every district surge capacity and diagnostics, so tertiary hospitals are not the first stop.",
+    planning:"Facilities are planned as tiers of one system, to national norms such as the Indian Public Health Standards, rather than as standalone buildings.",
+    examples:[["1,80,906 Ayushman Arogya Mandirs were operational by 31 October 2025.","in_aam"],["PM-ABHIM has approved 19,983 infrastructure units, including 631 critical care blocks, 744 integrated public health labs and 2,151 block public health units (Nov 2026).","in_abhim"]],
+    arch:"Standard, repeatable designs for primary and critical care, built quickly and to a consistent quality.",
+    bim:"Type designs as BIM templates, with room data checked against the standards, save design time across hundreds of sites.",
+    next:"Expect the network to be filled in and linked digitally, with district hospitals acting as hubs for their blocks.",
+    stats:[["1.8 lakh","Ayushman Arogya Mandirs operational (Oct 2025)","in_aam"],["631","critical care blocks approved (Nov 2026)","in_abhim"],["₹64,180 cr","PM-ABHIM outlay","in_abhim"]],
+    subs:[
+      {id:"lin-pub-aam", label:"Ayushman Arogya Mandirs", st:"now", d:"1,80,906 primary care centres operational by October 2025.", p:"Small, repeatable buildings close to home.", s:["in_aam"]},
+      {id:"lin-pub-ccb", label:"Critical care blocks", st:"now", d:"631 approved under PM-ABHIM.", p:"Surge-ready ICU capacity at district level.", s:["in_abhim"]},
+      {id:"lin-pub-lab", label:"District labs and surveillance", st:"now", d:"744 integrated public health labs and 2,151 block units approved.", p:"Diagnostics planned as part of the network, not as an afterthought.", s:["in_abhim"]}
+    ]
+  },
+  {
+    id:"lin-dig", label:"Digital at National Scale", lead:"Health IDs and linked records for most of the country.",
+    what:"The Ayushman Bharat Digital Mission gives people a health ID (ABHA) and links their records across providers with consent, alongside registries of facilities and professionals.",
+    why:"Records were scattered across paper and private systems; a shared digital backbone makes care continuous across a huge, mixed system.",
+    solves:"Patients carry their history between providers, and planners get real data on demand and capacity.",
+    planning:"Hospitals plug into national digital rails, so digital readiness becomes part of the brief.",
+    examples:[["Over 93 crore ABHA accounts, with over 104 crore health records linked (July 2026).","in_abdm"],["41.14 crore teleconsultations had been held at Ayushman Arogya Mandirs by October 2025.","in_aam"]],
+    arch:"Plan teleconsultation rooms, digital front doors and data-ready spaces from the start.",
+    bim:"Facility and room data that matches national registries makes the building itself part of the data system.",
+    next:"Expect national data to inform where new capacity goes, and digital twins of public facilities to follow.",
+    stats:[["93 crore","ABHA health IDs (Jul 2026)","in_abdm"],["104 crore","health records linked","in_abdm"],["41 crore","teleconsultations at primary care centres (Oct 2025)","in_aam"]],
+    subs:[
+      {id:"lin-dig-abha", label:"ABHA health IDs", st:"now", d:"Over 93 crore accounts and 104 crore linked records.", p:"Patient data that follows the patient.", s:["in_abdm"]},
+      {id:"lin-dig-tele", label:"Teleconsultation", st:"now", d:"41.14 crore teleconsultations at primary care centres.", p:"Consult rooms designed for video, not only for exams.", s:["in_aam"]},
+      {id:"lin-dig-data", label:"Planning with national data", st:"emerging", d:"Registries of facilities and professionals sit alongside patient records.", p:"Capacity planned from live data, not old census figures."}
+    ]
+  }
+  ]
+};
+
+Object.assign(IG, {
+  "lin": [
+    {type:"bars", title:"Hospital beds per 1,000 people", items:[["All hospitals (2020)",1.4,"1.4"],["Government hospitals",0.6,"0.6"],["Policy target (NHP 2017)",2,"2.0"]], src:["in_beds"]}
+  ],
+  "lin-dem": [
+    {type:"bars", title:"Hospital beds per 1,000 people", items:[["All hospitals (2020)",1.4,"1.4"],["Government hospitals",0.6,"0.6"],["Policy target (NHP 2017)",2,"2.0"]], src:["in_beds"]},
+    {type:"ring", title:"Deaths from noncommunicable diseases", value:63, label:"63%", src:["in_ncd"]}
+  ],
+  "lin-fin": [
+    {type:"ring", title:"Health spending paid out of pocket, 2021-22", value:39.4, label:"39.4%", src:["in_nha21"]}
+  ],
+  "lin-pub": [
+    {type:"steps", title:"The public network, from home to district", items:["Ayushman Arogya Mandir","Block public health unit","District lab and critical care block","District and medical college hospitals"]},
+    {type:"bars", title:"PM-ABHIM units approved (Nov 2026)", items:[["Block public health units",2151,"2,151"],["Integrated public health labs",744,"744"],["Critical care blocks",631,"631"]], src:["in_abhim"]}
+  ],
+  "lin-dig": [
+    {type:"bars", title:"Ayushman Bharat Digital Mission (crore)", items:[["Health records linked",104,"104"],["ABHA health IDs",93,"93"],["Teleconsultations at AAMs",41,"41"]], src:["in_abdm","in_aam"]}
+  ]
+});
+
+LINKS.push(["lin-dem-age", "l1-demo-aging", 1], ["lin-dem-ncd", "l1-demo-chronic", 1]);
+
+/*END-INDIA-NOTES*/
+
 {
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -3838,8 +3954,10 @@ L1.title = "What’s Changing in Healthcare"; L1.kicker = "Part 2 · What’s ch
 L1.branches.find(b => b.id === "l1-ch").label = "Challenges We Face";
 L1.branches.find(b => b.id === "l1-ch").kicker = L0.branches.find(b => b.id === "l0-chal").kicker = "Part 3 · The challenges we face";
 L2.kicker = "Part 4 · The future of the hospital"; L3.kicker = "Part 4 · The future of design and delivery";
-const LEVELS = [L0, L1, L2, L3];
-const HUBX = {l0: -1300, l1: 0, l2: 1300, l3: 2600}, VIS = [3800, 0];
+const HAS_IN = typeof LIN !== "undefined"; // optional India context section (src/data-india.js)
+const LEVELS = [...(HAS_IN ? [LIN] : []), L0, L1, L2, L3];
+if (HAS_IN) { const r = document.getElementById("introRoute"); if (r) r.textContent = "A quick look at healthcare in India, then how we plan hospitals today, what is changing and the challenges we face, then the future: the hospital, its design and delivery, and Hospital 2035. Click any node."; }
+const HUBX = {lin: -2600, l0: -1300, l1: 0, l2: 1300, l3: 2600}, VIS = [3800, 0];
 const RB = 330, RS = 240;
 const N = {};      // id -> node
 const ORDER = [];  // search/tab order
@@ -3848,7 +3966,7 @@ LEVELS.forEach((L, li) => {
   N[L.id] = {id: L.id, type: "hub", lv: L.id, label: L.title, x: hx, y: 0, data: L, kids: []};
   ORDER.push(N[L.id]);
   L.branches.forEach((b, bi) => {
-    const a = (-90 + bi * 60) * Math.PI / 180;
+    const a = (L.id === "lin" ? -45 + bi * 90 : -90 + bi * 60) * Math.PI / 180;
     const bx = hx + RB * Math.cos(a), by = RB * Math.sin(a);
     N[b.id] = {id: b.id, type: "branch", lv: L.id, parent: L.id, label: b.label, x: bx, y: by, a, data: b, kids: []};
     N[L.id].kids.push(b.id); ORDER.push(N[b.id]);
@@ -3866,7 +3984,7 @@ const branchOf = id => { const n = N[id]; return n.type === "sub" ? n.parent : n
 const hubOf = id => { const n = N[id]; return n.type === "hub" ? id : n.type === "branch" ? n.parent : n.type === "sub" ? N[n.parent].parent : null; };
 const CONN = {};
 LINKS.forEach(([a, b, w]) => { (CONN[a] ||= []).push({id: b, w}); (CONN[b] ||= []).push({id: a, w}); });
-const LVNAME = {l0: "Today", l1: "What’s changing", l2: "The future", l3: "The future"};
+const LVNAME = {lin: "India", l0: "Today", l1: "What’s changing", l2: "The future", l3: "The future"};
 
 /* ---------- render map ---------- */
 const svg = $("#map"), world = $("#world");
@@ -3878,7 +3996,7 @@ if (0) for (let i = 0; i < 260; i++) el("circle", {class: "star", cx: -1400 + rn
 LEVELS.forEach(L => { el("circle", {class: "orbit", cx: HUBX[L.id], cy: 0, r: RB}, G.bg); el("circle", {class: "orbit", cx: HUBX[L.id], cy: 0, r: RB + RS + 20, "stroke-dasharray": "2 14"}, G.bg); });
 
 // level connectors
-const LV = [["l0", "l1", "What is changing"], ["l1", "l2", "Switch to the future"], ["l2", "l3", "Drill into design and delivery"], ["l3", "vision", "Converge on 2035"]];
+const LV = [...(HAS_IN ? [["lin", "l0", "How we plan today"]] : []), ["l0", "l1", "What is changing"], ["l1", "l2", "Switch to the future"], ["l2", "l3", "Drill into design and delivery"], ["l3", "vision", "Converge on 2035"]];
 LV.forEach(([a, b, t]) => {
   const A = N[a], B = N[b], mx = (A.x + B.x) / 2;
   el("path", {class: "lvl", d: `M${A.x + 130},${A.y} C${mx},${-260} ${mx},${-260} ${B.x - 130},${B.y}`}, G.lvl);
@@ -3915,7 +4033,7 @@ Object.values(N).forEach(n => {
     el("circle", {class: "halo", cx: n.x, cy: n.y, r: 230}, g);
     el("circle", {class: "ring", cx: n.x, cy: n.y, r: 118}, g);
     const k = el("text", {class: "k", x: n.x, y: n.y - 50}, g); k.textContent = LVNAME[n.id];
-    const lines = {l0: ["Hospital Planning", "Today"], l1: ["What’s Changing", "in Healthcare"], l2: ["Reimagining", "the Hospital"], l3: ["The Future of", "Design & BIM"]}[n.id];
+    const lines = {lin: ["Healthcare", "in India"], l0: ["Hospital Planning", "Today"], l1: ["What’s Changing", "in Healthcare"], l2: ["Reimagining", "the Hospital"], l3: ["The Future of", "Design & BIM"]}[n.id];
     textLines(g, lines, n.x, n.y - 8, 35, "t").style.transformOrigin = `${n.x}px ${n.y}px`;
     k.style.transformOrigin = `${n.x}px ${n.y}px`;
   } else if (n.type === "branch") {
@@ -4023,7 +4141,7 @@ const boxOf = ids => {
   });
   return b;
 };
-const ALL = () => boxOf(["l0", "l1", "l2", "l3", "vision", ...L0.branches.map(b => b.id), ...L3.branches.map(b => b.id)]);
+const ALL = () => boxOf([...(HAS_IN ? ["lin", ...LIN.branches.map(b => b.id)] : []), "l0", "l1", "l2", "l3", "vision", ...L0.branches.map(b => b.id), ...L3.branches.map(b => b.id)]);
 
 /* pan and zoom by hand */
 const ptrs = new Map(); let pinch0 = null, moved = false;
@@ -4150,8 +4268,8 @@ const matScale = st => `<figure class="ig"><h5>Maturity</h5><div class="mscale">
 
 const more = body => `<details class="more"><summary>More detail and sources</summary>${body}</details>`;
 const hubHTML = L => {
-  const i = LEVELS.indexOf(L), nxt = i < 3 ? LEVELS[i + 1] : null;
-  const fig = L.id === "l0" ? `<div class="sec"><div class="chips">${L.branches.map(b => `<button class="chip" data-go="${b.id}">${esc(b.label)}</button>`).join("")}</div></div>`
+  const i = LEVELS.indexOf(L), nxt = i < LEVELS.length - 1 ? LEVELS[i + 1] : null;
+  const fig = IG[L.id] ? `<figure class="ig">${IGR[IG[L.id][0].type](IG[L.id][0])}</figure>` : L.id === "l0" ? `<div class="sec"><div class="chips">${L.branches.map(b => `<button class="chip" data-go="${b.id}">${esc(b.label)}</button>`).join("")}</div></div>`
     : `<figure class="ig"><h5>How proven is each branch?</h5>${L.branches.map(b => `<div class="hmix"><button data-go="${b.id}">${esc(b.label)}</button>${matMix(b.subs).split('<div class="mixl">')[0]}</div>`).join("")}<div class="mixl">${MATS.map(m => `<span><i class="m ${m}"></i>${MAT[m].l}</span>`).join("")}</div></figure>`;
   return `<p class="pk">${esc(L.kicker)}</p><h2>${esc(L.title)}</h2><p class="lead">${esc(L.intro)}</p>${fig}
   <div class="row nextbtn">${nxt ? `<button class="cta" data-go="${nxt.id}">Next: ${esc(nxt.title)}</button>` : `<button class="cta" data-go="vision">Next: Hospital 2035</button>`}</div>
@@ -4277,7 +4395,7 @@ cm.innerHTML = CHAINS.map(c => `<button data-chain="${c.id}">${esc(c.title)}<sma
 $("#chainBtn").onclick = e => { e.stopPropagation(); cm.hidden = !cm.hidden; $("#chainBtn").setAttribute("aria-expanded", !cm.hidden); };
 cm.onclick = e => { const b = e.target.closest("[data-chain]"); if (!b) return; cm.hidden = true; $("#chainBtn").setAttribute("aria-expanded", false); if (S.tour >= 0) endTour(); showChain(b.dataset.chain); };
 document.addEventListener("click", e => { if (!e.target.closest(".menuwrap")) { cm.hidden = true; $("#chainBtn").setAttribute("aria-expanded", false); } });
-$("#explore").onclick = () => { hideIntro(); camTo(boxOf(["l0", ...L0.branches.map(b => b.id)]), 1100, 1); };
+$("#explore").onclick = () => { hideIntro(); const L = LEVELS[0]; camTo(boxOf([L.id, ...L.branches.map(b => b.id)]), 1100, 1); };
 
 /* ---------- Hospital 2035 vision ---------- */
 const vs = $("#vsvg");
@@ -4382,11 +4500,12 @@ $("#closeVision").onclick = () => { closeVision(); if (S.tour >= 0) endTour(); }
 $("#visionBtn").onclick = () => { if (S.tour >= 0) endTour(); showVision(); };
 
 /* ---------- presentation mode ---------- */
-const P1 = "Part 1 · How we plan today", P2 = "Part 2 · What’s changing", P3 = "Part 3 · The challenges we face", P4 = "Part 4 · The future";
+const P0 = "Context · Healthcare in India", P1 = "Part 1 · How we plan today", P2 = "Part 2 · What’s changing", P3 = "Part 3 · The challenges we face", P4 = "Part 4 · The future";
 const nodeStep = (id, part) => ({k: "node", id, part, t: N[id].label === N[id].data.title ? N[id].data.title : N[id].label, s: N[id].type === "hub" ? N[id].data.intro : N[id].data.lead || N[id].data.d});
 const chainStep = (id, part) => { const c = CHAINS.find(x => x.id === id); return {k: "chain", id, part, t: "Connecting the dots: " + c.title, s: c.steps.map(x => x[1]).slice(0, 4).join(" → ") + " → …"}; };
 const TOUR = [
-  {k: "home", part: "Introduction", t: "What will the hospital of the future look like?", s: "First how we plan today, then what is changing, the challenges we face, and finally the future."},
+  {k: "home", part: "Introduction", t: "What will the hospital of the future look like?", s: HAS_IN ? "A quick look at India, then how we plan today, what is changing, the challenges we face, and finally the future." : "First how we plan today, then what is changing, the challenges we face, and finally the future."},
+  ...(HAS_IN ? [nodeStep("lin", P0), ...LIN.branches.map(b => nodeStep(b.id, P0))] : []),
   nodeStep("l0", P1), ...["l0-proc", "l0-std", "l0-model", "l0-tools", "l0-deliv"].map(id => nodeStep(id, P1)),
   nodeStep("l1", P2), ...["l1-demo", "l1-tech", "l1-del", "l1-med", "l1-eco"].map(id => nodeStep(id, P2)), chainStep("ch-home", P2),
   nodeStep("l0-chal", P3), nodeStep("l1-ch", P3), chainStep("ch-resil", P3),
@@ -4528,7 +4647,7 @@ addEventListener("keydown", e => {
   else if (!$("#vision").hidden) return;
   else if ((k === "ArrowRight" || k === "ArrowLeft") && S.sel) {
     // step between siblings in free exploration
-    const n = N[S.sel], sib = n.type === "hub" ? ["l0", "l1", "l2", "l3"] : N[n.parent].kids, i = sib.indexOf(S.sel);
+    const n = N[S.sel], sib = n.type === "hub" ? LEVELS.map(L => L.id) : N[n.parent].kids, i = sib.indexOf(S.sel);
     go(sib[(i + (k === "ArrowRight" ? 1 : -1) + sib.length) % sib.length]);
   }
   else if (k === "ArrowUp" && S.sel && N[S.sel].parent) go(N[S.sel].parent);
@@ -4629,7 +4748,7 @@ function fxOpening() {
   const h1 = intro.querySelector("h1"); h1.innerHTML = h1.textContent.split(" ").map((w, i) => `<span class="wd" style="--d:${1.5 + i * .035}s">${esc(w)}</span>`).join(" ");
   const t0 = performance.now(); const fade = now => { boot = Math.max(0, Math.min(1, (now - t0) / 900)); if (boot < 1) requestAnimationFrame(fade); }; requestAnimationFrame(fade);
   camTo(["l0"], 0, 1.2);
-  const hubs = ["l0", "l1", "l2", "l3", "vision"], T = [];
+  const hubs = [...(N.lin ? ["lin"] : []), "l0", "l1", "l2", "l3", "vision"], T = [];
   hubs.forEach((h, i) => T.push(setTimeout(() => { N[h].g.classList.add("lit"); (N[h].kids || []).forEach((k, j) => setTimeout(() => { N[k].g.classList.add("lit"); TL[k] && TL[k].classList.add("lit"); }, 80 + j * 40)); }, i ? 500 + i * 180 : 150)));
   T.push(setTimeout(() => camTo(ALL(), 1700, 1), 400));
   const done = () => { T.forEach(clearTimeout); document.body.classList.remove("boot"); Object.values(N).forEach(n => n.g.classList.remove("lit")); Object.values(TL).forEach(t => t.classList.remove("lit")); boot = 1; removeEventListener("pointerdown", skip, true); removeEventListener("keydown", skip, true); };
@@ -4727,7 +4846,13 @@ const phRender = () => {
     const st = TOUR[liveI];
     $("#phStep").textContent = `${st.part} · ${liveI + 1} of ${TOUR.length}`;
     l.textContent = "● Live"; l.className = "live on";
-    c.innerHTML = cardFor(st); c.querySelectorAll("button,a,details,.nextbtn,.chips").forEach(b => { if (b.matches(".nextbtn,.chips,details") || b.classList.contains("cta") || b.classList.contains("chip") || b.classList.contains("ghost")) b.remove(); });
+    c.innerHTML = cardFor(st);
+    // the detail is shown open: nothing to tap, and the jump links are left out
+    c.querySelectorAll(".nextbtn,.cta,.ghost").forEach(x => x.remove());
+    c.querySelectorAll(".sec").forEach(x => { if ([...x.children].every(k => k.matches("h4,.chips"))) x.remove(); });
+    c.querySelectorAll(".chips").forEach(x => x.remove());
+    c.querySelectorAll("details").forEach(d => { const sm = d.querySelector("summary"); if (sm) sm.remove(); const v = document.createElement("div"); v.className = "more"; v.innerHTML = d.innerHTML; d.replaceWith(v); });
+    c.querySelectorAll("a").forEach(x => { x.removeAttribute("href"); x.setAttribute("tabindex", "-1"); });
   }
   c.scrollTop = 0; window.scrollTo(0, 0);
 };
