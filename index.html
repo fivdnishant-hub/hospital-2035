@@ -576,6 +576,10 @@ body.phoneon>*:not(.phone):not(#fx){display:none!important}
 .phj li.here i{width:18px!important;height:18px!important;box-shadow:0 0 16px #f3c896!important}
 .qrnote{color:var(--warm);font-size:14px;margin:-8px 0 16px}
 
+.phcard{pointer-events:none;user-select:text}.phcard button{background:none;border:0;padding:0;color:inherit;text-align:left}.phwait{margin-top:18vh}.phwait h2{font-size:30px}
+.phone{padding-bottom:calc(32px + env(safe-area-inset-bottom))}
+.qrstat{margin:10px 0 0;font-size:15px;color:var(--mute)}.qrstat.on{color:var(--cy)}.qrstat.off{color:#ffb3a8}
+
 </style>
 </head>
 <body>
@@ -679,17 +683,16 @@ body.phoneon>*:not(.phone):not(#fx){display:none!important}
     <h2>Scan to follow each slide</h2>
     <div class="qrimg" id="qrimg"></div>
     <p class="qrurl" id="qrurl"></p>
+    <p class="qrstat" id="qrstat"></p>
     <p class="qrnote" id="qrnote" hidden>Join this Wi-Fi first: phones follow over the local network, no sign-in.</p>
     <button class="ghost" id="qrX">Close</button>
   </div>
 </section>
 
 <section class="phone" id="phone" hidden aria-label="Follow along">
-  <header class="phd"><div><p class="pk">Follow along</p><b>The future of hospital planning</b></div><span class="live" id="phLive">Not live yet</span></header>
+  <header class="phd"><div><p class="pk">Follow along</p><b>The future of hospital planning</b></div><span class="live" id="phLive">Waiting</span></header>
   <p class="phstep" id="phStep"></p>
   <main class="phcard" id="phCard"></main>
-  <nav class="phnav"><button id="phPrev" aria-label="Previous">‹</button><button class="sync" id="phSync">Sync with the presentation</button><button id="phNext" aria-label="Next">›</button></nav>
-  <button class="phmap" id="phMap">Open the full map</button>
 </section>
 
 <section class="ripple" id="ripple" hidden aria-live="polite">
@@ -4687,7 +4690,12 @@ const LOCAL = /^https?:$/.test(location.protocol) && !/claude|anthropic/.test(lo
 const BASE = LOCAL ? "" : "http://127.0.0.1:8765";
 let localOn = false;
 (async () => { try { const ctl = new AbortController(); setTimeout(() => ctl.abort(), 1500); const r = await fetch(BASE + "/info", {signal: ctl.signal, cache: "no-store"}); if (!r.ok) return; const d = await r.json(); if (typeof d.url === "string" && /^http:\/\/[\d.]+:\d+\/$/.test(d.url)) { localOn = true; SHARE_URL = d.url; drawQR(); $("#qrnote").hidden = false; } } catch (e) {} })();
-const showQR = on => { $("#qrov").hidden = !on; };
+let relayState = () => "none";
+const qrStat = () => { const st = relayState(), e = $("#qrstat"); if (!e) return; e.className = "qrstat " + st;
+  e.textContent = localOn || st === "none" ? "" : st === "on" ? (S.tour >= 0 ? "Phones are following the presentation." : "Phones are connected. They follow once you start the presentation.") : "Phones can’t follow from this window. Present from the downloaded file instead.";
+};
+const showQR = on => { $("#qrov").hidden = !on; if (on) { qrStat(); setTimeout(qrStat, 2500); } };
+setInterval(() => { if (!$("#qrov").hidden) qrStat(); }, 2000);
 $("#qrBtn").onclick = () => showQR(true); $("#qrCap").onclick = () => showQR(true); $("#qrX").onclick = () => showQR(false);
 $("#qrov").addEventListener("click", e => { if (e.target.id === "qrov") showQR(false); });
 addEventListener("keydown", e => { if (e.target.matches("input")) return; if (e.key === "q" || e.key === "Q") { showQR($("#qrov").hidden); } else if (e.key === "Escape" && !$("#qrov").hidden) { showQR(false); e.stopImmediatePropagation(); } }, true);
@@ -4707,36 +4715,32 @@ const cardFor = st => {
   }
   return head(st.part, st.t, st.s);
 };
-let liveI = -1, myI = 0, follow = true, phoneOn = false;
+let liveI = -1, phoneOn = false;
+// phones only follow: no buttons, no map, nothing to tap
 const phRender = () => {
-  const i = follow && liveI >= 0 ? liveI : myI, st = TOUR[i];
-  $("#phStep").textContent = `${st.part} · ${i + 1} of ${TOUR.length}`;
-  const c = $("#phCard"); c.innerHTML = cardFor(st); c.scrollTop = 0; window.scrollTo(0, 0);
-  const live = liveI >= 0, l = $("#phLive");
-  l.textContent = !live ? "Not live yet" : follow ? "● Live" : "Browsing"; l.className = "live" + (live && follow ? " on" : "");
-  $("#phSync").hidden = !live || follow; $("#phPrev").disabled = i === 0; $("#phNext").disabled = i === TOUR.length - 1;
+  const l = $("#phLive"), c = $("#phCard");
+  if (liveI < 0) {
+    $("#phStep").textContent = "";
+    l.textContent = "Waiting"; l.className = "live";
+    c.innerHTML = `<div class="phwait"><p class="pk">Hospital planning workshop</p><h2>The presentation will appear here.</h2><p class="lead">Keep this page open. It moves with the speaker, so there is nothing to tap.</p></div>`;
+  } else {
+    const st = TOUR[liveI];
+    $("#phStep").textContent = `${st.part} · ${liveI + 1} of ${TOUR.length}`;
+    l.textContent = "● Live"; l.className = "live on";
+    c.innerHTML = cardFor(st); c.querySelectorAll("button,a,details,.nextbtn,.chips").forEach(b => { if (b.matches(".nextbtn,.chips,details") || b.classList.contains("cta") || b.classList.contains("chip") || b.classList.contains("ghost")) b.remove(); });
+  }
+  c.scrollTop = 0; window.scrollTo(0, 0);
 };
-const phGo = d => { const base = follow && liveI >= 0 ? liveI : myI; myI = Math.max(0, Math.min(TOUR.length - 1, base + d)); follow = false; phRender(); };
-$("#phPrev").onclick = () => phGo(-1); $("#phNext").onclick = () => phGo(1);
-$("#phSync").onclick = () => { follow = true; phRender(); };
-$("#phCard").addEventListener("click", e => {
-  const b = e.target.closest("[data-go],[data-chain],[data-journey]"); if (!b) return; e.preventDefault();
-  // jump to the slide that shows this topic, if there is one
-  const id = b.dataset.go, ch = b.dataset.chain;
-  const k = TOUR.findIndex(s => (id && s.k === "node" && s.id === id) || (ch && s.k === "chain" && s.id === ch) || (b.dataset.journey && s.k === "journey"));
-  if (k >= 0) { myI = k; follow = false; phRender(); }
-  else if (id && N[id] && N[id].type !== "vision") { follow = false; refs = []; const n = N[id]; $("#phCard").innerHTML = n.type === "hub" ? hubHTML(n.data) : n.type === "branch" ? branchHTML(n.data) : subHTML(n.data); window.scrollTo(0, 0); $("#phSync").hidden = liveI < 0; }
-});
 const setPhone = on => { phoneOn = on; $("#phone").hidden = !on; document.body.classList.toggle("phoneon", on); if (on) phRender(); };
-$("#phMap").onclick = () => setPhone(false);
-if (matchMedia("(max-width: 760px)").matches || /[?&]phone/.test(location.search)) setPhone(true);
+const PUBLIC_PAGE = typeof RELAY_CFG !== "undefined" && RELAY_CFG && RELAY_CFG.public;
+if (PUBLIC_PAGE || matchMedia("(max-width: 760px)").matches || /[?&]phone/.test(location.search)) setPhone(true);
 
 // live sync through the artifact's room: the presenter's slide reaches every phone that has the page open
 let room = null;
 const sendSlide = () => { relayPub(); if (localOn && S.tour >= 0) fetch(BASE + "/slide", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({i: S.tour, n: TOUR.length})}).catch(() => {});
   if (room && S.tour >= 0) try { const r = room.emit("slide", {i: S.tour, n: TOUR.length}); if (r && r.catch) r.catch(() => {}); } catch (e) {} };
 setInterval(sendSlide, 4000);
-const onSlide = d => { const i = d && Number.isInteger(d.i) ? d.i : -1; if (i < 0 || i >= TOUR.length) return; const was = liveI; liveI = i; if (phoneOn && (follow || was < 0)) { if (was < 0) follow = true; phRender(); } else if (phoneOn) phRender(); };
+const onSlide = d => { const i = d && Number.isInteger(d.i) ? d.i : -1; if (i < 0 || i >= TOUR.length || i === liveI) return; liveI = i; if (phoneOn) phRender(); };
 (async () => { try { if (!window.claude || !claude.use) return; room = await claude.use("room"); if (!room) return; room.on("slide", onSlide); } catch (e) { room = null; } })();
 
 // local Wi-Fi: phones listen to the laptop's slide stream
@@ -4778,7 +4782,8 @@ if (RELAY && window.crypto && crypto.subtle && !LOCAL_ONLY()) {
   if (RELAY.priv && !RELAY.public) {
     // presenter: sign and publish each slide change, retained so late joiners get it
     crypto.subtle.importKey("jwk", RELAY.priv, {name: "ECDSA", namedCurve: "P-256"}, false, ["sign"]).then(key => {
-      const conns = RELAYS.map(u => mqttConn(u, RELAY.topic, null));
+      const conns = RELAYS.map(u => mqttConn(u, RELAY.topic, null)), t0 = Date.now();
+      relayState = () => conns.some(c => c.isOpen()) ? "on" : Date.now() - t0 < 6000 ? "none" : "off";
       let lastSent = -2;
       const pub = async () => { if (S.tour < 0 || S.tour === lastSent) return; lastSent = S.tour; const t = Date.now(), data = `${S.tour}|${TOUR.length}|${t}`;
         const sig = b64(await crypto.subtle.sign({name: "ECDSA", hash: "SHA-256"}, key, new TextEncoder().encode(data)));
