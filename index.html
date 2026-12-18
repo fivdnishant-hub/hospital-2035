@@ -654,6 +654,33 @@ html{background:#060918}
 .cchk .ck{background:none;border:0;padding:6px 4px 6px 0;color:var(--mute)}
 @media (max-height:860px) and (min-width:761px){.cuts .cflow{margin-top:12px}.cchk{margin-top:10px}.cuts .etake{margin-top:10px}.cflow b{font-size:16px}.cflow span{font-size:13px}}
 .journey .cflow li i{margin:0;width:28px;height:28px;border:0;background:rgba(243,200,150,.18);box-shadow:none}
+/* the case study room views: moving 3D rooms built up step by step */
+.room .rgrid{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:26px;height:clamp(280px,calc(100vh - 460px),620px)}
+.rview{position:relative;margin:0;border-radius:18px;background:radial-gradient(120% 90% at 50% 0%,rgba(184,169,255,.12),rgba(8,12,34,.5));border:1px solid var(--edge);overflow:hidden}
+.rview canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.rview canvas:active{cursor:grabbing}
+.rplan{position:absolute;left:12px;top:12px;width:clamp(110px,21%,190px);border-radius:8px;background:#f4f1ec;padding:4px;opacity:.88;pointer-events:none}
+.rview figcaption{position:absolute;right:14px;bottom:10px;font-size:12px;color:var(--mute);pointer-events:none}
+.rside{display:flex;flex-direction:column;gap:16px;min-height:0}
+.room .rstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.room .rstats.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.room .rstats b{font-size:clamp(24px,2.2vw,32px)}
+.room .rstats span{font-size:12px}
+.journey ol.rsteps{display:flex;flex-direction:column;gap:6px;min-height:0}
+.journey .rsteps li{flex-direction:row;align-items:flex-start;text-align:left;gap:12px;padding:10px 12px;border-radius:14px;cursor:pointer;opacity:.4;transition:opacity .25s,background .25s,box-shadow .25s}
+.journey .rsteps li.done{opacity:.66}
+.journey .rsteps li.on{opacity:1;background:rgba(243,200,150,.08);box-shadow:inset 0 0 0 1px rgba(243,200,150,.35)}
+.journey .rsteps li i{margin:0;width:26px;height:26px;flex:none;border:0;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:600;background:rgba(243,200,150,.18);color:#f3c896;box-shadow:none}
+.journey .rsteps li.on i{background:#f3c896;color:#0e1334}
+.journey .rsteps b{display:block;font-size:17px}
+.rsteps span{display:block;font-size:14px;color:var(--mute);line-height:1.4;margin-top:3px}
+.rsteps p{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.journey .rsteps em{position:static;font:500 11.5px Inter,system-ui,sans-serif;letter-spacing:.01em;text-transform:none;color:#7fd8e6;padding:3px 10px;border-radius:999px;background:rgba(127,216,230,.1);border:1px solid rgba(127,216,230,.28)}
+.journey .rsteps em::before{content:"↔ "}
+.rsteps li:not(.on) span,.rsteps li:not(.on) p{display:none}
+.room.go .rgrid{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@media (max-height:860px) and (min-width:761px){.room .rgrid{margin-top:10px;height:clamp(250px,calc(100vh - 425px),560px)}.journey .rsteps b{font-size:15px}.rsteps span{font-size:13px}}
+@media (max-width:760px){.room .rgrid{grid-template-columns:1fr;height:auto}.rview{height:260px}}
 
 </style>
 </head>
@@ -757,6 +784,7 @@ html{background:#060918}
 <section class="journey plans equip" id="equip" hidden aria-label="Case study"><button class="x" id="equipX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
 
 <section class="journey plans cuts" id="cuts" hidden aria-label="Case study"><button class="x" id="cutsX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
+<section class="journey plans room" id="room" hidden aria-label="Case study"><button class="x" id="roomX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section>
 
 <section class="journey plans" id="plans" hidden aria-label="Case study"><button class="x" id="plansX" aria-label="Close">×</button><p class="pk">Case study</p><h2>Shown on the main screen.</h2></section><section class="qrov" id="qrov" hidden aria-label="Follow on your phone">
   <div class="qrcard">
@@ -3117,70 +3145,70 @@ var qrcode = function() {
     return qrcode;
 }));
 
-/* Sources: every factual claim in the data files cites one of these keys. */
+/* Sources: every factual claim in the data files cites one of these keys.
+   Written by tools/import_deck.py from the editable deck; edit the deck, not this file. */
 const SRC = {
-  who_age:   {t:"WHO, Ageing and health (fact sheet, Oct 2025)", u:"https://www.who.int/news-room/fact-sheets/detail/ageing-and-health"},
-  who_wf:    {t:"WHO, Health workforce (topic page)", u:"https://www.who.int/health-topics/health-workforce"},
-  who_ncd:   {t:"WHO, Noncommunicable diseases (fact sheet, Dec 2026)", u:"https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases"},
-  hcwh:      {t:"Health Care Without Harm & Arup, Health care’s climate footprint (2019)", u:"https://www.arup.com/insights/healthcares-climate-footprint/"},
-  nhs_nz:    {t:"NHS England, Delivering a net zero NHS", u:"https://www.england.nhs.uk/greenernhs/a-net-zero-nhs/"},
-  eia:       {t:"US EIA, CBECS 2018: Health care buildings", u:"https://www.eia.gov/consumption/commercial/pba/health-care.php"},
-  fda_ai:    {t:"US FDA, AI-enabled medical devices (updated Dec 2026)", u:"https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices"},
-  ibm:       {t:"IBM Cost of a Data Breach 2025, via HIPAA Journal", u:"https://www.hipaajournal.com/average-cost-of-a-healthcare-data-breach-2025/"},
-  aha_chg:   {t:"AHA, Change Healthcare cyberattack exposed data of 190 million people (2025)", u:"https://www.aha.org/node/702716"},
-  jhh:       {t:"Johns Hopkins Medicine, Capacity Command Center: 5 years (2021)", u:"https://www.hopkinsmedicine.org/news/articles/2021/03/capacity-command-center-celebrates-5-years-of-improving-patient-safety-access"},
-  humber:    {t:"Canadian Healthcare Technology, Automation at Humber River Hospital (2016)", u:"https://www.canhealth.com/2016/02/03/automation-boosts-performance-at-the-new-humber-river-hospital/"},
-  hdr_humber:{t:"HDR, Humber River Hospital project", u:"https://hdrinc.com/node/2083"},
-  aha_hah:   {t:"AHA, Fact sheet: The Hospital-at-Home program (Nov 2026)", u:"https://www.aha.org/system/files/media/file/2026/11/fact-sheet-the-hospital-at-home-progam.pdf"},
-  mck_home:  {t:"McKinsey, From facility to home (2022)", u:"https://www.mckinsey.com/industries/healthcare/our-insights/from-facility-to-home-how-healthcare-could-shift-by-2025"},
-  chd_clar:  {t:"Center for Health Design, Pebble Project: Methodist Hospital / Clarian", u:"https://healthdesign.org/research-services/pebble-project/partners/methodist-hospitalclarian-health-partners"},
-  ulrich84:  {t:"Ulrich RS, View through a window may influence recovery from surgery, Science (1984)", u:"https://pubmed.ncbi.nlm.nih.gov/6143402/"},
-  fgi26:     {t:"Healthcare Design, FGI releases 2026 Codes and new Handbooks (Sep 2026)", u:"https://healthcaredesignmagazine.com/news/fgi-releases-2026-codes-for-planning-and-design-new-handbook/165444/"},
-  fgi:       {t:"Facility Guidelines Institute (FGI)", u:"https://fgiguidelines.org/"},
-  ashe:      {t:"American Society for Health Care Engineering (ASHE)", u:"https://www.ashe.org/"},
-  nao_nhp:   {t:"UK National Audit Office, Update on the New Hospital Programme (Jan 2026)", u:"https://www.nao.org.uk/wp-content/uploads/2026/01/update-on-the-new-hospital-programme-summary.pdf"},
-  skanska:   {t:"Skanska, Multitrade prefabrication at Miami Valley Hospital (2026)", u:"https://www.skanska.com/us/en/media/news--foresight/project-case-study/transforming-hospital-delivery-through-multitrade-prefabrication"},
+  who_age: {t:"WHO, Ageing and health (fact sheet, Oct 2025)", u:"https://www.who.int/news-room/fact-sheets/detail/ageing-and-health"},
+  who_wf: {t:"WHO, Health workforce (topic page)", u:"https://www.who.int/health-topics/health-workforce"},
+  who_ncd: {t:"WHO, Noncommunicable diseases (fact sheet, Dec 2026)", u:"https://www.who.int/news-room/fact-sheets/detail/noncommunicable-diseases"},
+  hcwh: {t:"Health Care Without Harm & Arup, Health care’s climate footprint (2019)", u:"https://www.arup.com/insights/healthcares-climate-footprint/"},
+  nhs_nz: {t:"NHS England, Delivering a net zero NHS", u:"https://www.england.nhs.uk/greenernhs/a-net-zero-nhs/"},
+  eia: {t:"US EIA, CBECS 2018: Health care buildings", u:"https://www.eia.gov/consumption/commercial/pba/health-care.php"},
+  fda_ai: {t:"US FDA, AI-enabled medical devices (updated Dec 2026)", u:"https://www.fda.gov/medical-devices/digital-health-center-excellence/artificial-intelligence-enabled-medical-devices"},
+  ibm: {t:"IBM Cost of a Data Breach 2025, via HIPAA Journal", u:"https://www.hipaajournal.com/average-cost-of-a-healthcare-data-breach-2025/"},
+  aha_chg: {t:"AHA, Change Healthcare cyberattack exposed data of 190 million people (2025)", u:"https://www.aha.org/node/702716"},
+  jhh: {t:"Johns Hopkins Medicine, Capacity Command Center: 5 years (2021)", u:"https://www.hopkinsmedicine.org/news/articles/2021/03/capacity-command-center-celebrates-5-years-of-improving-patient-safety-access"},
+  humber: {t:"Canadian Healthcare Technology, Automation at Humber River Hospital (2016)", u:"https://www.canhealth.com/2016/02/03/automation-boosts-performance-at-the-new-humber-river-hospital/"},
+  hdr_humber: {t:"HDR, Humber River Hospital project", u:"https://hdrinc.com/node/2083"},
+  aha_hah: {t:"AHA, Fact sheet: The Hospital-at-Home program (Nov 2026)", u:"https://www.aha.org/system/files/media/file/2026/11/fact-sheet-the-hospital-at-home-progam.pdf"},
+  mck_home: {t:"McKinsey, From facility to home (2022)", u:"https://www.mckinsey.com/industries/healthcare/our-insights/from-facility-to-home-how-healthcare-could-shift-by-2025"},
+  chd_clar: {t:"Center for Health Design, Pebble Project: Methodist Hospital / Clarian", u:"https://healthdesign.org/research-services/pebble-project/partners/methodist-hospitalclarian-health-partners"},
+  ulrich84: {t:"Ulrich RS, View through a window may influence recovery from surgery, Science (1984)", u:"https://pubmed.ncbi.nlm.nih.gov/6143402/"},
+  fgi26: {t:"Healthcare Design, FGI releases 2026 Codes and new Handbooks (Sep 2026)", u:"https://healthcaredesignmagazine.com/news/fgi-releases-2026-codes-for-planning-and-design-new-handbook/165444/"},
+  fgi: {t:"Facility Guidelines Institute (FGI)", u:"https://fgiguidelines.org/"},
+  ashe: {t:"American Society for Health Care Engineering (ASHE)", u:"https://www.ashe.org/"},
+  nao_nhp: {t:"UK National Audit Office, Update on the New Hospital Programme (Jan 2026)", u:"https://www.nao.org.uk/wp-content/uploads/2026/01/update-on-the-new-hospital-programme-summary.pdf"},
+  skanska: {t:"Skanska, Multitrade prefabrication at Miami Valley Hospital (2026)", u:"https://www.skanska.com/us/en/media/news--foresight/project-case-study/transforming-hospital-delivery-through-multitrade-prefabrication"},
   enr_wuhan: {t:"ENR, Crews complete Wuhan hospital in 10 days (2020)", u:"https://enr.com/articles/48614-crews-complete-wuhan-hospital-in-10-days-near-completion-on-second-coronavirus-facility"},
-  ucl_dm:    {t:"UCL, AI equal to experts in detecting eye diseases (Moorfields & DeepMind, Nature Medicine 2018)", u:"https://www.ucl.ac.uk/news/2018/aug/artificial-intelligence-equal-experts-detecting-eye-diseases"},
+  ucl_dm: {t:"UCL, AI equal to experts in detecting eye diseases (Moorfields & DeepMind, Nature Medicine 2018)", u:"https://www.ucl.ac.uk/news/2018/aug/artificial-intelligence-equal-experts-detecting-eye-diseases"},
   sie_mater: {t:"Siemens Healthineers, Mater Private: digital twin workflow simulation", u:"https://www.siemens-healthineers.com/services/value-partnerships/asset-center/case-studies/mater-private-workflow-simulation"},
-  pmo_wh:    {t:"Singapore PMO, Official opening of Woodlands Health Campus (2024)", u:"https://www.pmo.gov.sg/newsroom/sm-lee-hsien-loong-at-the-official-opening-of-the-woodlands-health-campus"},
-  corenetx:  {t:"URA Singapore, CORENET X mandatory submissions from 1 Oct 2025", u:"https://www.ura.gov.sg/guidelines/circulars/dc25-07/"},
-  iso19650:  {t:"ISO 19650-1:2018, Information management using BIM", u:"https://www.iso.org/standard/68078.html"},
-  nhgri:     {t:"NHGRI, The cost of sequencing a human genome", u:"https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost"},
-  ge100k:    {t:"Genomics England, 100,000 Genomes Project", u:"https://www.genomicsengland.co.uk/initiatives/100000-genomes-project"},
-  forma:     {t:"Autodesk Forma", u:"https://www.autodesk.com/products/forma/overview"},
-  tandem:    {t:"Autodesk Tandem (digital twins)", u:"https://intandem.autodesk.com/"},
-  chd:       {t:"The Center for Health Design (evidence-based design research)", u:"https://www.healthdesign.org/"}
+  pmo_wh: {t:"Singapore PMO, Official opening of Woodlands Health Campus (2024)", u:"https://www.pmo.gov.sg/newsroom/sm-lee-hsien-loong-at-the-official-opening-of-the-woodlands-health-campus"},
+  corenetx: {t:"URA Singapore, CORENET X mandatory submissions from 1 Oct 2025", u:"https://www.ura.gov.sg/guidelines/circulars/dc25-07/"},
+  iso19650: {t:"ISO 19650-1:2018, Information management using BIM", u:"https://www.iso.org/standard/68078.html"},
+  nhgri: {t:"NHGRI, The cost of sequencing a human genome", u:"https://www.genome.gov/about-genomics/fact-sheets/Sequencing-Human-Genome-cost"},
+  ge100k: {t:"Genomics England, 100,000 Genomes Project", u:"https://www.genomicsengland.co.uk/initiatives/100000-genomes-project"},
+  forma: {t:"Autodesk Forma", u:"https://www.autodesk.com/products/forma/overview"},
+  tandem: {t:"Autodesk Tandem (digital twins)", u:"https://intandem.autodesk.com/"},
+  chd: {t:"The Center for Health Design (evidence-based design research)", u:"https://www.healthdesign.org/"},
+  bcis_nhs: {t:"BCIS, NHS backlog maintenance rises to over £17.3 billion (ERIC 2025/26, Nov 2026)", u:"https://www.bcis.co.uk/news/cost-to-clear-nhs-backlog-maintenance-nears-16-billion/"},
+  fgi2006: {t:"FMLink, 2006 Guidelines make single-patient rooms the standard (2006)", u:"https://www.fmlink.com/new-healthcare-facility-guidelines-call-for-single-patient-rooms-as-the-standard/"},
+  hbn: {t:"NHS England, Health Building Notes", u:"https://www.england.nhs.uk/estates/health-building-notes/"},
+  ibm_glob: {t:"IBM Cost of a Data Breach 2025 (global average), via HIPAA Journal", u:"https://www.hipaajournal.com/average-cost-of-a-healthcare-data-breach-2025/"}
 };
 
 /* Maturity labels: how proven each idea is today. */
-const MAT = {
-  now:      {l:"Available now", d:"Commercially available and in use in hospitals or AEC practice today."},
-  emerging: {l:"Emerging", d:"Being piloted or tested; early adopters, limited evidence at scale."},
-  spec:     {l:"Speculative", d:"Long-term possibility; research stage or extrapolation, not yet proven."}
-};
+const MAT = {now:{l:"Available now", d:"Commercially available and in use in hospitals or AEC practice today."}, emerging:{l:"Emerging", d:"Being piloted or tested; early adopters, limited evidence at scale."}, spec:{l:"Speculative", d:"Long-term possibility; research stage or extrapolation, not yet proven."}};
 
 /* PART 1: How hospitals are planned today, and the challenges in that process. */
-SRC.bcis_nhs = {t:"BCIS, NHS backlog maintenance rises to over £17.3 billion (ERIC 2025/26, Nov 2026)", u:"https://www.bcis.co.uk/news/cost-to-clear-nhs-backlog-maintenance-nears-16-billion/"};
-SRC.fgi2006 = {t:"FMLink, 2006 Guidelines make single-patient rooms the standard (2006)", u:"https://www.fmlink.com/new-healthcare-facility-guidelines-call-for-single-patient-rooms-as-the-standard/"};
-SRC.hbn = {t:"NHS England, Health Building Notes", u:"https://www.england.nhs.uk/estates/health-building-notes/"};
-SRC.ibm_glob = {t:"IBM Cost of a Data Breach 2025 (global average), via HIPAA Journal", u:"https://www.hipaajournal.com/average-cost-of-a-healthcare-data-breach-2025/"};
-
 const L0 = {
-  id:"l0", title:"Hospital Planning Today", kicker:"Part 1 · How we plan today",
+  id:"l0", title:"Hospital Planning Today",
+  kicker:"Part 1 · How we plan today",
+  map:["Hospital Planning", "Today"],
   intro:"Before looking forward: how are hospitals planned, designed and delivered now? The process works, but it is slow, sequential, department-by-department, and loses much of its information at handover.",
   branches:[
   {
-    id:"l0-proc", label:"The Planning Process", lead:"A sequential, stage-gated journey from need to handover.",
+    id:"l0-proc",
+    label:"The Planning Process",
+    lead:"A sequential, stage-gated journey from need to handover.",
     what:"Most hospital projects follow a linear sequence: service and demand planning, a functional brief with area schedules, a master plan, concept and detailed design, documentation, construction, commissioning and handover. Each stage is approved before the next begins.",
     why:"Public funding, regulatory approvals and risk management favour clear gates and fixed scope. It is a proven way to control large, complex projects.",
     solves:"Accountability and cost control: everyone knows what was agreed at each gate.",
     planning:"The brief is fixed early, often years before opening, and is based largely on historical activity. Changes later in the process are slow and expensive.",
-    examples:[["England’s New Hospital Programme runs in waves, with final hospitals expected to open in 2045–46, subject to business-case approvals.","nao_nhp"],["NHS Health Building Notes give best-practice guidance on the design and planning of new healthcare buildings and on adapting existing ones.","hbn"]],
+    examples:[["England’s New Hospital Programme runs in waves, with final hospitals expected to open in 2045–46, subject to business-case approvals.", "nao_nhp"], ["NHS Health Building Notes give best-practice guidance on the design and planning of new healthcare buildings and on adapting existing ones.", "hbn"]],
     arch:"Planners spend much of their effort translating clinical needs into area schedules and room lists, then re-validating them at every gate.",
     bim:"Information is re-created at each stage: brief in spreadsheets, rooms in a database, geometry in BIM, handover in documents.",
     next:"The process is starting to become iterative and data-led (see Part 4), but stage gates will remain for funding and approvals.",
-    stats:[["2045–46","last NHP hospitals expected to open","nao_nhp"],["46","schemes in England’s current programme","nao_nhp"]],
+    stats:[["2045–46", "last NHP hospitals expected to open", "nao_nhp"], ["46", "schemes in England’s current programme", "nao_nhp"]],
     subs:[
       {id:"l0-proc-demand", label:"Service and demand planning", st:"now", d:"Activity forecasts and service models set how many beds, theatres and rooms are needed.", p:"Usually projected from historical activity, which can lock in yesterday’s care model."},
       {id:"l0-proc-brief", label:"Functional brief and area schedules", st:"now", d:"Department-by-department lists of rooms, areas and relationships.", p:"Largely spreadsheet-based; becomes the contract between client and designer.", s:["hbn"]},
@@ -3191,18 +3219,20 @@ const L0 = {
     ]
   },
   {
-    id:"l0-std", label:"Standards and Guidelines", lead:"Minimum requirements that shape every room.",
+    id:"l0-std",
+    label:"Standards and Guidelines",
+    lead:"Minimum requirements that shape every room.",
     what:"Hospitals are planned against national guidelines: the FGI Guidelines and Codes in the US, Health Building Notes and Health Technical Memoranda in England, and equivalent codes elsewhere, alongside life-safety and infection-control rules.",
     why:"Guidelines encode decades of lessons on safety, infection control and accessibility, and are adopted into law by many jurisdictions.",
     solves:"A consistent, defensible minimum standard across projects and designers.",
     planning:"Room sizes, clearances, ventilation, adjacencies and support spaces are largely set by guidelines before design creativity begins.",
-    examples:[["The 2006 edition of the US Guidelines made single-patient rooms the standard for new medical/surgical and postpartum units, the first such recommendation since the guidelines began in 1947.","fgi2006"],["FGI’s 2026 Codes focus exclusively, for the first time, on minimum planning and design requirements, with separate Handbooks and the FGI OneSource digital platform.","fgi26"],["NHS Health Building Notes guide briefing and design for NHS building programmes.","hbn"]],
+    examples:[["The 2006 edition of the US Guidelines made single-patient rooms the standard for new medical/surgical and postpartum units, the first such recommendation since the guidelines began in 1947.", "fgi2006"], ["FGI’s 2026 Codes focus exclusively, for the first time, on minimum planning and design requirements, with separate Handbooks and the FGI OneSource digital platform.", "fgi26"], ["NHS Health Building Notes guide briefing and design for NHS building programmes.", "hbn"]],
     arch:"Knowing the guidelines deeply is core expertise; compliance is checked manually, drawing by drawing.",
     bim:"Most guideline requirements are not yet machine-readable, so automated checking remains limited.",
     next:"Expect guidelines to become digital and modular, opening the door to automated compliance checking.",
-    stats:[["2006","single rooms become the US standard","fgi2006"],["2026","FGI Codes reorganised as minimum requirements","fgi26"]],
+    stats:[["2006", "single rooms become the US standard", "fgi2006"], ["2026", "FGI Codes reorganised as minimum requirements", "fgi26"]],
     subs:[
-      {id:"l0-std-fgi", label:"FGI Guidelines and Codes", st:"now", d:"US guidelines for hospitals, outpatient and residential care, updated on a regular cycle.", p:"Define minimum room sizes, clearances and support spaces.", s:["fgi26","fgi"]},
+      {id:"l0-std-fgi", label:"FGI Guidelines and Codes", st:"now", d:"US guidelines for hospitals, outpatient and residential care, updated on a regular cycle.", p:"Define minimum room sizes, clearances and support spaces.", s:["fgi26", "fgi"]},
       {id:"l0-std-hbn", label:"Health Building Notes and HTMs", st:"now", d:"NHS England’s design and engineering guidance.", p:"Basis for NHS briefs and design reviews.", s:["hbn"]},
       {id:"l0-std-single", label:"Single-patient room standard", st:"now", d:"Single rooms have been the US standard for new med/surg units since 2006.", p:"Larger floor plates and more staff walking, offset by infection control and privacy.", s:["fgi2006"]},
       {id:"l0-std-ipc", label:"Infection control requirements", st:"now", d:"Ventilation rates, pressure regimes, finishes and hand-hygiene stations.", p:"Drive MEP sizing and room detailing.", s:["ashe"]},
@@ -3210,16 +3240,41 @@ const L0 = {
     ]
   },
   {
-    id:"l0-model", label:"The Departmental Hospital", lead:"Departments as silos, patients moving between fixed-acuity units.",
+    id:"l0-chal",
+    label:"Planning Challenges We Face",
+    kicker:"Part 3 · The challenges we face",
+    lead:"Ageing estates, rising costs and buildings that are outdated on opening.",
+    what:"Today’s process struggles with ageing estates, cost escalation, long lead times, fragmented data and the risk that a hospital is obsolete when it opens.",
+    why:"Healthcare is changing faster than buildings can be planned and built.",
+    solves:"Naming the problems makes the case for the changes explored next.",
+    planning:"Planners must design for uncertainty: flexibility, expansion and data that outlive the original brief.",
+    examples:[["NHS backlog maintenance in England rose 9.1% to £17.35 billion in 2025/26; 56% of it is high or significant risk.", "bcis_nhs"], ["NAO: new hospital schemes could cost around 50% more than estimated in 2023.", "nao_nhp"]],
+    arch:"Design must anticipate change rather than optimise for a frozen brief.",
+    bim:"Fragmented data is a challenge you can solve: structured, validated information that survives handover.",
+    next:"These challenges, together with the external pressures in Part 2, drive the future hospital in Part 4.",
+    stats:[["£17.35bn", "NHS backlog maintenance, 2025/26", "bcis_nhs"], ["56%", "of it high or significant risk", "bcis_nhs"], ["~50%", "cost increase on schemes since 2023", "nao_nhp"]],
+    subs:[
+      {id:"l0-chal-estate", label:"Ageing estates and backlog", st:"now", d:"NHS backlog maintenance reached £17.35bn in 2025/26.", p:"Refurbish or replace decisions dominate capital plans.", s:["bcis_nhs"]},
+      {id:"l0-chal-time", label:"Long lead times", st:"now", d:"Programmes stretch over decades.", p:"Briefs must assume change between approval and opening.", s:["nao_nhp"]},
+      {id:"l0-chal-cost", label:"Cost escalation", st:"now", d:"Scheme costs rising faster than budgets.", p:"Standardisation and compact planning become essential.", s:["nao_nhp"]},
+      {id:"l0-chal-obsolete", label:"Obsolete on opening", st:"now", d:"Clinical models change during long programmes.", p:"Soft space, universal rooms and expansion zones."},
+      {id:"l0-chal-data", label:"Fragmented project data", st:"now", d:"Brief, design, construction and operations in separate systems.", p:"A common data environment and owner-defined information requirements.", s:["iso19650"]},
+      {id:"l0-chal-workforce", label:"Designing for scarce staff", st:"now", d:"Layouts must work with fewer clinicians per patient.", p:"Visibility, short walking distances and automation of logistics.", s:["who_wf"]}
+    ]
+  },
+  {
+    id:"l0-model",
+    label:"The Departmental Hospital",
+    lead:"Departments as silos, patients moving between fixed-acuity units.",
     what:"The dominant model is a podium of diagnostic and treatment departments with an inpatient bed tower above. Each department is briefed, planned and owned separately; patients move between ICU, step-down and ward as their condition changes.",
     why:"It mirrors how hospitals are organised and funded: by specialty and department.",
     solves:"Clear ownership and specialised environments for each service.",
     planning:"Adjacency matrices connect departments, but each one is optimised largely on its own terms.",
-    examples:[["Moving patients between fixed-acuity units creates transfers and handoffs; an acuity-adaptable unit at Methodist/Clarian cut transfers by 90%.","chd_clar"],["Single rooms increase floor area and nurse walking: at Humber River, walking was modelled at 11.6 km per shift without step-saving design.","humber"]],
+    examples:[["Moving patients between fixed-acuity units creates transfers and handoffs; an acuity-adaptable unit at Methodist/Clarian cut transfers by 90%.", "chd_clar"], ["Single rooms increase floor area and nurse walking: at Humber River, walking was modelled at 11.6 km per shift without step-saving design.", "humber"]],
     arch:"Department-by-department design can miss whole-hospital flows and shared opportunities.",
     bim:"Models are organised by department, which is useful for design but rarely matches how operations want to query the building.",
     next:"Shared platforms and universal rooms are replacing departmental silos (see Part 4).",
-    stats:[["−90%","transfers when rooms adapt instead of patients moving","chd_clar"]],
+    stats:[["−90%", "transfers when rooms adapt instead of patients moving", "chd_clar"]],
     subs:[
       {id:"l0-model-podium", label:"Podium and tower", st:"now", d:"Diagnostics and treatment in the podium, beds in a tower above.", p:"Efficient vertical adjacency; hard to expand either part independently."},
       {id:"l0-model-fixed", label:"Fixed-acuity wards", st:"now", d:"Separate ICU, step-down and ward units.", p:"Patients transfer as acuity changes.", s:["chd_clar"]},
@@ -3229,12 +3284,14 @@ const L0 = {
     ]
   },
   {
-    id:"l0-tools", label:"Design Tools and BIM Today", lead:"BIM is widely used, but mainly as a coordination and drawing tool.",
+    id:"l0-tools",
+    label:"Design Tools and BIM Today",
+    lead:"BIM is widely used, but mainly as a coordination and drawing tool.",
     what:"Most hospital projects are modelled in BIM tools such as Revit and coordinated in federated models. But briefs live in spreadsheets, room data in separate databases, compliance is checked by eye, and contractual deliverables are still largely 2D drawings and PDFs.",
     why:"Contracts, approvals and skills are built around drawings; data standards across tools are still maturing.",
     solves:"BIM has already cut clashes and improved coordination and visualisation.",
     planning:"Planning data and design data are often disconnected: a change to the brief must be re-entered by hand.",
-    examples:[["ISO 19650 provides the framework for information management, but adoption and data quality vary widely.","iso19650"],["Singapore’s CORENET X shows where regulators are heading: model-based submissions, mandatory since October 2025 for large projects.","corenetx"]],
+    examples:[["ISO 19650 provides the framework for information management, but adoption and data quality vary widely.", "iso19650"], ["Singapore’s CORENET X shows where regulators are heading: model-based submissions, mandatory since October 2025 for large projects.", "corenetx"]],
     arch:"Much time is spent keeping drawings, schedules and room data consistent with each other.",
     bim:"BIM managers police naming, parameters and coordination, often with limited automation and little reuse between projects.",
     next:"The gap between ‘BIM as drawings’ and ‘BIM as data’ is the biggest opportunity in Part 4.",
@@ -3248,16 +3305,18 @@ const L0 = {
     ]
   },
   {
-    id:"l0-deliv", label:"Procurement and Delivery", lead:"Long programmes, mostly built on site.",
+    id:"l0-deliv",
+    label:"Procurement and Delivery",
+    lead:"Long programmes, mostly built on site.",
     what:"Hospitals are procured through traditional design-bid-build, design-and-build or public-private partnerships, and largely constructed on site. Large hospitals routinely take many years from business case to opening.",
     why:"Complexity, public funding cycles and approvals make hospital programmes long and risk-averse.",
     solves:"Competitive pricing and risk transfer to contractors.",
     planning:"Long timelines mean the building opens to a healthcare system that has changed since the brief was written.",
-    examples:[["The NAO concluded in 2023 that the target of 40 new hospitals by 2030 was not achievable; by 2026 most schemes were planned later than previously reported.","nao_nhp"],["The programme’s new standard design, Hospital 2.0, aims to reduce cost and improve how hospitals operate; the first to use it, Milton Keynes, is planned for 2031–32.","nao_nhp"]],
+    examples:[["The NAO concluded in 2023 that the target of 40 new hospitals by 2030 was not achievable; by 2026 most schemes were planned later than previously reported.", "nao_nhp"], ["The programme’s new standard design, Hospital 2.0, aims to reduce cost and improve how hospitals operate; the first to use it, Milton Keynes, is planned for 2031–32.", "nao_nhp"]],
     arch:"Design teams often hand over to contractors mid-stream, losing design intent and data.",
     bim:"Each party builds its own model; information is translated, not shared.",
     next:"Standardised designs and off-site manufacturing are the main levers to shorten programmes.",
-    stats:[["2031–32","first Hospital 2.0 scheme (Milton Keynes)","nao_nhp"],["~50%","higher scheme costs than estimated in 2023","nao_nhp"]],
+    stats:[["2031–32", "first Hospital 2.0 scheme (Milton Keynes)", "nao_nhp"], ["~50%", "higher scheme costs than estimated in 2023", "nao_nhp"]],
     subs:[
       {id:"l0-deliv-dbb", label:"Design-bid-build", st:"now", d:"Design completed, then tendered to contractors.", p:"Clear separation; limited contractor input to design."},
       {id:"l0-deliv-db", label:"Design-and-build and PPP", st:"now", d:"Contractor or consortium takes design and construction risk.", p:"Earlier buildability input; design intent can be diluted."},
@@ -3265,46 +3324,30 @@ const L0 = {
       {id:"l0-deliv-site", label:"Site-based construction", st:"now", d:"Most work done in situ by many trades.", p:"Quality and schedule depend on site conditions and labour."},
       {id:"l0-deliv-ve", label:"Value engineering", st:"now", d:"Late cost-cutting to meet budgets.", p:"Often removes flexibility and future capacity first."}
     ]
-  },
-  {
-    id:"l0-chal", label:"Planning Challenges We Face", lead:"Ageing estates, rising costs and buildings that are outdated on opening.",
-    what:"Today’s process struggles with ageing estates, cost escalation, long lead times, fragmented data and the risk that a hospital is obsolete when it opens.",
-    why:"Healthcare is changing faster than buildings can be planned and built.",
-    solves:"Naming the problems makes the case for the changes explored next.",
-    planning:"Planners must design for uncertainty: flexibility, expansion and data that outlive the original brief.",
-    examples:[["NHS backlog maintenance in England rose 9.1% to £17.35 billion in 2025/26; 56% of it is high or significant risk.","bcis_nhs"],["NAO: new hospital schemes could cost around 50% more than estimated in 2023.","nao_nhp"]],
-    arch:"Design must anticipate change rather than optimise for a frozen brief.",
-    bim:"Fragmented data is a challenge you can solve: structured, validated information that survives handover.",
-    next:"These challenges, together with the external pressures in Part 2, drive the future hospital in Part 4.",
-    stats:[["£17.35bn","NHS backlog maintenance, 2025/26","bcis_nhs"],["56%","of it high or significant risk","bcis_nhs"],["~50%","cost increase on schemes since 2023","nao_nhp"]],
-    subs:[
-      {id:"l0-chal-estate", label:"Ageing estates and backlog", st:"now", d:"NHS backlog maintenance reached £17.35bn in 2025/26.", p:"Refurbish or replace decisions dominate capital plans.", s:["bcis_nhs"]},
-      {id:"l0-chal-time", label:"Long lead times", st:"now", d:"Programmes stretch over decades.", p:"Briefs must assume change between approval and opening.", s:["nao_nhp"]},
-      {id:"l0-chal-cost", label:"Cost escalation", st:"now", d:"Scheme costs rising faster than budgets.", p:"Standardisation and compact planning become essential.", s:["nao_nhp"]},
-      {id:"l0-chal-obsolete", label:"Obsolete on opening", st:"now", d:"Clinical models change during long programmes.", p:"Soft space, universal rooms and expansion zones."},
-      {id:"l0-chal-data", label:"Fragmented project data", st:"now", d:"Brief, design, construction and operations in separate systems.", p:"A common data environment and owner-defined information requirements.", s:["iso19650"]},
-      {id:"l0-chal-workforce", label:"Designing for scarce staff", st:"now", d:"Layouts must work with fewer clinicians per patient.", p:"Visibility, short walking distances and automation of logistics.", s:["who_wf"]}
-    ]
   }
   ]
 };
 
-/* LEVEL 01: Macro. The forces transforming healthcare. */
+/* PART 2 and 3: The forces transforming healthcare, and the challenges ahead. */
 const L1 = {
-  id:"l1", title:"The Future of Healthcare", kicker:"Level 01 · Macro perspective",
+  id:"l1", title:"What’s Changing in Healthcare",
+  kicker:"Part 2 · What’s changing",
+  map:["What’s Changing", "in Healthcare"],
   intro:"Six forces are reshaping what healthcare is, where it happens and who delivers it. Every one of them eventually lands on a floor plan.",
   branches:[
   {
-    id:"l1-demo", label:"Healthcare Demographics", lead:"More people, living longer, with more long-term conditions.",
+    id:"l1-demo",
+    label:"Healthcare Demographics",
+    lead:"More people, living longer, with more long-term conditions.",
     what:"Population ageing and the rise of chronic, noncommunicable disease are the single largest drivers of future healthcare demand. Older patients carry multiple conditions, stay longer and need coordinated rather than episodic care.",
     why:"Falling fertility and rising life expectancy are global, not just a high-income phenomenon. The fastest ageing is now happening in low- and middle-income countries.",
     solves:"Understanding the demographic curve lets planners size services for the demand of 2040, not the census of today.",
     planning:"Demand shifts from acute episodes toward chronic management, rehabilitation, diagnostics and frailty-friendly environments. Bed models, outpatient capacity and community services must be planned as one system.",
-    examples:[["WHO projects that by 2030 one in six people worldwide will be aged 60 or over, and that the 60+ population will double to 2.1 billion by 2050.","who_age"],["People aged 80+ are expected to triple between 2020 and 2050 to 426 million.","who_age"],["NCDs caused 45 million deaths in 2023, 74% of all deaths globally.","who_ncd"]],
+    examples:[["WHO projects that by 2030 one in six people worldwide will be aged 60 or over, and that the 60+ population will double to 2.1 billion by 2050.", "who_age"], ["People aged 80+ are expected to triple between 2020 and 2050 to 426 million.", "who_age"], ["NCDs caused 45 million deaths in 2023, 74% of all deaths globally.", "who_ncd"]],
     arch:"Design for frailty and dementia by default: wayfinding, falls prevention, daylight, acoustic calm, family space. Plan outpatient and diagnostic capacity to grow faster than inpatient beds.",
     bim:"Room data must carry accessibility, bariatric and dementia-friendly parameters so compliance can be checked automatically, not by eye.",
     next:"Expect more geriatric emergency departments, frailty units and integrated hospital-to-home pathways. Capacity planning tools will model demographic scenarios rather than projecting historical activity forward.",
-    stats:[["1 in 6","people will be 60+ by 2030","who_age"],["426M","people aged 80+ by 2050","who_age"],["74%","of global deaths are from NCDs (2023)","who_ncd"]],
+    stats:[["1 in 6", "people will be 60+ by 2030", "who_age"], ["426M", "people aged 80+ by 2050", "who_age"], ["74%", "of global deaths are from NCDs (2023)", "who_ncd"]],
     subs:[
       {id:"l1-demo-aging", label:"Aging populations", st:"now", d:"The 60+ population will double to 2.1 billion by 2050.", p:"Plan for frailty, dementia and multi-morbidity across every department, not only geriatrics.", s:["who_age"]},
       {id:"l1-demo-growth", label:"Population growth", st:"now", d:"Growth is concentrated in Africa and South Asia, while many high-income countries plateau.", p:"Greenfield capacity in growing regions; reconfiguration of ageing estates elsewhere."},
@@ -3314,18 +3357,20 @@ const L1 = {
     ]
   },
   {
-    id:"l1-tech", label:"Technological Transformation", lead:"From tools that record care to systems that predict and act.",
+    id:"l1-tech",
+    label:"Technological Transformation",
+    lead:"From tools that record care to systems that predict and act.",
     what:"AI, robotics, connected devices and simulation are moving from pilot projects into routine clinical and operational use. The hospital is becoming a data-generating platform as much as a building.",
     why:"Computing power, cloud infrastructure and regulatory pathways have matured, while workforce shortages create a strong pull for automation.",
     solves:"Technology absorbs repetitive work, flags deterioration earlier and turns operational data into real-time decisions.",
     planning:"Technology changes adjacencies (remote reading of imaging), circulation (robots in corridors), infrastructure (data, power, network redundancy) and new room types (command centres, server and robot docking spaces).",
-    examples:[["The FDA reports over 1,700 AI-enabled medical devices authorised for the US market as of September 2026, the majority in radiology.","fda_ai"],["Moorfields Eye Hospital and DeepMind showed an AI system recommending the correct referral for OCT eye scans more than 94% of the time, matching experts.","ucl_dm"],["Humber River Hospital, Toronto (2015, designed by HDR), uses automated guided vehicles capable of delivering about 75% of supplies.","humber"]],
+    examples:[["The FDA reports over 1,700 AI-enabled medical devices authorised for the US market as of September 2026, the majority in radiology.", "fda_ai"], ["Moorfields Eye Hospital and DeepMind showed an AI system recommending the correct referral for OCT eye scans more than 94% of the time, matching experts.", "ucl_dm"], ["Humber River Hospital, Toronto (2015, designed by HDR), uses automated guided vehicles capable of delivering about 75% of supplies.", "humber"]],
     arch:"Treat technology as a spatial brief item: docking, charging, routes, sensor coverage and screens need locations, not afterthoughts.",
     bim:"Model devices, networks and robot routes as first-class elements with data. Technology refresh cycles (3–7 years) are far shorter than building life (40+ years).",
     next:"AI triage and imaging support become standard; ambient documentation reduces screen time; robots move from logistics into more clinical support. Fully autonomous clinical decision-making remains speculative.",
-    stats:[[">1,700","AI-enabled devices authorised by the FDA (Sep 2026)","fda_ai"],[">94%","correct referral rate, AI on eye OCT scans","ucl_dm"],["~75%","of supplies deliverable by AGVs at Humber River","humber"]],
+    stats:[[">1,700", "AI-enabled devices authorised by the FDA (Sep 2026)", "fda_ai"], [">94%", "correct referral rate, AI on eye OCT scans", "ucl_dm"], ["~75%", "of supplies deliverable by AGVs at Humber River", "humber"]],
     subs:[
-      {id:"l1-tech-ai", label:"Artificial Intelligence", st:"now", d:"Imaging AI, early-warning scores, ambient scribing and capacity forecasting are in clinical use.", p:"Changes reading-room models, frees clinician time, and needs compute, data governance and screen-rich workspaces.", s:["fda_ai","ucl_dm"]},
+      {id:"l1-tech-ai", label:"Artificial Intelligence", st:"now", d:"Imaging AI, early-warning scores, ambient scribing and capacity forecasting are in clinical use.", p:"Changes reading-room models, frees clinician time, and needs compute, data governance and screen-rich workspaces.", s:["fda_ai", "ucl_dm"]},
       {id:"l1-tech-robot", label:"Robotics", st:"now", d:"Surgical robots, pharmacy automation and autonomous delivery robots are commercially mature.", p:"Larger ORs, robot-friendly corridors, lift capacity, docking bays and service routes separated from patients.", s:["humber"]},
       {id:"l1-tech-predict", label:"Predictive Analytics", st:"now", d:"Models forecast admissions, discharges, deterioration and equipment failure.", p:"Enables smaller safety margins in capacity planning when paired with operational discipline.", s:["jhh"]},
       {id:"l1-tech-twin", label:"Digital Twins", st:"emerging", d:"Live virtual replicas of spaces, systems and workflows used to test changes before making them.", p:"Requires structured asset data from design through handover; twins are only as good as the BIM they start from.", s:["sie_mater"]},
@@ -3334,104 +3379,117 @@ const L1 = {
     ]
   },
   {
-    id:"l1-del", label:"Healthcare Delivery Models", lead:"Care moves out of the hospital, and the hospital moves up in acuity.",
+    id:"l1-del",
+    label:"Healthcare Delivery Models",
+    lead:"Care moves out of the hospital, and the hospital moves up in acuity.",
     what:"Delivery is shifting from a single campus to a network: prevention in the community, diagnostics and procedures in ambulatory centres, acute care at home where safe, and the hospital reserved for the sickest patients.",
     why:"Cost pressure, patient preference, digital monitoring and policy changes such as the US hospital-at-home waiver are all pushing care toward lower-cost settings.",
     solves:"Reduces avoidable admissions and bed pressure, lowers cost per episode and brings care closer to where people live.",
     planning:"The inpatient hospital becomes smaller but more intense: higher acuity, more ICU-capable rooms, more imaging and procedural capacity. Planning moves from a building to a network.",
-    examples:[["Congress extended the US Acute Hospital Care at Home program until 30 September 2030; a 2024 CMS report found participants generally had lower mortality, readmission and spending in the 30 days after discharge.","aha_hah"],["McKinsey estimated up to $265 billion of Medicare care services (up to 25% of cost of care) could shift from facilities to the home by 2025.","mck_home"],["Woodlands Health, Singapore runs WH@Home alongside a hospital whose spaces can be rapidly converted to isolation or critical care.","pmo_wh"]],
+    examples:[["Congress extended the US Acute Hospital Care at Home program until 30 September 2030; a 2024 CMS report found participants generally had lower mortality, readmission and spending in the 30 days after discharge.", "aha_hah"], ["McKinsey estimated up to $265 billion of Medicare care services (up to 25% of cost of care) could shift from facilities to the home by 2025.", "mck_home"], ["Woodlands Health, Singapore runs WH@Home alongside a hospital whose spaces can be rapidly converted to isolation or critical care.", "pmo_wh"]],
     arch:"Design the network, not the object: hub hospitals, ambulatory centres and home-care logistics bases. Ambulatory buildings are cheaper to build and operate than inpatient towers.",
     bim:"Portfolio-level data standards so that space, assets and utilisation can be compared across many smaller sites.",
     next:"Virtual wards and hospital-at-home become routine for selected conditions. Expect more stand-alone ambulatory surgery and diagnostic centres, and hospitals with a higher share of critical-care-capable beds.",
-    stats:[["2030","US hospital-at-home waiver extended to","aha_hah"],["$265B","of Medicare care could shift to home (estimate)","mck_home"],["82 vs 193","kBtu/ft² energy use: outpatient vs inpatient (US)","eia"]],
+    stats:[["2030", "US hospital-at-home waiver extended to", "aha_hah"], ["$265B", "of Medicare care could shift to home (estimate)", "mck_home"], ["82 vs 193", "kBtu/ft² energy use: outpatient vs inpatient (US)", "eia"]],
     subs:[
       {id:"l1-del-prevent", label:"Preventive healthcare", st:"now", d:"Screening, vaccination and lifestyle programmes reduce later acute demand.", p:"Community wellness and screening spaces in retail-like, accessible locations."},
       {id:"l1-del-personal", label:"Personalized medicine", st:"emerging", d:"Treatment tailored to genetics, biomarkers and lifestyle.", p:"More diagnostic labs, genomic sequencing and counselling space; data infrastructure.", s:["ge100k"]},
-      {id:"l1-del-home", label:"Home-based healthcare", st:"now", d:"Hospital-at-home and virtual wards deliver acute care with remote monitoring and visiting teams.", p:"Needs logistics hubs, remote monitoring centres and fewer, more acute beds.", s:["aha_hah","mck_home"]},
+      {id:"l1-del-home", label:"Home-based healthcare", st:"now", d:"Hospital-at-home and virtual wards deliver acute care with remote monitoring and visiting teams.", p:"Needs logistics hubs, remote monitoring centres and fewer, more acute beds.", s:["aha_hah", "mck_home"]},
       {id:"l1-del-tele", label:"Telemedicine", st:"now", d:"Video consults, tele-ICU and remote specialist reading.", p:"Acoustic, lighting and camera-ready consult rooms; virtual care hubs instead of more clinic rooms."},
       {id:"l1-del-decentral", label:"Decentralized healthcare", st:"emerging", d:"Services distributed across neighbourhood hubs, pharmacies and mobile units.", p:"Standardised, repeatable small facilities; network-level planning.", s:["pmo_wh"]},
       {id:"l1-del-amb", label:"Ambulatory care", st:"now", d:"Same-day surgery and procedures move out of inpatient settings.", p:"Day-surgery centres with efficient patient flow; inpatient ORs reserved for complex cases.", s:["eia"]}
     ]
   },
   {
-    id:"l1-eco", label:"Economics and Sustainability", lead:"Hospitals are expensive to build, more expensive to run, and carbon-intensive.",
+    id:"l1-eco",
+    label:"Economics and Sustainability",
+    lead:"Hospitals are expensive to build, more expensive to run, and carbon-intensive.",
     what:"Healthcare systems face rising costs, tight capital and binding climate commitments. Hospitals are among the most energy-intensive building types, and operating costs over their life dwarf the cost of construction.",
     why:"Ageing demand outpaces funding, while governments and health systems commit to net zero.",
     solves:"Lifecycle thinking aligns capital decisions with long-term operating cost, carbon and adaptability.",
     planning:"Every square metre carries decades of staffing, energy and maintenance cost. Compact, efficient layouts and right-sized departments become an economic and environmental strategy.",
-    examples:[["Health care’s climate footprint is about 4.4% of global emissions; if it were a country it would be the fifth-largest emitter.","hcwh"],["The NHS in England has committed to net zero by 2040 for emissions it controls directly and by 2045 for those it can influence.","nhs_nz"],["US inpatient health care buildings use about 193 kBtu per square foot, compared with 82 for outpatient buildings.","eia"]],
+    examples:[["Health care’s climate footprint is about 4.4% of global emissions; if it were a country it would be the fifth-largest emitter.", "hcwh"], ["The NHS in England has committed to net zero by 2040 for emissions it controls directly and by 2045 for those it can influence.", "nhs_nz"], ["US inpatient health care buildings use about 193 kBtu per square foot, compared with 82 for outpatient buildings.", "eia"]],
     arch:"Design out energy before engineering it in: form, orientation, envelope, daylight and decentralised plant. Low-carbon materials and adaptable structure extend useful life.",
     bim:"Embodied and operational carbon calculated from the model at each stage; asset data structured for maintenance and lifecycle costing.",
     next:"Carbon budgets become part of design briefs; all-electric hospitals and heat-recovery systems become standard in many markets. Expect whole-life cost and carbon reporting at each design gate.",
-    stats:[["4.4%","of global emissions come from health care","hcwh"],["2040","NHS net zero target for direct emissions","nhs_nz"],["193","kBtu/ft² energy intensity of US inpatient buildings","eia"]],
+    stats:[["4.4%", "of global emissions come from health care", "hcwh"], ["2040", "NHS net zero target for direct emissions", "nhs_nz"], ["193", "kBtu/ft² energy intensity of US inpatient buildings", "eia"]],
     subs:[
       {id:"l1-eco-afford", label:"Healthcare affordability", st:"now", d:"Spending is rising faster than economies in many countries.", p:"Value engineering by design: standardisation, shared spaces, right-sized departments.", s:["nao_nhp"]},
       {id:"l1-eco-ops", label:"Operational efficiency", st:"now", d:"Staff costs dominate hospital budgets.", p:"Shorter walking distances and better adjacencies return staff time; Humber River modelled nurse walking rising from 5.4 to 11.6 km per shift without step-saving design.", s:["humber"]},
       {id:"l1-eco-energy", label:"Energy consumption", st:"now", d:"24/7 operation, high air-change rates and equipment loads make hospitals energy-intensive.", p:"Heat recovery, demand-controlled ventilation, electrification and on-site renewables.", s:["eia"]},
-      {id:"l1-eco-infra", label:"Sustainable infrastructure", st:"now", d:"Low-carbon materials, water reuse and resilient, all-electric systems.", p:"Embodied carbon targets at concept stage; material health lists such as Perkins&Will’s Precautionary List.", s:["hcwh","nhs_nz"]},
+      {id:"l1-eco-infra", label:"Sustainable infrastructure", st:"now", d:"Low-carbon materials, water reuse and resilient, all-electric systems.", p:"Embodied carbon targets at concept stage; material health lists such as Perkins&Will’s Precautionary List.", s:["hcwh", "nhs_nz"]},
       {id:"l1-eco-lifecycle", label:"Lifecycle cost management", st:"emerging", d:"Decisions judged on whole-life cost, not just capital cost.", p:"Asset data captured in BIM feeds maintenance planning and replacement cycles.", s:["iso19650"]}
     ]
   },
   {
-    id:"l1-med", label:"Medical Advancements", lead:"New treatments change which rooms we need, and how big they are.",
-    what:"Precision medicine, genomics, advanced imaging and less invasive procedures are changing the length, location and intensity of care.",
-    why:"Sequencing costs have fallen dramatically, imaging and catheter technologies have advanced, and evidence favours less invasive treatment.",
-    solves:"Faster recovery, fewer complications and more targeted treatment, often without an overnight stay.",
-    planning:"Larger and more flexible procedural rooms, more interventional and hybrid suites, growth in labs and diagnostics, fewer long-stay surgical beds.",
-    examples:[["The cost of sequencing a human genome has fallen from millions of dollars to around a thousand or less.","nhgri"],["Genomics England’s 100,000 Genomes Project sequenced genomes from NHS patients with rare diseases and cancer, leading to a national genomic medicine service.","ge100k"]],
-    arch:"Plan procedural platforms with shared prep and recovery and interchangeable rooms. Leave structural and MEP capacity for heavier, larger equipment.",
-    bim:"Equipment planning integrated in the model: weights, shielding, cooling and service clearances tied to rooms.",
-    next:"Interventional and image-guided procedures continue to grow; genomics becomes routine in oncology and rare disease. Regenerative therapies mostly remain in specialist centres for the next decade.",
-    stats:[["~$1,000","or less to sequence a human genome today","nhgri"],["100,000","genomes sequenced by the NHS project","ge100k"]],
-    subs:[
-      {id:"l1-med-precision", label:"Precision medicine", st:"emerging", d:"Therapy selected by genetic and molecular profile.", p:"Molecular labs, biobanks and secure data infrastructure near clinical areas.", s:["ge100k"]},
-      {id:"l1-med-genomics", label:"Genomics", st:"now", d:"Routine sequencing for cancer and rare disease.", p:"Lab space with strict environmental control; genetic counselling rooms.", s:["nhgri","ge100k"]},
-      {id:"l1-med-diag", label:"Advanced diagnostics", st:"now", d:"AI-supported imaging, point-of-care testing and new modalities.", p:"Diagnostic hubs at the front door; heavy, shielded rooms planned for replacement.", s:["fda_ai"]},
-      {id:"l1-med-mis", label:"Minimally invasive procedures", st:"now", d:"Robotic, endoscopic and catheter-based procedures shorten stays.", p:"More hybrid and interventional suites, more day-case recovery, fewer surgical beds."},
-      {id:"l1-med-regen", label:"Regenerative medicine", st:"spec", d:"Cell and gene therapies, tissue engineering and bio-printing.", p:"Specialist clean-room manufacturing may move inside some academic hospitals."}
-    ]
-  },
-  {
-    id:"l1-ch", label:"Future Challenges", lead:"Shortages, surges and threats that the building must absorb.",
+    id:"l1-ch",
+    label:"Challenges We Face",
+    kicker:"Part 3 · The challenges we face",
+    lead:"Shortages, surges and threats that the building must absorb.",
     what:"Workforce shortages, capacity strain, infection risk, cyber threats and climate events test hospitals well beyond their design assumptions.",
     why:"The pandemic exposed fragile surge capacity; cyberattacks have shut down hospital systems; extreme weather increasingly hits health infrastructure.",
     solves:"Designing for resilience means a hospital keeps working when staff, power, data or the supply chain fail.",
     planning:"Surge-capable spaces, zoning for isolation, redundant systems, staff-efficient layouts and cyber-physical segregation of building systems.",
-    examples:[["WHO projects a shortfall of 11 million health workers by 2030, mostly in low- and lower-middle-income countries.","who_wf"],["Healthcare remains the costliest industry for data breaches: an average of $7.42 million in 2025 (IBM).","ibm"],["The 2024 Change Healthcare ransomware attack exposed data of about 190 million people and disrupted claims and pharmacy systems across the US.","aha_chg"]],
+    examples:[["WHO projects a shortfall of 11 million health workers by 2030, mostly in low- and lower-middle-income countries.", "who_wf"], ["Healthcare remains the costliest industry for data breaches: an average of $7.42 million in 2025 (IBM).", "ibm"], ["The 2024 Change Healthcare ransomware attack exposed data of about 190 million people and disrupted claims and pharmacy systems across the US.", "aha_chg"]],
     arch:"Design layouts that let fewer staff see more patients safely: visibility, decentralised supplies, short walking distances. Plan surge and isolation conversion paths from day one.",
     bim:"Building systems (BMS, nurse call, RTLS) are now cyber assets; models must record network topology and segregation alongside MEP.",
     next:"Staff wellbeing spaces, automation of non-clinical tasks and resilience standards will grow. Expect ‘pandemic-ready’ and ‘cyber-resilient’ to become explicit design criteria.",
-    stats:[["11M","health worker shortfall projected by 2030","who_wf"],["$7.42M","average cost of a healthcare data breach (2025)","ibm"],["190M","people affected by one 2024 cyberattack","aha_chg"]],
+    stats:[["11M", "health worker shortfall projected by 2030", "who_wf"], ["$7.42M", "average cost of a healthcare data breach (2025)", "ibm"], ["190M", "people affected by one 2024 cyberattack", "aha_chg"]],
     subs:[
       {id:"l1-ch-staff", label:"Staff shortages", st:"now", d:"A projected 11 million health worker shortfall by 2030.", p:"Observation-friendly layouts, decentralised stations and automation of logistics.", s:["who_wf"]},
       {id:"l1-ch-capacity", label:"Hospital capacity", st:"now", d:"High occupancy leaves no surge margin and causes ED boarding.", p:"Flexible, acuity-adaptable beds and real-time capacity management.", s:["jhh"]},
       {id:"l1-ch-infection", label:"Infection control", st:"now", d:"Healthcare-associated infections and pandemics demand separation and air control.", p:"Single rooms, convertible negative-pressure zones, cleanable surfaces and clean/dirty separation."},
-      {id:"l1-ch-cyber", label:"Cybersecurity", st:"now", d:"Ransomware can halt clinical and building systems.", p:"Segregated OT networks, manual fallback modes, secure data rooms.", s:["ibm","aha_chg"]},
-      {id:"l1-ch-resil", label:"Healthcare resilience", st:"emerging", d:"Operating through pandemics, floods, heatwaves and grid failures.", p:"Critical systems above flood level, islandable power, surge and decant strategies.", s:["enr_wuhan","pmo_wh"]}
+      {id:"l1-ch-cyber", label:"Cybersecurity", st:"now", d:"Ransomware can halt clinical and building systems.", p:"Segregated OT networks, manual fallback modes, secure data rooms.", s:["ibm", "aha_chg"]},
+      {id:"l1-ch-resil", label:"Healthcare resilience", st:"emerging", d:"Operating through pandemics, floods, heatwaves and grid failures.", p:"Critical systems above flood level, islandable power, surge and decant strategies.", s:["enr_wuhan", "pmo_wh"]}
+    ]
+  },
+  {
+    id:"l1-med",
+    label:"Medical Advancements",
+    lead:"New treatments change which rooms we need, and how big they are.",
+    what:"Precision medicine, genomics, advanced imaging and less invasive procedures are changing the length, location and intensity of care.",
+    why:"Sequencing costs have fallen dramatically, imaging and catheter technologies have advanced, and evidence favours less invasive treatment.",
+    solves:"Faster recovery, fewer complications and more targeted treatment, often without an overnight stay.",
+    planning:"Larger and more flexible procedural rooms, more interventional and hybrid suites, growth in labs and diagnostics, fewer long-stay surgical beds.",
+    examples:[["The cost of sequencing a human genome has fallen from millions of dollars to around a thousand or less.", "nhgri"], ["Genomics England’s 100,000 Genomes Project sequenced genomes from NHS patients with rare diseases and cancer, leading to a national genomic medicine service.", "ge100k"]],
+    arch:"Plan procedural platforms with shared prep and recovery and interchangeable rooms. Leave structural and MEP capacity for heavier, larger equipment.",
+    bim:"Equipment planning integrated in the model: weights, shielding, cooling and service clearances tied to rooms.",
+    next:"Interventional and image-guided procedures continue to grow; genomics becomes routine in oncology and rare disease. Regenerative therapies mostly remain in specialist centres for the next decade.",
+    stats:[["~$1,000", "or less to sequence a human genome today", "nhgri"], ["100,000", "genomes sequenced by the NHS project", "ge100k"]],
+    subs:[
+      {id:"l1-med-precision", label:"Precision medicine", st:"emerging", d:"Therapy selected by genetic and molecular profile.", p:"Molecular labs, biobanks and secure data infrastructure near clinical areas.", s:["ge100k"]},
+      {id:"l1-med-genomics", label:"Genomics", st:"now", d:"Routine sequencing for cancer and rare disease.", p:"Lab space with strict environmental control; genetic counselling rooms.", s:["nhgri", "ge100k"]},
+      {id:"l1-med-diag", label:"Advanced diagnostics", st:"now", d:"AI-supported imaging, point-of-care testing and new modalities.", p:"Diagnostic hubs at the front door; heavy, shielded rooms planned for replacement.", s:["fda_ai"]},
+      {id:"l1-med-mis", label:"Minimally invasive procedures", st:"now", d:"Robotic, endoscopic and catheter-based procedures shorten stays.", p:"More hybrid and interventional suites, more day-case recovery, fewer surgical beds."},
+      {id:"l1-med-regen", label:"Regenerative medicine", st:"spec", d:"Cell and gene therapies, tissue engineering and bio-printing.", p:"Specialist clean-room manufacturing may move inside some academic hospitals."}
     ]
   }
   ]
 };
 
-/* LEVEL 02: Meso. The hospital as a physical, operational and technological environment. */
+/* PART 4: The hospital as a physical, operational and technological environment. */
 const L2 = {
-  id:"l2", title:"Reimagining the Hospital", kicker:"Level 02 · Meso perspective",
+  id:"l2", title:"Reimagining the Hospital",
+  kicker:"Part 4 · The future of the hospital",
+  map:["Reimagining", "the Hospital"],
   intro:"The forces above arrive at the hospital as new typologies, new clinical models and new operational systems. This is where healthcare strategy becomes a building brief.",
   branches:[
   {
-    id:"l2-typ", label:"Hospital Typologies of the Future", lead:"From one big campus to a family of right-sized buildings.",
+    id:"l2-typ",
+    label:"Hospital Typologies of the Future",
+    lead:"From one big campus to a family of right-sized buildings.",
     what:"The single general hospital is splitting into a portfolio: high-acuity hubs, specialist centres, micro-hospitals, ambulatory centres and digitally connected networks.",
     why:"Delivery models push lower-acuity care out of hospitals, while complex care concentrates where expertise and equipment are.",
     solves:"Matches the cost and complexity of a building to the acuity of the care inside it.",
     planning:"Planners must decide what goes where across a network: which services centralise, which distribute, and how patients and data move between them.",
-    examples:[["Humber River Hospital, Toronto: a 1.7 million ft² ‘fully digital’ hospital with automated logistics, real-time locating and a command centre (designed by HDR).","humber"],["Woodlands Health, Singapore (2024): an integrated acute and community campus with spaces that can be rapidly converted to isolation wards or critical care.","pmo_wh"],["The UK New Hospital Programme’s ‘Hospital 2.0’ is a standardised design for new NHS hospitals; 10 of the 16 wave-1 hospitals will use it.","nao_nhp"]],
+    examples:[["Humber River Hospital, Toronto: a 1.7 million ft² ‘fully digital’ hospital with automated logistics, real-time locating and a command centre (designed by HDR).", "humber"], ["Woodlands Health, Singapore (2024): an integrated acute and community campus with spaces that can be rapidly converted to isolation wards or critical care.", "pmo_wh"], ["The UK New Hospital Programme’s ‘Hospital 2.0’ is a standardised design for new NHS hospitals; 10 of the 16 wave-1 hospitals will use it.", "nao_nhp"]],
     arch:"Typology choice is now a strategic design question. Standardised, repeatable modules allow portfolios of buildings to be delivered faster.",
     bim:"Typology libraries: reusable room, department and building templates with data, used across a whole programme.",
     next:"Expect more ambulatory and micro-hospital builds, programme-wide standard designs, and high-acuity towers on main campuses.",
-    stats:[["46","schemes in England’s New Hospital Programme","nao_nhp"],["£60bn","estimated programme cost to 2045–46","nao_nhp"],["1.7M ft²","Humber River Hospital","humber"]],
+    stats:[["46", "schemes in England’s New Hospital Programme", "nao_nhp"], ["£60bn", "estimated programme cost to 2045–46", "nao_nhp"], ["1.7M ft²", "Humber River Hospital", "humber"]],
     subs:[
       {id:"l2-typ-super", label:"Super-specialty hospitals", st:"now", d:"Concentrated centres for cardiac, oncology, neuro and transplant care.", p:"Dense procedural platforms, large imaging suites, research adjacency."},
-      {id:"l2-typ-hybrid", label:"Hybrid hospitals", st:"emerging", d:"Physical and virtual care combined: a campus plus virtual wards and remote monitoring.", p:"Space for virtual care hubs and logistics; smaller but higher-acuity bed base.", s:["aha_hah","pmo_wh"]},
+      {id:"l2-typ-hybrid", label:"Hybrid hospitals", st:"emerging", d:"Physical and virtual care combined: a campus plus virtual wards and remote monitoring.", p:"Space for virtual care hubs and logistics; smaller but higher-acuity bed base.", s:["aha_hah", "pmo_wh"]},
       {id:"l2-typ-micro", label:"Micro-hospitals", st:"now", d:"Small inpatient facilities, typically with a handful to a few dozen beds, an ED and basic imaging, linked to a larger system.", p:"Compact, repeatable prototypes; strong telehealth links to the hub."},
       {id:"l2-typ-smart", label:"Smart hospitals", st:"now", d:"Integrated digital systems: RTLS, smart beds, automated logistics, command centres.", p:"Infrastructure-first design: data, power and space for automation.", s:["humber"]},
       {id:"l2-typ-day", label:"Daycare and ambulatory centres", st:"now", d:"Same-day surgery, infusion, endoscopy and diagnostics without overnight beds.", p:"Linear patient flow, efficient recovery, lower-cost construction standard.", s:["eia"]},
@@ -3439,16 +3497,18 @@ const L2 = {
     ]
   },
   {
-    id:"l2-clin", label:"Clinical Planning Evolution", lead:"Rooms that adapt to the patient, instead of patients moving between rooms.",
+    id:"l2-clin",
+    label:"Clinical Planning Evolution",
+    lead:"Rooms that adapt to the patient, instead of patients moving between rooms.",
     what:"Clinical planning is moving toward universal, adaptable rooms and shared platforms: acuity-adaptable beds, flexible ICUs, modular and hybrid operating rooms.",
     why:"Patient transfers cause delays, errors and lost capacity; procedures are becoming more image-guided and equipment-heavy.",
     solves:"Fewer handoffs, better use of scarce critical-care capacity, rooms that last through technology changes.",
     planning:"Larger universal rooms, standard headwalls, shared support cores and procedural platforms grouped together instead of scattered departments.",
-    examples:[["Methodist Hospital/Clarian (Indianapolis) acuity-adaptable cardiac unit: patient transfers fell 90% and falls fell 75% after opening.","chd_clar"],["Johns Hopkins post-procedure OR transfer delays dropped 83% with centralised capacity management.","jhh"]],
+    examples:[["Methodist Hospital/Clarian (Indianapolis) acuity-adaptable cardiac unit: patient transfers fell 90% and falls fell 75% after opening.", "chd_clar"], ["Johns Hopkins post-procedure OR transfer delays dropped 83% with centralised capacity management.", "jhh"]],
     arch:"Universal room design, standard footprints and mirror-or-same-handed decisions grounded in evidence. Design the platform, not the individual department.",
     bim:"Standard room templates with fixed data (FF&E, MEP loads, headwall configurations) reused across projects; clash-free typical rooms validated once.",
     next:"Universal rooms that switch between ward and step-down care become standard; hybrid ORs continue to grow; some ICU capacity becomes convertible.",
-    stats:[["−90%","patient transfers, acuity-adaptable unit","chd_clar"],["−75%","patient falls, same unit","chd_clar"],["−83%","OR transfer delays at Johns Hopkins","jhh"]],
+    stats:[["−90%", "patient transfers, acuity-adaptable unit", "chd_clar"], ["−75%", "patient falls, same unit", "chd_clar"], ["−83%", "OR transfer delays at Johns Hopkins", "jhh"]],
     subs:[
       {id:"l2-clin-pc", label:"Patient-centric planning", st:"now", d:"Plans organised around the patient journey, privacy and family involvement.", p:"Single rooms with family zones; clear, calm arrival and wayfinding.", s:["chd"]},
       {id:"l2-clin-acuity", label:"Acuity-adaptable rooms", st:"now", d:"One room supports care from critical to step-down, so the patient stays put.", p:"Larger rooms, ICU-ready headwalls and staffing models that flex with acuity.", s:["chd_clar"]},
@@ -3459,16 +3519,18 @@ const L2 = {
     ]
   },
   {
-    id:"l2-sp", label:"Spatial Planning", lead:"Flows, adjacencies and separations are the true architecture of a hospital.",
+    id:"l2-sp",
+    label:"Spatial Planning",
+    lead:"Flows, adjacencies and separations are the true architecture of a hospital.",
     what:"Spatial planning organises who and what moves where: patients, visitors, staff, supplies, waste, food, specimens, and increasingly robots and data.",
     why:"Poor adjacencies cost staff time every day for decades, and mixed flows create infection and dignity problems.",
     solves:"Shorter journeys, separated flows, intuitive wayfinding and safer infection control.",
     planning:"Adjacency matrices, flow diagrams and stacking decisions set the hospital’s operational performance before a single room is designed.",
-    examples:[["At Humber River, nurse walking was modelled at 11.6 km per 12-hour shift in the new building without step-saving measures, versus 5.4 km in the old one, prompting decentralised design moves.","humber"],["Ulrich’s 1984 study found surgical patients with a view of trees had shorter post-operative stays and needed fewer strong painkillers than those facing a brick wall.","ulrich84"]],
+    examples:[["At Humber River, nurse walking was modelled at 11.6 km per 12-hour shift in the new building without step-saving measures, versus 5.4 km in the old one, prompting decentralised design moves.", "humber"], ["Ulrich’s 1984 study found surgical patients with a view of trees had shorter post-operative stays and needed fewer strong painkillers than those facing a brick wall.", "ulrich84"]],
     arch:"Start with flows and adjacencies, then form. Separate public, clinical and service circulation vertically and horizontally.",
     bim:"Adjacency and circulation are measurable in the model: travel distances, route conflicts and flow separation can be checked automatically.",
     next:"Expect simulation-led stacking and blocking, robot-dedicated routes, and digital wayfinding tied to the patient’s own phone.",
-    stats:[["11.6 km","projected nurse walking per shift without step-saving design","humber"],["5.4 km","in the old Humber River building","humber"]],
+    stats:[["11.6 km", "projected nurse walking per shift without step-saving design", "humber"], ["5.4 km", "in the old Humber River building", "humber"]],
     subs:[
       {id:"l2-sp-adj", label:"Departmental adjacencies", st:"now", d:"Critical relationships, e.g. ED to imaging to OR to ICU.", p:"Adjacency matrices weighted by trip frequency and urgency."},
       {id:"l2-sp-patient", label:"Patient circulation", st:"now", d:"Separate routes for inpatients on beds and ambulatory visitors.", p:"Dedicated bed lifts and corridors; dignity and privacy for patients in transit."},
@@ -3479,16 +3541,18 @@ const L2 = {
     ]
   },
   {
-    id:"l2-inf", label:"Infrastructure and Engineering", lead:"The hospital’s nervous system: invisible, critical and expensive.",
+    id:"l2-inf",
+    label:"Infrastructure and Engineering",
+    lead:"The hospital’s nervous system: invisible, critical and expensive.",
     what:"MEP systems account for a large share of hospital cost and nearly all of its energy use. They are becoming smarter, more modular and more resilient.",
     why:"Energy and carbon targets, infection control, rising equipment loads and resilience requirements all converge on building services.",
     solves:"Continuous, safe operation with lower energy, easier maintenance and the capacity to adapt.",
     planning:"Plant location, riser strategy, interstitial floors and redundancy decisions shape the plan and section of the building.",
-    examples:[["Health care’s climate footprint is about 4.4% of global emissions, much of it from energy use in buildings.","hcwh"],["US inpatient buildings average about 193 kBtu of energy per square foot.","eia"],["ASHE publishes guidance on health care facility energy, utility resilience and infection prevention during construction.","ashe"]],
+    examples:[["Health care’s climate footprint is about 4.4% of global emissions, much of it from energy use in buildings.", "hcwh"], ["US inpatient buildings average about 193 kBtu of energy per square foot.", "eia"], ["ASHE publishes guidance on health care facility energy, utility resilience and infection prevention during construction.", "ashe"]],
     arch:"Give services space: generous risers, interstitial or service floors where justified, and plant positioned for future replacement.",
     bim:"MEP models carry system, capacity and maintenance data; these models become the basis of digital twins and predictive maintenance.",
     next:"All-electric plant, heat pumps and heat recovery become mainstream; analytics-driven fault detection and demand-based ventilation spread.",
-    stats:[["4.4%","of global emissions from health care","hcwh"],["193","kBtu/ft², US inpatient energy intensity","eia"]],
+    stats:[["4.4%", "of global emissions from health care", "hcwh"], ["193", "kBtu/ft², US inpatient energy intensity", "eia"]],
     subs:[
       {id:"l2-inf-mep", label:"Smart MEP systems", st:"now", d:"Sensors, analytics and automated controls across mechanical, electrical and plumbing systems.", p:"Metering by zone, open protocols and space for controls in every riser."},
       {id:"l2-inf-gas", label:"Medical gas infrastructure", st:"now", d:"Oxygen, air, vacuum and anaesthetic gases with monitoring.", p:"Oversize capacity for surge (COVID oxygen demand exposed limits); zone valves and alarm panels."},
@@ -3499,16 +3563,18 @@ const L2 = {
     ]
   },
   {
-    id:"l2-ops", label:"Hospital Operations", lead:"The hospital starts to run like an air-traffic control system.",
+    id:"l2-ops",
+    label:"Hospital Operations",
+    lead:"The hospital starts to run like an air-traffic control system.",
     what:"Operational technology now coordinates capacity, staffing, logistics and maintenance in real time, often from a central command centre.",
     why:"Occupancy is high, margins are thin and delays harm patients. Data that used to sit in separate systems can now be combined live.",
     solves:"Faster admissions, fewer delays, better use of beds and staff, and early warning of equipment failure.",
     planning:"Command centres, RTLS infrastructure and logistics automation need space, adjacencies and resilient data infrastructure.",
-    examples:[["Johns Hopkins’ Capacity Command Center (opened 2016 with GE Healthcare): 46% improvement in accepting complex transfers, beds assigned 38% faster from the ED, and about 16 beds effectively ‘opened’ each day.","jhh"],["Humber River Hospital uses AGVs, a robotic pharmacy and pneumatic tubes; lab turnaround fell from several hours to about one hour.","humber"]],
+    examples:[["Johns Hopkins’ Capacity Command Center (opened 2016 with GE Healthcare): 46% improvement in accepting complex transfers, beds assigned 38% faster from the ED, and about 16 beds effectively ‘opened’ each day.", "jhh"], ["Humber River Hospital uses AGVs, a robotic pharmacy and pneumatic tubes; lab turnaround fell from several hours to about one hour.", "humber"]],
     arch:"Design command centres as mission-critical rooms: sightlines to video walls, acoustic control, 24/7 comfort and resilient services.",
     bim:"Operational systems need location data: every bed, asset and sensor tied to a room ID that matches the model.",
     next:"Command centres spread from large academic centres to regional systems; AI-assisted scheduling and staffing become routine.",
-    stats:[["+46%","complex transfer acceptance, Johns Hopkins","jhh"],["38%","faster bed assignment from ED","jhh"],["~16","beds ‘opened’ daily through better flow","jhh"]],
+    stats:[["+46%", "complex transfer acceptance, Johns Hopkins", "jhh"], ["38%", "faster bed assignment from ED", "jhh"], ["~16", "beds ‘opened’ daily through better flow", "jhh"]],
     subs:[
       {id:"l2-ops-command", label:"Command centers", st:"now", d:"Central hubs coordinating beds, transfers, staffing and flow.", p:"A dedicated, resilient room near leadership and IT, with video walls.", s:["jhh"]},
       {id:"l2-ops-beds", label:"Real-time bed management", st:"now", d:"Live status of every bed, cleaning and discharge.", p:"RTLS coverage and clear room naming shared between BIM and operations.", s:["jhh"]},
@@ -3518,19 +3584,21 @@ const L2 = {
     ]
   },
   {
-    id:"l2-flex", label:"Flexibility and Adaptability", lead:"A hospital will be renovated many times in its life. Design for that.",
+    id:"l2-flex",
+    label:"Flexibility and Adaptability",
+    lead:"A hospital will be renovated many times in its life. Design for that.",
     what:"Clinical models change faster than buildings. Flexibility strategies let hospitals expand, convert and re-plan without major demolition.",
     why:"Pandemics, new technology and changing delivery models routinely make purpose-built spaces obsolete within a decade or two.",
     solves:"Lower lifetime cost, less disruption, and the ability to respond to surge or new services.",
     planning:"Long-span structure, generous floor-to-floor heights, soft spaces next to hard spaces, and expansion zones on the master plan.",
-    examples:[["Huoshenshan Hospital, Wuhan: about 1,000 beds built from prefabricated modules in roughly ten days in 2020.","enr_wuhan"],["Woodlands Health, Singapore designed spaces that ‘can be rapidly converted to other uses, such as isolation wards or critical care facilities’.","pmo_wh"],["Miami Valley Hospital, Dayton: 178 identical patient rooms and 120 prefabricated corridor racks cut more than two months from the schedule.","skanska"]],
+    examples:[["Huoshenshan Hospital, Wuhan: about 1,000 beds built from prefabricated modules in roughly ten days in 2020.", "enr_wuhan"], ["Woodlands Health, Singapore designed spaces that ‘can be rapidly converted to other uses, such as isolation wards or critical care facilities’.", "pmo_wh"], ["Miami Valley Hospital, Dayton: 178 identical patient rooms and 120 prefabricated corridor racks cut more than two months from the schedule.", "skanska"]],
     arch:"Separate long-life structure from short-life fit-out (‘open building’). Place soft spaces (offices, storage) next to hard spaces (ORs, imaging) so they can be taken over.",
     bim:"Model flexibility explicitly: expansion zones, soft-space tags, spare capacity in MEP systems, structural load allowances.",
     next:"Expect pre-planned surge conversion, standard structural grids across programmes and more off-site manufacturing.",
-    stats:[["~10 days","to build 1,000-bed Huoshenshan","enr_wuhan"],[">2 months","saved by prefab at Miami Valley","skanska"],["178","identical prefab patient rooms","skanska"]],
+    stats:[["~10 days", "to build 1,000-bed Huoshenshan", "enr_wuhan"], [">2 months", "saved by prefab at Miami Valley", "skanska"], ["178", "identical prefab patient rooms", "skanska"]],
     subs:[
       {id:"l2-flex-expand", label:"Expandable departments", st:"now", d:"Departments with a defined growth direction.", p:"Soft-space buffers and master-plan expansion zones."},
-      {id:"l2-flex-modular", label:"Modular construction", st:"now", d:"Volumetric and panelised components made off site.", p:"Standard grids and repeatable rooms; early contractor involvement.", s:["enr_wuhan","skanska"]},
+      {id:"l2-flex-modular", label:"Modular construction", st:"now", d:"Volumetric and panelised components made off site.", p:"Standard grids and repeatable rooms; early contractor involvement.", s:["enr_wuhan", "skanska"]},
       {id:"l2-flex-plates", label:"Adaptable floor plates", st:"now", d:"Regular structural grids and generous floor heights.", p:"Avoid structure inside rooms; allow department reconfiguration."},
       {id:"l2-flex-ready", label:"Future-ready infrastructure", st:"emerging", d:"Spare capacity and accessible distribution for future systems.", p:"Oversized risers, spare panel capacity, accessible ceilings."},
       {id:"l2-flex-convert", label:"Conversion-ready spaces", st:"emerging", d:"Spaces pre-engineered to switch use during a surge.", p:"Rooms designed to convert to negative pressure or ICU with minimal works.", s:["pmo_wh"]}
@@ -3539,23 +3607,27 @@ const L2 = {
   ]
 };
 
-/* LEVEL 03: Micro. How hospitals will be designed, documented, built and handed over. */
+/* PART 4: How hospitals will be designed, documented, built and handed over. */
 const L3 = {
-  id:"l3", title:"The Future of Design, Architecture & BIM", kicker:"Level 03 · Micro perspective",
+  id:"l3", title:"The Future of Design, Architecture & BIM",
+  kicker:"Part 4 · The future of design and delivery",
+  map:["The Future of", "Design & BIM"],
   intro:"Every change above becomes a requirement for the design team. The model stops being a drawing tool and becomes the hospital’s data backbone.",
   branches:[
   {
-    id:"l3-comp", label:"Computational Hospital Planning", lead:"Testing thousands of options before committing to one.",
+    id:"l3-comp",
+    label:"Computational Hospital Planning",
+    lead:"Testing thousands of options before committing to one.",
     what:"Algorithms generate and evaluate planning options against clinical rules, adjacencies, travel distances and capacity targets.",
     why:"Hospital briefs have hundreds of competing constraints; manual iteration explores only a few options in the time available.",
     solves:"Faster, evidence-based early decisions, and the ability to show clients the trade-offs between options.",
     planning:"Shifts effort to defining rules and objectives well. Planners become authors of logic, not only drawers of plans.",
-    examples:[["Autodesk Forma provides early-stage, cloud-based analysis of massing, daylight, wind and other site factors.","forma"],["Simulation of patient flow and capacity has been used for decades in operations research; it is now being connected directly to design models.","sie_mater"]],
+    examples:[["Autodesk Forma provides early-stage, cloud-based analysis of massing, daylight, wind and other site factors.", "forma"], ["Simulation of patient flow and capacity has been used for decades in operations research; it is now being connected directly to design models.", "sie_mater"]],
     arch:"Learn to express clinical planning knowledge as rules: adjacencies, area schedules, room standards. Judgement shifts to choosing and explaining options.",
     bim:"Computational outputs must land in BIM as structured rooms and departments, not dumb geometry. Parameter naming discipline becomes critical.",
     next:"Expect AI-assisted test-fits for departments and floors within the next few years. Fully automated whole-hospital planning remains speculative.",
+    flow:["Brief & clinical rules", "Generate options", "Simulate flows & capacity", "Score & compare", "Selected option to BIM"],
     stats:[],
-    flow:["Brief & clinical rules","Generate options","Simulate flows & capacity","Score & compare","Selected option to BIM"],
     subs:[
       {id:"l3-comp-ai", label:"AI-assisted space planning", st:"emerging", d:"AI proposes department layouts from area schedules and rules.", p:"Useful for test-fits; outputs still need clinical validation."},
       {id:"l3-comp-gen", label:"Generative design", st:"now", d:"Parametric generation of many options scored against objectives.", p:"Works well for massing, stacking and repetitive units.", s:["forma"]},
@@ -3566,34 +3638,38 @@ const L3 = {
     ]
   },
   {
-    id:"l3-bim", label:"BIM and Digital Delivery", lead:"From a model of geometry to a model of information.",
+    id:"l3-bim",
+    label:"BIM and Digital Delivery",
+    lead:"From a model of geometry to a model of information.",
     what:"BIM is evolving from coordinated 3D documentation into a structured information environment that spans design, construction and operation, governed by standards such as ISO 19650.",
     why:"Owners need usable asset data at handover; regulators are starting to accept or require model-based submissions; digital twins depend on good BIM.",
     solves:"Fewer clashes and RFIs, reliable handover data, and a model that remains useful for decades of operation.",
     planning:"Information requirements (what data, when, by whom) must be defined at project start, alongside the clinical brief.",
-    examples:[["Singapore made CORENET X model-based building submissions mandatory from 1 October 2025 for new projects of 30,000 m² GFA or more.","corenetx"],["ISO 19650 sets the international framework for managing information over the life of an asset using BIM.","iso19650"],["Autodesk Tandem connects design models to operational data to create digital twins.","tandem"]],
+    examples:[["Singapore made CORENET X model-based building submissions mandatory from 1 October 2025 for new projects of 30,000 m² GFA or more.", "corenetx"], ["ISO 19650 sets the international framework for managing information over the life of an asset using BIM.", "iso19650"], ["Autodesk Tandem connects design models to operational data to create digital twins.", "tandem"]],
     arch:"Architects increasingly own room data, not just room geometry: names, codes, finishes, equipment and clinical parameters.",
     bim:"BIM managers become information managers: defining EIRs, classification, naming, validation rules and handover formats.",
     next:"Model-based permitting spreads; data-rich families become a deliverable in their own right; validation runs continuously rather than at milestones.",
-    stats:[["1 Oct 2025","CORENET X model submissions mandatory (≥30,000 m²)","corenetx"],["ISO 19650","the global BIM information management standard","iso19650"]],
-    flow:["Information requirements","Data-rich families","Coordinated model","Automated validation","Handover data","Digital twin"],
+    flow:["Information requirements", "Data-rich families", "Coordinated model", "Automated validation", "Handover data", "Digital twin"],
+    stats:[["1 Oct 2025", "CORENET X model submissions mandatory (≥30,000 m²)", "corenetx"], ["ISO 19650", "the global BIM information management standard", "iso19650"]],
     subs:[
       {id:"l3-bim-intel", label:"Intelligent BIM models", st:"now", d:"Models carrying structured clinical, spatial and asset data.", p:"Rooms tied to departments, codes and requirements; queryable by everyone.", s:["iso19650"]},
       {id:"l3-bim-families", label:"Data-rich Revit families", st:"now", d:"Equipment and room families with loads, clearances and maintenance data.", p:"Families as a curated, versioned library shared across projects."},
       {id:"l3-bim-valid", label:"Automated model validation", st:"now", d:"Rule checks for naming, data completeness, clearances and codes.", p:"Validation scripts run on every model update.", s:["corenetx"]},
       {id:"l3-bim-coord", label:"Model-based coordination", st:"now", d:"Clash detection and coordination in a federated model.", p:"Ceiling zones in ORs, ICUs and corridors coordinated early, before prefab.", s:["skanska"]},
-      {id:"l3-bim-twin", label:"Digital twin integration", st:"emerging", d:"Models linked to live building and operational data.", p:"Asset IDs and room IDs must match across BIM, BMS and CMMS.", s:["tandem","sie_mater"]},
+      {id:"l3-bim-twin", label:"Digital twin integration", st:"emerging", d:"Models linked to live building and operational data.", p:"Asset IDs and room IDs must match across BIM, BMS and CMMS.", s:["tandem", "sie_mater"]},
       {id:"l3-bim-case", label:"Case study", st:"now", case:true, d:"A live project case study, shown on the main screen.", p:"Shown on the main screen during the session."},
       {id:"l3-bim-life", label:"Lifecycle BIM", st:"emerging", d:"The model maintained through decades of operation and renovation.", p:"Owner-side model custodianship and update processes.", s:["iso19650"]}
     ]
   },
   {
-    id:"l3-ai", label:"AI in Architecture", lead:"An assistant that reads the brief, the code and the model.",
+    id:"l3-ai",
+    label:"AI in Architecture",
+    lead:"An assistant that reads the brief, the code and the model.",
     what:"AI is entering design tools for drafting, documentation, code checking, image generation and natural-language queries of the model.",
     why:"Large language models and computer vision can now parse text, drawings and model data at useful accuracy.",
     solves:"Less repetitive documentation, faster compliance checks, and access to model information for non-specialists.",
     planning:"Shortens design cycles and moves expert time toward decisions. Requires clear accountability for AI-generated content.",
-    examples:[["Singapore’s CORENET X shows how model-based submissions create the structured data that automated code checking needs.","corenetx"],["Major BIM vendors have released or previewed AI assistants inside design tools since 2024; capabilities and accuracy are still evolving.",null]],
+    examples:[["Singapore’s CORENET X shows how model-based submissions create the structured data that automated code checking needs.", "corenetx"], ["Major BIM vendors have released or previewed AI assistants inside design tools since 2024; capabilities and accuracy are still evolving.", null]],
     arch:"AI accelerates option-making but not responsibility. Professional judgement, clinical engagement and code compliance remain the architect’s duty.",
     bim:"AI works only on clean, consistent data. Naming standards, classification and parameter discipline are the prerequisite for any AI benefit.",
     next:"Natural-language model queries and automated documentation become common within five years. Reliable AI code compliance for complex healthcare buildings is further out.",
@@ -3601,44 +3677,48 @@ const L3 = {
     subs:[
       {id:"l3-ai-dd", label:"AI-assisted design development", st:"emerging", d:"AI suggests detailing, layouts and specifications from precedent.", p:"Faster development of standard rooms; human sign-off needed."},
       {id:"l3-ai-nl", label:"Natural language interaction with BIM", st:"emerging", d:"Ask the model questions or issue edits in plain language.", p:"Opens model data to clinicians and facility managers."},
-      {id:"l3-ai-compliance", label:"AI-based design compliance", st:"emerging", d:"Automated checks against codes and guidelines such as FGI.", p:"Depends on machine-readable codes and structured models.", s:["fgi26","corenetx"]},
+      {id:"l3-ai-compliance", label:"AI-based design compliance", st:"emerging", d:"Automated checks against codes and guidelines such as FGI.", p:"Depends on machine-readable codes and structured models.", s:["fgi26", "corenetx"]},
       {id:"l3-ai-docs", label:"Automated documentation", st:"emerging", d:"Sheets, schedules, room data sheets and annotations generated from the model.", p:"Documentation effort shifts to checking and curating."},
       {id:"l3-ai-predict", label:"Predictive design evaluation", st:"spec", d:"AI predicts operational outcomes (falls, walking, infection risk) from a design.", p:"Needs large datasets linking designs to outcomes, which barely exist today."}
     ]
   },
   {
-    id:"l3-data", label:"Data-Driven Design", lead:"Designing from evidence, and measuring whether it worked.",
+    id:"l3-data",
+    label:"Data-Driven Design",
+    lead:"Designing from evidence, and measuring whether it worked.",
     what:"Using clinical, operational and post-occupancy data to inform design decisions, and feeding results back into the next project.",
     why:"Hospitals produce vast operational data; evidence-based design research has shown that design affects outcomes.",
     solves:"Right-sized departments, better adjacencies and design choices backed by measurable outcomes.",
     planning:"Briefing starts from utilisation and flow data, not only historical area schedules.",
-    examples:[["Ulrich (1984): patients with a window view of nature had shorter post-operative stays than those facing a wall.","ulrich84"],["Acuity-adaptable rooms at Methodist/Clarian reduced transfers by 90% and falls by 75%.","chd_clar"],["The Center for Health Design maintains the evidence base and Pebble Project network for healthcare design research.","chd"]],
+    examples:[["Ulrich (1984): patients with a window view of nature had shorter post-operative stays than those facing a wall.", "ulrich84"], ["Acuity-adaptable rooms at Methodist/Clarian reduced transfers by 90% and falls by 75%.", "chd_clar"], ["The Center for Health Design maintains the evidence base and Pebble Project network for healthcare design research.", "chd"]],
     arch:"Treat every project as a research opportunity: set hypotheses, measure after occupancy, publish.",
     bim:"Room IDs and parameters that link the model to operational datasets make post-occupancy analysis possible.",
     next:"Expect routine post-occupancy evaluation using RTLS and utilisation data, and design benchmarks shared across portfolios.",
-    stats:[["−90%","transfers with acuity-adaptable rooms","chd_clar"]],
+    stats:[["−90%", "transfers with acuity-adaptable rooms", "chd_clar"]],
     subs:[
       {id:"l3-data-workflow", label:"Clinical workflow data", st:"now", d:"Process maps and timings from EHR and operations.", p:"Informs adjacencies and room counts."},
       {id:"l3-data-util", label:"Space utilization analytics", st:"now", d:"Sensors and booking data reveal how space is actually used.", p:"Many outpatient rooms are under-used; data supports sharing and right-sizing."},
       {id:"l3-data-move", label:"Patient movement analysis", st:"now", d:"RTLS traces patient journeys through the building.", p:"Identifies bottlenecks and wayfinding failures.", s:["humber"]},
       {id:"l3-data-equip", label:"Equipment utilization", st:"now", d:"Tracking use of imaging, ORs and mobile equipment.", p:"Supports consolidation and storage sizing."},
-      {id:"l3-data-ebd", label:"Evidence-based design", st:"now", d:"Design decisions grounded in research on outcomes.", p:"Single rooms, daylight, views, noise control, visibility.", s:["ulrich84","chd","chd_clar"]}
+      {id:"l3-data-ebd", label:"Evidence-based design", st:"now", d:"Design decisions grounded in research on outcomes.", p:"Single rooms, daylight, views, noise control, visibility.", s:["ulrich84", "chd", "chd_clar"]}
     ]
   },
   {
-    id:"l3-con", label:"Construction and Fabrication", lead:"Manufacturing the hospital instead of assembling it on site.",
+    id:"l3-con",
+    label:"Construction and Fabrication",
+    lead:"Manufacturing the hospital instead of assembling it on site.",
     what:"Off-site manufacturing, robotics and reality capture are changing how hospitals are built and verified.",
     why:"Labour shortages, schedule pressure and quality demands favour factory-controlled production.",
     solves:"Faster programmes, safer sites, higher and more consistent quality.",
     planning:"Design must be standardised and frozen earlier; repetition becomes a planning goal.",
-    examples:[["Miami Valley Hospital (Skanska): 178 identical patient rooms, 120 prefabricated corridor racks, more than two months saved and an estimated 1–2% cost reduction.","skanska"],["Huoshenshan, Wuhan: about 1,000 beds in roughly ten days using prefabricated modules.","enr_wuhan"],["The UK New Hospital Programme’s Hospital 2.0 standard design aims to reduce costs and speed delivery.","nao_nhp"]],
+    examples:[["Miami Valley Hospital (Skanska): 178 identical patient rooms, 120 prefabricated corridor racks, more than two months saved and an estimated 1–2% cost reduction.", "skanska"], ["Huoshenshan, Wuhan: about 1,000 beds in roughly ten days using prefabricated modules.", "enr_wuhan"], ["The UK New Hospital Programme’s Hospital 2.0 standard design aims to reduce costs and speed delivery.", "nao_nhp"]],
     arch:"Design for manufacture and assembly (DfMA): standard grids, repeatable rooms, coordinated interfaces.",
     bim:"Fabrication-level models (LOD 400) and digital handoffs to factories; reality capture compared with the model for QA.",
     next:"Prefab bathrooms, headwalls and MEP racks become normal; robotic layout and drilling grow on site. Fully robotic hospital construction remains speculative.",
-    stats:[["120","prefab corridor racks, Miami Valley","skanska"],["1–2%","cost reduction from multitrade prefab","skanska"]],
-    flow:["Standardised design","Fabrication model","Factory production","Site assembly","Scan-vs-model QA"],
+    flow:["Standardised design", "Fabrication model", "Factory production", "Site assembly", "Scan-vs-model QA"],
+    stats:[["120", "prefab corridor racks, Miami Valley", "skanska"], ["1–2%", "cost reduction from multitrade prefab", "skanska"]],
     subs:[
-      {id:"l3-con-modular", label:"Modular hospital construction", st:"now", d:"Volumetric modules for wards, clinics and emergency facilities.", p:"Grids and room sizes aligned to transportable modules.", s:["enr_wuhan","nao_nhp"]},
+      {id:"l3-con-modular", label:"Modular hospital construction", st:"now", d:"Volumetric modules for wards, clinics and emergency facilities.", p:"Grids and room sizes aligned to transportable modules.", s:["enr_wuhan", "nao_nhp"]},
       {id:"l3-con-mep", label:"Prefabricated MEP systems", st:"now", d:"Corridor racks, risers and plant skids built off site.", p:"Corridor ceiling zones coordinated early in BIM.", s:["skanska"]},
       {id:"l3-con-robot", label:"Robotic construction", st:"emerging", d:"Robots for layout marking, ceiling drilling and repetitive tasks.", p:"Requires accurate, coordinated models to drive machines."},
       {id:"l3-con-fab", label:"Digital fabrication", st:"now", d:"CNC and automated production driven directly from models.", p:"Model accuracy becomes a manufacturing requirement."},
@@ -3647,23 +3727,25 @@ const L3 = {
     ]
   },
   {
-    id:"l3-wf", label:"Future Design Workflows", lead:"One continuous thread from concept to operation.",
+    id:"l3-wf",
+    label:"Future Design Workflows",
+    lead:"One continuous thread from concept to operation.",
     what:"Workflows are converging into a continuous digital thread: concept data flows into BIM, validation runs continuously, and design data becomes the operational twin.",
     why:"Handovers between stages, disciplines and software lose information; owners increasingly demand usable data.",
     solves:"Less rework, faster feedback, and design intent that survives into operation.",
     planning:"Integrated teams (planners, clinicians, engineers, BIM and technology) working on shared data from day one.",
-    examples:[["Mater Private, Dublin, used a Siemens Healthineers digital twin of its radiology department to simulate workflow changes before making them.","sie_mater"],["ISO 19650 defines how information requirements and handover should be managed across the asset life cycle.","iso19650"]],
+    examples:[["Mater Private, Dublin, used a Siemens Healthineers digital twin of its radiology department to simulate workflow changes before making them.", "sie_mater"], ["ISO 19650 defines how information requirements and handover should be managed across the asset life cycle.", "iso19650"]],
     arch:"Collaborate earlier with engineers, contractors, clinicians and technology teams. Design decisions are recorded as data, not only drawings.",
     bim:"Common data environments, open standards (IFC, COBie) and automated pipelines between tools.",
     next:"Expect real-time feedback on cost, carbon and compliance as you design. A fully automated concept-to-BIM pipeline for complex hospitals is a longer-term prospect.",
+    flow:["Concept", "BIM authoring", "Continuous validation", "Construction", "Operation twin", "Feedback to next design"],
     stats:[],
-    flow:["Concept","BIM authoring","Continuous validation","Construction","Operation twin","Feedback to next design"],
     subs:[
       {id:"l3-wf-auto", label:"Concept-to-BIM automation", st:"emerging", d:"Planning outputs converted automatically into BIM rooms, walls and data.", p:"Avoids re-modelling between planning and design stages."},
       {id:"l3-wf-integrated", label:"Integrated multidisciplinary design", st:"now", d:"Architects, engineers, clinicians and contractors in shared models.", p:"Big-room working, IPD and early contractor involvement."},
       {id:"l3-wf-feedback", label:"Real-time design feedback", st:"emerging", d:"Cost, carbon, daylight and compliance updated as you design.", p:"Decisions informed instantly rather than at stage reviews.", s:["forma"]},
       {id:"l3-wf-valid", label:"Continuous model validation", st:"emerging", d:"Automated checks running on every model change.", p:"Quality becomes a continuous process.", s:["corenetx"]},
-      {id:"l3-wf-ops", label:"Connected design-to-operation workflows", st:"emerging", d:"Design data flowing into facility management and digital twins.", p:"Owners specify operational data needs at the start.", s:["tandem","iso19650"]}
+      {id:"l3-wf-ops", label:"Connected design-to-operation workflows", st:"emerging", d:"Design data flowing into facility management and digital twins.", p:"Owners specify operational data needs at the start.", s:["tandem", "iso19650"]}
     ]
   }
   ]
@@ -3671,122 +3753,122 @@ const L3 = {
 
 /* Cross-branch connections: [from, to, why]. Drawn as thin arcs on the map. */
 const LINKS = [
-  ["l0-tools-rdb","l3-bim-intel","future: room data lives inside the model"],
-  ["l0-tools-manual","l3-ai-compliance","future: automated compliance checks"],
-  ["l0-tools-handover","l3-wf-ops","future: design data flows into operations"],
-  ["l0-tools-coord","l3-wf-valid","future: validation runs continuously"],
-  ["l0-tools-dwg","l3-ai-docs","future: documentation generated from the model"],
-  ["l0-model-fixed","l2-clin-acuity","future: the room adapts, the patient stays"],
-  ["l0-model-silo","l2-clin-central","future: shared platforms"],
-  ["l0-model-split","l2-typ-day","future: ambulatory care leaves the tower"],
-  ["l0-proc-demand","l3-comp-cap","future: capacity set by simulation"],
-  ["l0-proc-brief","l3-wf-auto","future: brief flows straight into BIM"],
-  ["l0-proc-rds","l3-bim-families","future: requirements carried by families"],
-  ["l0-std-fgi","l3-ai-compliance","future: machine-readable codes"],
-  ["l0-std-single","l2-clin-pc","patient-centred rooms"],
-  ["l0-chal-estate","l2-flex-plates","future: buildings that can be re-planned"],
-  ["l0-chal-obsolete","l2-flex-convert","future: conversion-ready space"],
-  ["l0-chal-data","l3-bim-life","future: one model for the whole life"],
-  ["l0-chal-workforce","l1-ch-staff","the same staffing pressure"],
-  ["l0-chal-cost","l3-con-modular","future: standardised, manufactured"],
-  ["l0-deliv-site","l3-con-mep","future: built off site"],
-  ["l0-deliv-long","l2-flex-modular","future: faster modular delivery"],
-  ["l1-tech-ai","l2-ops-command","AI forecasts feed command-centre decisions"],
-  ["l1-tech-ai","l3-ai-nl","the same language models now query BIM"],
-  ["l1-tech-ai","l1-med-diag","AI reads imaging and flags findings"],
-  ["l1-tech-robot","l2-ops-logistics","robots carry supplies, meds and linen"],
-  ["l1-tech-robot","l2-clin-hybrid","surgical robots need larger theatres"],
-  ["l1-tech-predict","l2-ops-beds","admission and discharge forecasts"],
-  ["l1-tech-predict","l2-ops-maint","failure prediction for equipment"],
-  ["l1-tech-twin","l3-bim-twin","twins start from the design model"],
-  ["l1-tech-iomt","l2-inf-mep","devices and building systems share networks"],
-  ["l1-tech-iomt","l3-data-move","RTLS traces patient movement"],
-  ["l1-tech-auto","l2-sp-material","automated flows reshape back-of-house"],
-  ["l1-demo-aging","l2-sp-wayfinding","dementia-friendly navigation"],
-  ["l1-demo-chronic","l1-del-home","long-term conditions managed at home"],
-  ["l1-demo-expect","l2-clin-pc","privacy, family space, digital access"],
-  ["l1-demo-access","l2-typ-network","networks extend reach"],
-  ["l1-del-home","l2-typ-hybrid","virtual wards plus physical hub"],
-  ["l1-del-amb","l2-typ-day","procedures leave the inpatient tower"],
-  ["l1-del-tele","l2-ops-journey","digital front door"],
-  ["l1-del-decentral","l2-typ-micro","small sites close to patients"],
-  ["l1-eco-energy","l2-inf-hvac","ventilation drives energy use"],
-  ["l1-eco-ops","l2-sp-staff","walking distance is staff cost"],
-  ["l1-eco-lifecycle","l3-bim-life","asset data drives lifecycle decisions"],
-  ["l1-eco-afford","l3-con-modular","standardisation lowers cost"],
-  ["l1-med-mis","l2-clin-hybrid","image-guided procedures"],
-  ["l1-med-precision","l1-del-personal","genomics enables tailored care"],
-  ["l1-ch-staff","l2-sp-staff","layouts that save staff time"],
-  ["l1-ch-capacity","l2-clin-acuity","fewer transfers, more usable beds"],
-  ["l1-ch-infection","l2-sp-cleandirty","separated flows"],
-  ["l1-ch-infection","l2-inf-ipc","air, surfaces and disinfection"],
-  ["l1-ch-cyber","l2-inf-mep","building systems are cyber assets"],
-  ["l1-ch-resil","l2-flex-convert","surge conversion"],
-  ["l1-ch-resil","l2-inf-power","power that keeps running"],
-  ["l2-clin-acuity","l3-bim-families","standard universal-room templates"],
-  ["l2-clin-icu","l2-inf-gas","surge gas capacity"],
-  ["l2-sp-adj","l3-comp-adj","adjacency becomes an optimisation problem"],
-  ["l2-sp-material","l3-con-mep","service corridors become prefab racks"],
-  ["l2-ops-beds","l3-comp-cap","simulation sizes the bed base"],
-  ["l2-ops-maint","l3-bim-twin","maintenance runs on twin data"],
-  ["l2-flex-modular","l3-con-modular","designed for manufacture"],
-  ["l2-flex-plates","l3-comp-gen","grids generated and tested"],
-  ["l2-inf-modular","l3-bim-coord","prefab needs early coordination"],
-  ["l2-typ-smart","l3-wf-ops","smart buildings need connected data"],
-  ["l3-data-ebd","l2-clin-pc","evidence shapes patient rooms"],
-  ["l3-ai-compliance","l3-bim-valid","codes checked against model data"],
-  ["l3-data-util","l2-flex-expand","measured use guides growth"]
+  ["l0-tools-rdb", "l3-bim-intel", "future: room data lives inside the model"],
+  ["l0-tools-manual", "l3-ai-compliance", "future: automated compliance checks"],
+  ["l0-tools-handover", "l3-wf-ops", "future: design data flows into operations"],
+  ["l0-tools-coord", "l3-wf-valid", "future: validation runs continuously"],
+  ["l0-tools-dwg", "l3-ai-docs", "future: documentation generated from the model"],
+  ["l0-model-fixed", "l2-clin-acuity", "future: the room adapts, the patient stays"],
+  ["l0-model-silo", "l2-clin-central", "future: shared platforms"],
+  ["l0-model-split", "l2-typ-day", "future: ambulatory care leaves the tower"],
+  ["l0-proc-demand", "l3-comp-cap", "future: capacity set by simulation"],
+  ["l0-proc-brief", "l3-wf-auto", "future: brief flows straight into BIM"],
+  ["l0-proc-rds", "l3-bim-families", "future: requirements carried by families"],
+  ["l0-std-fgi", "l3-ai-compliance", "future: machine-readable codes"],
+  ["l0-std-single", "l2-clin-pc", "patient-centred rooms"],
+  ["l0-chal-estate", "l2-flex-plates", "future: buildings that can be re-planned"],
+  ["l0-chal-obsolete", "l2-flex-convert", "future: conversion-ready space"],
+  ["l0-chal-data", "l3-bim-life", "future: one model for the whole life"],
+  ["l0-chal-workforce", "l1-ch-staff", "the same staffing pressure"],
+  ["l0-chal-cost", "l3-con-modular", "future: standardised, manufactured"],
+  ["l0-deliv-site", "l3-con-mep", "future: built off site"],
+  ["l0-deliv-long", "l2-flex-modular", "future: faster modular delivery"],
+  ["l1-tech-ai", "l2-ops-command", "AI forecasts feed command-centre decisions"],
+  ["l1-tech-ai", "l3-ai-nl", "the same language models now query BIM"],
+  ["l1-tech-ai", "l1-med-diag", "AI reads imaging and flags findings"],
+  ["l1-tech-robot", "l2-ops-logistics", "robots carry supplies, meds and linen"],
+  ["l1-tech-robot", "l2-clin-hybrid", "surgical robots need larger theatres"],
+  ["l1-tech-predict", "l2-ops-beds", "admission and discharge forecasts"],
+  ["l1-tech-predict", "l2-ops-maint", "failure prediction for equipment"],
+  ["l1-tech-twin", "l3-bim-twin", "twins start from the design model"],
+  ["l1-tech-iomt", "l2-inf-mep", "devices and building systems share networks"],
+  ["l1-tech-iomt", "l3-data-move", "RTLS traces patient movement"],
+  ["l1-tech-auto", "l2-sp-material", "automated flows reshape back-of-house"],
+  ["l1-demo-aging", "l2-sp-wayfinding", "dementia-friendly navigation"],
+  ["l1-demo-chronic", "l1-del-home", "long-term conditions managed at home"],
+  ["l1-demo-expect", "l2-clin-pc", "privacy, family space, digital access"],
+  ["l1-demo-access", "l2-typ-network", "networks extend reach"],
+  ["l1-del-home", "l2-typ-hybrid", "virtual wards plus physical hub"],
+  ["l1-del-amb", "l2-typ-day", "procedures leave the inpatient tower"],
+  ["l1-del-tele", "l2-ops-journey", "digital front door"],
+  ["l1-del-decentral", "l2-typ-micro", "small sites close to patients"],
+  ["l1-eco-energy", "l2-inf-hvac", "ventilation drives energy use"],
+  ["l1-eco-ops", "l2-sp-staff", "walking distance is staff cost"],
+  ["l1-eco-lifecycle", "l3-bim-life", "asset data drives lifecycle decisions"],
+  ["l1-eco-afford", "l3-con-modular", "standardisation lowers cost"],
+  ["l1-med-mis", "l2-clin-hybrid", "image-guided procedures"],
+  ["l1-med-precision", "l1-del-personal", "genomics enables tailored care"],
+  ["l1-ch-staff", "l2-sp-staff", "layouts that save staff time"],
+  ["l1-ch-capacity", "l2-clin-acuity", "fewer transfers, more usable beds"],
+  ["l1-ch-infection", "l2-sp-cleandirty", "separated flows"],
+  ["l1-ch-infection", "l2-inf-ipc", "air, surfaces and disinfection"],
+  ["l1-ch-cyber", "l2-inf-mep", "building systems are cyber assets"],
+  ["l1-ch-resil", "l2-flex-convert", "surge conversion"],
+  ["l1-ch-resil", "l2-inf-power", "power that keeps running"],
+  ["l2-clin-acuity", "l3-bim-families", "standard universal-room templates"],
+  ["l2-clin-icu", "l2-inf-gas", "surge gas capacity"],
+  ["l2-sp-adj", "l3-comp-adj", "adjacency becomes an optimisation problem"],
+  ["l2-sp-material", "l3-con-mep", "service corridors become prefab racks"],
+  ["l2-ops-beds", "l3-comp-cap", "simulation sizes the bed base"],
+  ["l2-ops-maint", "l3-bim-twin", "maintenance runs on twin data"],
+  ["l2-flex-modular", "l3-con-modular", "designed for manufacture"],
+  ["l2-flex-plates", "l3-comp-gen", "grids generated and tested"],
+  ["l2-inf-modular", "l3-bim-coord", "prefab needs early coordination"],
+  ["l2-typ-smart", "l3-wf-ops", "smart buildings need connected data"],
+  ["l3-data-ebd", "l2-clin-pc", "evidence shapes patient rooms"],
+  ["l3-ai-compliance", "l3-bim-valid", "codes checked against model data"],
+  ["l3-data-util", "l2-flex-expand", "measured use guides growth"]
 ];
 
 /* Ripple chains: how one change propagates from healthcare to the drawing board. */
 const CHAINS = [
   {id:"ch-ai", title:"AI in healthcare ripples into BIM", steps:[
-    ["l1-tech-ai","AI in healthcare","AI triage, imaging support and forecasting enter daily clinical work."],
-    ["l2-ops-journey","Changes clinical workflows","Patients are triaged, scheduled and monitored digitally; some steps disappear, others move."],
-    ["l2-clin-central","Changes departmental requirements","Remote reading and AI support change how many rooms, workstations and staff each department needs."],
-    ["l2-sp-adj","Changes spatial relationships","When imaging can be read anywhere, some adjacencies relax; when the patient journey compresses, others tighten."],
-    ["l3-comp-ai","Changes hospital planning","Planners test more options computationally, against live operational data."],
-    ["l3-ai-dd","Changes architectural design","Design development uses AI to generate and check standard rooms and documentation."],
-    ["l3-bim-intel","Changes BIM requirements","Models must carry structured data that AI and operations can read."],
-    ["l3-wf-ops","Changes construction and operations","The model becomes the operational twin that AI uses to run the building."]
+    ["l1-tech-ai", "AI in healthcare", "AI triage, imaging support and forecasting enter daily clinical work."],
+    ["l2-ops-journey", "Changes clinical workflows", "Patients are triaged, scheduled and monitored digitally; some steps disappear, others move."],
+    ["l2-clin-central", "Changes departmental requirements", "Remote reading and AI support change how many rooms, workstations and staff each department needs."],
+    ["l2-sp-adj", "Changes spatial relationships", "When imaging can be read anywhere, some adjacencies relax; when the patient journey compresses, others tighten."],
+    ["l3-comp-ai", "Changes hospital planning", "Planners test more options computationally, against live operational data."],
+    ["l3-ai-dd", "Changes architectural design", "Design development uses AI to generate and check standard rooms and documentation."],
+    ["l3-bim-intel", "Changes BIM requirements", "Models must carry structured data that AI and operations can read."],
+    ["l3-wf-ops", "Changes construction and operations", "The model becomes the operational twin that AI uses to run the building."]
   ]},
   {id:"ch-robot", title:"Robotics reshapes back-of-house", steps:[
-    ["l1-tech-robot","Robotics in hospitals","AGVs, delivery robots and pharmacy automation take over repetitive transport."],
-    ["l2-ops-logistics","Automated material transportation","At Humber River, AGVs can deliver about 75% of supplies."],
-    ["l2-sp-material","Changes service corridors","Robot-only routes need width, smooth floors, door automation and charging bays."],
-    ["l2-sp-patient","Changes vertical transportation","Dedicated or scheduled service lifts keep robots out of patient and visitor lifts."],
-    ["l2-sp-cleandirty","Changes back-of-house planning","Clean and soiled flows are re-zoned around automated routes and docking stations."],
-    ["l2-inf-mep","Changes MEP coordination","Doors, lifts, Wi-Fi and building systems must talk to robots reliably."],
-    ["l3-con-mep","…and prefabricated services","Corridor racks above robot routes are coordinated and prefabricated early."]
+    ["l1-tech-robot", "Robotics in hospitals", "AGVs, delivery robots and pharmacy automation take over repetitive transport."],
+    ["l2-ops-logistics", "Automated material transportation", "At Humber River, AGVs can deliver about 75% of supplies."],
+    ["l2-sp-material", "Changes service corridors", "Robot-only routes need width, smooth floors, door automation and charging bays."],
+    ["l2-sp-patient", "Changes vertical transportation", "Dedicated or scheduled service lifts keep robots out of patient and visitor lifts."],
+    ["l2-sp-cleandirty", "Changes back-of-house planning", "Clean and soiled flows are re-zoned around automated routes and docking stations."],
+    ["l2-inf-mep", "Changes MEP coordination", "Doors, lifts, Wi-Fi and building systems must talk to robots reliably."],
+    ["l3-con-mep", "…and prefabricated services", "Corridor racks above robot routes are coordinated and prefabricated early."]
   ]},
   {id:"ch-home", title:"Ageing pushes care home, and beds up in acuity", steps:[
-    ["l1-demo-aging","Aging populations","The 60+ population doubles to 2.1 billion by 2050."],
-    ["l1-demo-chronic","Chronic diseases","Long-term conditions dominate demand."],
-    ["l1-del-home","Home-based healthcare","Stable patients are monitored and treated at home."],
-    ["l2-typ-network","Distributed healthcare networks","The hospital becomes the hub of a network."],
-    ["l2-clin-acuity","Acuity-adaptable rooms","Remaining inpatients are sicker; rooms must flex up in acuity."],
-    ["l2-ops-beds","Real-time bed management","Fewer beds demand tighter, live capacity control."],
-    ["l3-comp-cap","Capacity simulation","Bed numbers are set by simulation, not by ratios."]
+    ["l1-demo-aging", "Aging populations", "The 60+ population doubles to 2.1 billion by 2050."],
+    ["l1-demo-chronic", "Chronic diseases", "Long-term conditions dominate demand."],
+    ["l1-del-home", "Home-based healthcare", "Stable patients are monitored and treated at home."],
+    ["l2-typ-network", "Distributed healthcare networks", "The hospital becomes the hub of a network."],
+    ["l2-clin-acuity", "Acuity-adaptable rooms", "Remaining inpatients are sicker; rooms must flex up in acuity."],
+    ["l2-ops-beds", "Real-time bed management", "Fewer beds demand tighter, live capacity control."],
+    ["l3-comp-cap", "Capacity simulation", "Bed numbers are set by simulation, not by ratios."]
   ]},
   {id:"ch-resil", title:"Pandemic lessons become design criteria", steps:[
-    ["l1-ch-infection","Infection control","Isolation demand can rise suddenly."],
-    ["l1-ch-resil","Healthcare resilience","Hospitals must keep operating through a surge."],
-    ["l2-flex-convert","Conversion-ready spaces","Wards designed to become isolation or critical care rooms."],
-    ["l2-inf-hvac","Intelligent HVAC","Pressure regimes switch zone by zone."],
-    ["l2-flex-modular","Modular construction","Capacity can be added quickly off site."],
-    ["l3-con-modular","Modular hospital construction","Huoshenshan: about 1,000 beds in roughly ten days."]
+    ["l1-ch-infection", "Infection control", "Isolation demand can rise suddenly."],
+    ["l1-ch-resil", "Healthcare resilience", "Hospitals must keep operating through a surge."],
+    ["l2-flex-convert", "Conversion-ready spaces", "Wards designed to become isolation or critical care rooms."],
+    ["l2-inf-hvac", "Intelligent HVAC", "Pressure regimes switch zone by zone."],
+    ["l2-flex-modular", "Modular construction", "Capacity can be added quickly off site."],
+    ["l3-con-modular", "Modular hospital construction", "Huoshenshan: about 1,000 beds in roughly ten days."]
   ]},
   {id:"ch-carbon", title:"Net zero runs through the model", steps:[
-    ["l1-eco-energy","Energy consumption","US inpatient buildings use about 193 kBtu/ft²."],
-    ["l1-eco-lifecycle","Lifecycle cost management","Operating cost and carbon dominate the life of the building."],
-    ["l2-inf-mep","Smart MEP systems","Metered, controllable, electrified systems."],
-    ["l2-ops-maint","Predictive maintenance","Failures predicted before they happen."],
-    ["l3-bim-twin","Digital twin integration","Model plus live data."],
-    ["l3-bim-life","Lifecycle BIM","The model maintained for the building’s whole life."]
+    ["l1-eco-energy", "Energy consumption", "US inpatient buildings use about 193 kBtu/ft²."],
+    ["l1-eco-lifecycle", "Lifecycle cost management", "Operating cost and carbon dominate the life of the building."],
+    ["l2-inf-mep", "Smart MEP systems", "Metered, controllable, electrified systems."],
+    ["l2-ops-maint", "Predictive maintenance", "Failures predicted before they happen."],
+    ["l3-bim-twin", "Digital twin integration", "Model plus live data."],
+    ["l3-bim-life", "Lifecycle BIM", "The model maintained for the building’s whole life."]
   ]}
 ];
 
-/* Hospital 2035: hotspots on the vision illustration. x/y in the 1000×600 drawing. */
+/* Hospital 2035: hotspots on the vision illustration (positions are set in app.js). */
 const VISION = [
   {k:"AI-assisted clinical and operational planning", x:500, y:92, n:"l2-ops-command", d:"Forecasts and AI agents support command centres, scheduling and space planning."},
   {k:"Flexible and adaptable clinical environments", x:300, y:230, n:"l2-clin-acuity", d:"Universal, acuity-adaptable rooms and conversion-ready wards."},
@@ -3801,9 +3883,9 @@ const VISION = [
 ];
 
 const QUESTIONS = [
-  ["Are we designing hospitals for today’s clinical requirements or tomorrow’s healthcare delivery models?","Briefs built on historical activity lock in yesterday’s model. Plan for networks, acuity shifts and conversion."],
-  ["Are our BIM models simply representing buildings, or are they becoming intelligent data environments?","If the model can’t answer an operational question at handover, it is a drawing set, not a digital asset."],
-  ["How can architects, planners, engineers and technology teams prepare for this transformation?","Shared data standards, computational skills, earlier collaboration and post-occupancy feedback loops."]
+  ["Are we designing hospitals for today’s clinical requirements or tomorrow’s healthcare delivery models?", "Briefs built on historical activity lock in yesterday’s model. Plan for networks, acuity shifts and conversion."],
+  ["Are our BIM models simply representing buildings, or are they becoming intelligent data environments?", "If the model can’t answer an operational question at handover, it is a drawing set, not a digital asset."],
+  ["How can architects, planners, engineers and technology teams prepare for this transformation?", "Shared data standards, computational skills, earlier collaboration and post-occupancy feedback loops."]
 ];
 
 const NOTES = {};
@@ -3812,98 +3894,156 @@ const NOTES = {};
    Types: bars, ring, compare, steps, timeline, spectrum, stack, graph, loop, chain. */
 const IG = {
   "l0-proc": [
-    {type:"steps", title:"The typical sequential process", items:["Need","Brief","Master plan","Concept","Detailed design","Documents","Build","Commission","Handover"], note:"Each gate re-approves scope; change gets more expensive with every step."}
+    {type:"steps", title:"The typical sequential process", items:["Need", "Brief", "Master plan", "Concept", "Detailed design", "Documents", "Build", "Commission", "Handover"], note:"Each gate re-approves scope; change gets more expensive with every step."}
   ],
   "l0-std": [
-    {type:"timeline", title:"How the US guidelines evolved", items:[["1947","First federal minimum standards for hospitals"],["2006","Single-patient rooms become the standard for new med/surg units"],["2026","FGI Codes reorganised as minimum requirements, with Handbooks"]], src:["fgi2006","fgi26"]}
+    {type:"timeline", title:"How the US guidelines evolved", items:[["1947", "First federal minimum standards for hospitals"], ["2006", "Single-patient rooms become the standard for new med/surg units"], ["2026", "FGI Codes reorganised as minimum requirements, with Handbooks"]], src:["fgi2006", "fgi26"]}
   ],
   "l0-model": [
-    {type:"stack", title:"The podium-and-tower model", items:[["Inpatient wards","Fixed-acuity units in the tower","lav"],["ICU and step-down","Separate units, patients transfer between them","lav"],["Operating theatres and procedures","Podium","cy"],["Emergency and imaging","Ground floor, front door","cy"],["Central services and plant","Basement","grey"]]},
-    {type:"chain", title:"A patient’s journey through fixed-acuity units", items:["ICU","Step-down","Ward","Discharge"], note:"Each arrow is a transfer, a handoff and a cleaning cycle."}
+    {type:"stack", title:"The podium-and-tower model", items:[["Inpatient wards", "Fixed-acuity units in the tower", "lav"], ["ICU and step-down", "Separate units, patients transfer between them", "lav"], ["Operating theatres and procedures", "Podium", "cy"], ["Emergency and imaging", "Ground floor, front door", "cy"], ["Central services and plant", "Basement", "grey"]]},
+    {type:"chain", title:"A patient’s journey through fixed-acuity units", items:["ICU", "Step-down", "Ward", "Discharge"], note:"Each arrow is a transfer, a handoff and a cleaning cycle."}
   ],
   "l0-tools": [
-    {type:"chain", broken:true, title:"Where project information lives today", items:["Brief (spreadsheet)","Room data (database)","BIM model","Drawings (PDF)","Handover (COBie, O&M)","FM system"], note:"Dashed links are manual re-entry: information is re-created rather than passed on."}
+    {type:"chain", broken:true, title:"Where project information lives today", items:["Brief (spreadsheet)", "Room data (database)", "BIM model", "Drawings (PDF)", "Handover (COBie, O&M)", "FM system"], note:"Dashed links are manual re-entry: information is re-created rather than passed on."}
   ],
   "l0-deliv": [
-    {type:"timeline", title:"England’s New Hospital Programme", items:["2023|NAO: 40 new hospitals by 2030 ‘not achievable’","2025|Programme reset: 46 schemes in waves","2025–28|Wave 0 hospitals open","2031–32|First Hospital 2.0 standard design (Milton Keynes)","2045–46|Final hospitals expected"], src:["nao_nhp"]}
+    {type:"timeline", title:"England’s New Hospital Programme", items:[["2023", "NAO: 40 new hospitals by 2030 ‘not achievable’"], ["2025", "Programme reset: 46 schemes in waves"], ["2025–28", "Wave 0 hospitals open"], ["2031–32", "First Hospital 2.0 standard design (Milton Keynes)"], ["2045–46", "Final hospitals expected"]], src:["nao_nhp"]}
   ],
   "l0-chal": [
-    {type:"bars", title:"NHS England backlog maintenance (£bn)", items:[["2024/25",15.91,"£15.91bn"],["2025/26",17.35,"£17.35bn"]], src:["bcis_nhs"]},
+    {type:"bars", title:"NHS England backlog maintenance (£bn)", items:[["2024/25", 15.91, "£15.91bn"], ["2025/26", 17.35, "£17.35bn"]], src:["bcis_nhs"]},
     {type:"ring", title:"Share of backlog rated high or significant risk", value:56.1, label:"56.1%", src:["bcis_nhs"]}
   ],
   "l1-demo": [
-    {type:"bars", title:"People aged 60 and over, worldwide (billions)", items:[["2020",1.0,"1.0bn"],["2030",1.4,"1.4bn"],["2050",2.1,"2.1bn"]], src:["who_age"]},
+    {type:"bars", title:"People aged 60 and over, worldwide (billions)", items:[["2020", 1, "1.0bn"], ["2030", 1.4, "1.4bn"], ["2050", 2.1, "2.1bn"]], src:["who_age"]},
     {type:"ring", title:"Deaths from noncommunicable diseases, 2023", value:74, label:"74%", src:["who_ncd"]}
   ],
   "l1-tech": [
-    {type:"steps", title:"Where technology already touches the hospital", items:["Digital front door","AI-supported imaging","Bed and discharge forecasting","Robots and AGVs","Smart building systems"]},
+    {type:"steps", title:"Where technology already touches the hospital", items:["Digital front door", "AI-supported imaging", "Bed and discharge forecasting", "Robots and AGVs", "Smart building systems"]},
     {type:"ring", title:"Supplies deliverable by AGVs at Humber River", value:75, label:"~75%", src:["humber"]}
   ],
   "l1-del": [
-    {type:"graph", title:"From a campus to a care network", nodes:[["Acute hub",50,50,1],["Home",12,20],["Virtual ward",12,80],["Ambulatory centre",88,20],["Micro-hospital",88,80],["Community clinic",50,10],["Remote monitoring",50,92]], edges:[[0,1],[0,2],[0,3],[0,4],[0,5],[0,6],[1,6],[2,6]]},
-    {type:"bars", title:"Energy use intensity, US (kBtu per ft²)", items:[["Inpatient",193.3,"193"],["Outpatient",82,"82"]], src:["eia"]}
+    {type:"graph", title:"From a campus to a care network", nodes:[["Acute hub", 50, 50, 1], ["Home", 12, 20], ["Virtual ward", 12, 80], ["Ambulatory centre", 88, 20], ["Micro-hospital", 88, 80], ["Community clinic", 50, 10], ["Remote monitoring", 50, 92]], edges:[[0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [1, 6], [2, 6]]},
+    {type:"bars", title:"Energy use intensity, US (kBtu per ft²)", items:[["Inpatient", 193.3, "193"], ["Outpatient", 82, "82"]], src:["eia"]}
   ],
   "l1-med": [
-    {type:"spectrum", title:"Procedures move toward less invasive, shorter stays", items:["Open surgery","Laparoscopic","Robotic","Image-guided and catheter","Day case"], ends:["Longer stays","Same-day"]}
+    {type:"spectrum", title:"Procedures move toward less invasive, shorter stays", items:["Open surgery", "Laparoscopic", "Robotic", "Image-guided and catheter", "Day case"], ends:["Longer stays", "Same-day"]}
   ],
   "l1-eco": [
     {type:"ring", title:"Health care’s share of global emissions", value:4.4, label:"4.4%", src:["hcwh"]},
-    {type:"timeline", title:"NHS England net zero commitments", items:[["2040","Net zero for emissions the NHS controls directly"],["2045","Net zero for emissions it can influence"]], src:["nhs_nz"]}
+    {type:"timeline", title:"NHS England net zero commitments", items:[["2040", "Net zero for emissions the NHS controls directly"], ["2045", "Net zero for emissions it can influence"]], src:["nhs_nz"]}
   ],
   "l1-ch": [
-    {type:"bars", title:"Average cost of a data breach, 2025 ($M)", items:[["Healthcare (US)",7.42,"$7.42M"],["All industries (global)",4.44,"$4.44M"]], src:["ibm"]}
+    {type:"bars", title:"Average cost of a data breach, 2025 ($M)", items:[["Healthcare (US)", 7.42, "$7.42M"], ["All industries (global)", 4.44, "$4.44M"]], src:["ibm"]}
   ],
   "l2-typ": [
-    {type:"spectrum", title:"The future typology spectrum, by acuity", items:["Home and virtual ward","Community clinic","Ambulatory centre","Micro-hospital","Acute hub","Super-specialty"], ends:["Lower acuity, lower cost","Highest acuity"]},
-    {type:"bars", title:"What England’s programme will build (schemes)", items:[["New hospitals",19,"19"],["New buildings or wings",19,"19"],["Major refurbishments",2,"2"]], src:["nao_nhp"]}
+    {type:"spectrum", title:"The future typology spectrum, by acuity", items:["Home and virtual ward", "Community clinic", "Ambulatory centre", "Micro-hospital", "Acute hub", "Super-specialty"], ends:["Lower acuity, lower cost", "Highest acuity"]},
+    {type:"bars", title:"What England’s programme will build (schemes)", items:[["New hospitals", 19, "19"], ["New buildings or wings", 19, "19"], ["Major refurbishments", 2, "2"]], src:["nao_nhp"]}
   ],
   "l2-clin": [
-    {type:"chain", title:"Acuity-adaptable: the room adapts, the patient stays", items:["Critical care","Step-down","Ward care"], single:true, note:"Same room, same team; equipment and staffing flex with acuity."},
-    {type:"bars", title:"Measured reductions (%)", items:[["Patient transfers (Clarian)",90,"−90%"],["Patient falls (Clarian)",75,"−75%"],["OR transfer delays (Hopkins)",83,"−83%"]], src:["chd_clar","jhh"]}
+    {type:"chain", title:"Acuity-adaptable: the room adapts, the patient stays", items:["Critical care", "Step-down", "Ward care"], single:true, note:"Same room, same team; equipment and staffing flex with acuity."},
+    {type:"bars", title:"Measured reductions (%)", items:[["Patient transfers (Clarian)", 90, "−90%"], ["Patient falls (Clarian)", 75, "−75%"], ["OR transfer delays (Hopkins)", 83, "−83%"]], src:["chd_clar", "jhh"]}
   ],
   "l2-sp": [
-    {type:"graph", title:"Critical adjacencies (thicker = more urgent)", nodes:[["Emergency",15,50,1],["Imaging",40,20],["Operating theatres",65,50,1],["ICU",88,25],["Wards",88,80],["Labs",40,82]], edges:[[0,1,3],[0,2,2],[1,2,2],[2,3,3],[3,4,1],[0,5,1],[2,4,1]]},
-    {type:"bars", title:"Nurse walking per 12-hour shift (km)", items:[["Old building",5.4,"5.4 km"],["New, without step-saving design",11.6,"11.6 km"]], src:["humber"]}
+    {type:"graph", title:"Critical adjacencies (thicker = more urgent)", nodes:[["Emergency", 15, 50, 1], ["Imaging", 40, 20], ["Operating theatres", 65, 50, 1], ["ICU", 88, 25], ["Wards", 88, 80], ["Labs", 40, 82]], edges:[[0, 1, 3], [0, 2, 2], [1, 2, 2], [2, 3, 3], [3, 4, 1], [0, 5, 1], [2, 4, 1]]},
+    {type:"bars", title:"Nurse walking per 12-hour shift (km)", items:[["Old building", 5.4, "5.4 km"], ["New, without step-saving design", 11.6, "11.6 km"]], src:["humber"]}
   ],
   "l2-inf": [
-    {type:"stack", title:"Air pressure regimes the HVAC must hold", items:[["Operating theatre","Positive pressure: air flows out","cy"],["Ward and corridor","Neutral","grey"],["Airborne isolation","Negative pressure: air flows in","warm"]], note:"Intelligent HVAC lets selected zones switch to negative pressure during a surge."},
-    {type:"bars", title:"Energy use intensity, US (kBtu per ft²)", items:[["Inpatient",193.3,"193"],["Outpatient",82,"82"]], src:["eia"]}
+    {type:"stack", title:"Air pressure regimes the HVAC must hold", items:[["Operating theatre", "Positive pressure: air flows out", "cy"], ["Ward and corridor", "Neutral", "grey"], ["Airborne isolation", "Negative pressure: air flows in", "warm"]], note:"Intelligent HVAC lets selected zones switch to negative pressure during a surge."},
+    {type:"bars", title:"Energy use intensity, US (kBtu per ft²)", items:[["Inpatient", 193.3, "193"], ["Outpatient", 82, "82"]], src:["eia"]}
   ],
   "l2-ops": [
-    {type:"compare", title:"Johns Hopkins bed utilisation", a:["Before","85%",""], b:["After the command centre","~94%","about 16 beds ‘opened’ daily"], src:["jhh"]},
-    {type:"bars", title:"Measured improvements (%)", items:[["Complex transfers accepted",46,"+46%"],["Faster bed assignment from ED",38,"38%"],["Fewer OR transfer delays",83,"−83%"]], src:["jhh"]}
+    {type:"compare", title:"Johns Hopkins bed utilisation", a:["Before", "85%", ""], b:["After the command centre", "~94%", "about 16 beds ‘opened’ daily"], src:["jhh"]},
+    {type:"bars", title:"Measured improvements (%)", items:[["Complex transfers accepted", 46, "+46%"], ["Faster bed assignment from ED", 38, "38%"], ["Fewer OR transfer delays", 83, "−83%"]], src:["jhh"]}
   ],
   "l2-flex": [
-    {type:"stack", title:"Open building: layers that change at different speeds", items:[["Structure and site","Longest-lived: plan for decades","lav"],["Envelope and cores","","lav"],["Services distribution","Accessible, oversized","cy"],["Fit-out and partitions","Reconfigurable","cy"],["Equipment and IT","Shortest-lived: replaced often","warm"]]},
-    {type:"compare", title:"Speed of modular delivery", a:["Huoshenshan, Wuhan","~10 days","about 1,000 beds"], b:["Miami Valley, Dayton",">2 months","saved by prefabrication"], src:["enr_wuhan","skanska"]}
+    {type:"stack", title:"Open building: layers that change at different speeds", items:[["Structure and site", "Longest-lived: plan for decades", "lav"], ["Envelope and cores", "", "lav"], ["Services distribution", "Accessible, oversized", "cy"], ["Fit-out and partitions", "Reconfigurable", "cy"], ["Equipment and IT", "Shortest-lived: replaced often", "warm"]]},
+    {type:"compare", title:"Speed of modular delivery", a:["Huoshenshan, Wuhan", "~10 days", "about 1,000 beds"], b:["Miami Valley, Dayton", ">2 months", "saved by prefabrication"], src:["enr_wuhan", "skanska"]}
   ],
   "l3-comp": [
-    {type:"loop", title:"Generate, evaluate, select", items:["Rules and brief","Generate options","Simulate","Score","Select","Refine rules"]}
+    {type:"loop", title:"Generate, evaluate, select", items:["Rules and brief", "Generate options", "Simulate", "Score", "Select", "Refine rules"]}
   ],
   "l3-bim": [
-    {type:"stack", title:"From geometry to information", items:[["Digital twin","Model linked to live operational data","warm"],["Validated data model","Rules checked continuously","lav"],["Data-rich model","Rooms, assets and requirements as data","lav"],["Coordinated 3D model","Clash-free geometry","cy"],["Drawings","2D documentation","grey"]], note:"Most hospital projects today sit in the bottom two layers."},
-    {type:"timeline", title:"Milestones", items:[["2018","ISO 19650 published"],["2025","Singapore: model-based submissions mandatory (≥30,000 m²)"]], src:["iso19650","corenetx"]}
+    {type:"stack", title:"From geometry to information", items:[["Digital twin", "Model linked to live operational data", "warm"], ["Validated data model", "Rules checked continuously", "lav"], ["Data-rich model", "Rooms, assets and requirements as data", "lav"], ["Coordinated 3D model", "Clash-free geometry", "cy"], ["Drawings", "2D documentation", "grey"]], note:"Most hospital projects today sit in the bottom two layers."},
+    {type:"timeline", title:"Milestones", items:[["2018", "ISO 19650 published"], ["2025", "Singapore: model-based submissions mandatory (≥30,000 m²)"]], src:["iso19650", "corenetx"]}
   ],
-  "l3-bim-case-x": [],
+  
   "l3-ai": [
-    {type:"steps", title:"A human-in-the-loop AI design workflow", items:["Ask in plain language","Query the model","AI proposes a change","Automatic rule check","Architect signs off"]}
+    {type:"steps", title:"A human-in-the-loop AI design workflow", items:["Ask in plain language", "Query the model", "AI proposes a change", "Automatic rule check", "Architect signs off"]}
   ],
   "l3-data": [
-    {type:"loop", title:"The evidence loop", items:["Design","Build","Operate","Measure","Learn"]},
-    {type:"bars", title:"Evidence from built projects (% reduction)", items:[["Transfers, acuity-adaptable",90,"−90%"],["Falls, acuity-adaptable",75,"−75%"]], src:["chd_clar"]}
+    {type:"loop", title:"The evidence loop", items:["Design", "Build", "Operate", "Measure", "Learn"]},
+    {type:"bars", title:"Evidence from built projects (% reduction)", items:[["Transfers, acuity-adaptable", 90, "−90%"], ["Falls, acuity-adaptable", 75, "−75%"]], src:["chd_clar"]}
   ],
   "l3-con": [
-    {type:"bars", title:"Miami Valley Hospital prefabrication", items:[["Identical patient rooms",178,"178"],["Prefabricated corridor racks",120,"120"]], src:["skanska"]}
+    {type:"bars", title:"Miami Valley Hospital prefabrication", items:[["Identical patient rooms", 178, "178"], ["Prefabricated corridor racks", 120, "120"]], src:["skanska"]}
   ],
   "l3-wf": [
-    {type:"chain", title:"Today: handoffs between stages", broken:true, items:["Brief","Design","Construction","Operation"]},
-    {type:"chain", title:"Future: one continuous digital thread", items:["Brief","Design","Construction","Operation","Feedback"]}
+    {type:"chain", title:"Today: handoffs between stages", broken:true, items:["Brief", "Design", "Construction", "Operation"]},
+    {type:"chain", title:"Future: one continuous digital thread", items:["Brief", "Design", "Construction", "Operation", "Feedback"]}
   ]
 };
 
+/* The presenting order: one entry per step of Present mode.
+   node and chain steps take their captions from the node or chain; the others carry their own.
+   Steps for nodes that are not on the map (e.g. India when it is switched off) are skipped. */
+const FLOW = [
+  {k:"home", part:"Introduction", t:"What will the hospital of the future look like?", s:"A quick look at India, then how we plan today, what is changing, the challenges we face, and finally the future.", s0:"First how we plan today, then what is changing, the challenges we face, and finally the future."},
+  {k:"node", id:"lin", part:"Context · Healthcare in India"},
+  {k:"node", id:"lin-dem", part:"Context · Healthcare in India"},
+  {k:"node", id:"lin-fin", part:"Context · Healthcare in India"},
+  {k:"node", id:"lin-pub", part:"Context · Healthcare in India"},
+  {k:"node", id:"lin-dig", part:"Context · Healthcare in India"},
+  {k:"node", id:"l0", part:"Part 1 · How we plan today"},
+  {k:"node", id:"l0-proc", part:"Part 1 · How we plan today"},
+  {k:"node", id:"l0-std", part:"Part 1 · How we plan today"},
+  {k:"node", id:"l0-model", part:"Part 1 · How we plan today"},
+  {k:"node", id:"l0-tools", part:"Part 1 · How we plan today"},
+  {k:"node", id:"l0-deliv", part:"Part 1 · How we plan today"},
+  {k:"node", id:"l1", part:"Part 2 · What’s changing"},
+  {k:"node", id:"l1-demo", part:"Part 2 · What’s changing"},
+  {k:"node", id:"l1-tech", part:"Part 2 · What’s changing"},
+  {k:"node", id:"l1-del", part:"Part 2 · What’s changing"},
+  {k:"node", id:"l1-med", part:"Part 2 · What’s changing"},
+  {k:"node", id:"l1-eco", part:"Part 2 · What’s changing"},
+  {k:"chain", id:"ch-home", part:"Part 2 · What’s changing"},
+  {k:"node", id:"l0-chal", part:"Part 3 · The challenges we face"},
+  {k:"node", id:"l1-ch", part:"Part 3 · The challenges we face"},
+  {k:"chain", id:"ch-resil", part:"Part 3 · The challenges we face"},
+  {k:"future", part:"Part 4 · The future", t:"Now we switch to the future", s:"How the hospital itself is being reimagined, and how we will design, build and operate it."},
+  {k:"node", id:"l2", part:"Part 4 · The future"},
+  {k:"node", id:"l2-typ", part:"Part 4 · The future"},
+  {k:"node", id:"l2-clin", part:"Part 4 · The future"},
+  {k:"node", id:"l2-sp", part:"Part 4 · The future"},
+  {k:"node", id:"l2-inf", part:"Part 4 · The future"},
+  {k:"node", id:"l2-ops", part:"Part 4 · The future"},
+  {k:"node", id:"l2-flex", part:"Part 4 · The future"},
+  {k:"chain", id:"ch-robot", part:"Part 4 · The future"},
+  {k:"node", id:"l3", part:"Part 4 · The future"},
+  {k:"node", id:"l3-comp", part:"Part 4 · The future"},
+  {k:"node", id:"l3-bim", part:"Part 4 · The future"},
+  {k:"node", id:"l3-bim-case", part:"Part 4 · The future"},
+  {k:"journey", part:"Part 4 · The future", t:"Case study", s:"A full model of every trade. Next: systems and assets linked."},
+  {k:"plans", part:"Part 4 · The future", t:"How the case study is planned", s:"One repeatable floor plate, ICU beside telemetry, and shell floors for growth."},
+  {k:"equip", part:"Part 4 · The future", t:"the case study: equipment coordination", s:"Patient rooms, headwalls, imaging and nourishment rooms, equipment placed and tagged."},
+  {k:"cuts", part:"Part 4 · The future", t:"From cut sheet to model", s:"Every cut sheet checked against the equipment schedule, then placed and serviced in the model."},
+  {k:"room", v:"pr", part:"Part 4 · The future", t:"the case study: the patient room", s:"One room layout, mirrored in pairs, ready for higher acuity."},
+  {k:"room", v:"icu", part:"Part 4 · The future", t:"the case study: the ICU room", s:"Bed on the side wall, services on both sides, a nurse alcove for every two rooms."},
+  {k:"room", v:"aii", part:"Part 4 · The future", t:"the case study: the isolation room", s:"Corridor, anteroom, room: air that flows one way."},
+  {k:"node", id:"l3-ai", part:"Part 4 · The future"},
+  {k:"node", id:"l3-data", part:"Part 4 · The future"},
+  {k:"node", id:"l3-con", part:"Part 4 · The future"},
+  {k:"node", id:"l3-wf", part:"Part 4 · The future"},
+  {k:"chain", id:"ch-ai", part:"Part 4 · The future"},
+  {k:"chain", id:"ch-carbon", part:"Part 4 · The future"},
+  {k:"vision", part:"Hospital 2035", t:"From a static building…", s:"Designed for a fixed brief; data trapped in drawings.", v:"then"},
+  {k:"vision", part:"Hospital 2035", t:"…to an intelligent healthcare ecosystem", s:"Hospital, home, community and digital twin share one data thread.", v:"now"},
+  {k:"vision", part:"Hospital 2035", t:"How the hospital evolves", s:"Building → connected building → intelligent ecosystem.", v:"evo"},
+  {k:"vision", part:"Hospital 2035", t:"Three questions for our profession", s:"Today’s requirements or tomorrow’s models? Drawings or data environments? How do we prepare?", v:"qs"},
+  {k:"vision", part:"Hospital 2035", t:"The central idea", s:"It is not how we design buildings, but how intelligently we connect healthcare, people, space, technology and data.", v:"close"}
+];
+
 /* CONTEXT: Healthcare in India. A self-contained section.
-   To leave it out, set INDIA = False in build.py. Nothing else needs to change:
-   app.js only adds this section when LIN exists. */
+   Remove it by setting INDIA = False in build.py: nothing else depends on this file. */
 SRC.in_nha = {t:"NHSRC / MoHFW, National Health Accounts estimates 2022-23, via AIR News (May 2026)", u:"https://newsonair.gov.in/national-health-accounts-report-indicates-sustained-efforts-to-strengthen-public-investment-in-health-sector/"};
 SRC.in_nha21 = {t:"MoHFW, National Health Accounts estimates 2020-21 and 2021-22 (PIB, Sep 2024)", u:"https://pib.gov.in/PressReleasePage.aspx?PRID=2058791"};
 SRC.in_beds = {t:"Business Standard, Battle for beds: private hospital capacity rises (Sep 2026)", u:"https://www.business-standard.com/health/battle-for-beds-private-hospital-capacity-rises-but-demand-keeps-pace-126090101615_1.html"};
@@ -3917,20 +4057,24 @@ SRC.in_aam = {t:"MoHFW, Update on Ayushman Arogya Mandirs (Dec 2025)", u:"https:
 SRC.in_abdm = {t:"AIR News, 104 crore health records linked to 93 crore ABHA accounts (Jul 2026)", u:"https://newsonair.gov.in/over-104-crore-health-records-linked-to-over-93-crore-abha-accounts/"};
 
 const LIN = {
-  id:"lin", title:"Healthcare in India", kicker:"Context · Healthcare in India",
+  id:"lin", title:"Healthcare in India",
+  kicker:"Context · Healthcare in India",
+  map:["Healthcare", "in India"],
   intro:"A short look at the landscape we plan in: huge and rising demand, a mostly private hospital sector, and a state building insurance, primary care and digital records at national scale.",
   branches:[
   {
-    id:"lin-dem", label:"Scale and Demand", lead:"More patients, older patients, and not enough beds.",
+    id:"lin-dem",
+    label:"Scale and Demand",
+    lead:"More patients, older patients, and not enough beds.",
     what:"India serves 1.4 billion people with an estimated 1.4 hospital beds per 1,000 people, well short of the 2 per 1,000 the National Health Policy 2017 recommends. Government hospitals alone provide about 0.6.",
     why:"The population is ageing quickly and the disease burden has shifted from infections to chronic, noncommunicable disease.",
     solves:"Seeing the size of the gap explains why so much new capacity is being built, and why it has to be planned for the next 25 years, not the last 10.",
     planning:"Plan for chronic care, diagnostics, dialysis, cancer and cardiac services, and for frail older patients, not only for acute episodes.",
-    examples:[["About 1.4 beds per 1,000 people in 2020, and about 0.6 in government hospitals.","in_beds"],["The share of people aged 60+ is projected to double to over 20% by 2050; older people are expected to outnumber children by 2046.","in_age"],["NCDs account for an estimated 63% of deaths.","in_ncd"]],
+    examples:[["About 1.4 beds per 1,000 people in 2020, and about 0.6 in government hospitals.", "in_beds"], ["The share of people aged 60+ is projected to double to over 20% by 2050; older people are expected to outnumber children by 2046.", "in_age"], ["NCDs account for an estimated 63% of deaths.", "in_ncd"]],
     arch:"Design wards, outpatient and diagnostic zones that can grow, and treat dementia- and frailty-friendly design as standard.",
     bim:"Capture bed, room and service capacity as data so district and state planners can see the network, not just one building.",
     next:"Expect more beds in tier-2 and tier-3 cities, more day-care and diagnostic capacity, and geriatric services as a planned department.",
-    stats:[["1.4","hospital beds per 1,000 people (2020)","in_beds"],["20%+","of Indians will be 60 or over by 2050","in_age"],["63%","of deaths are from noncommunicable diseases","in_ncd"]],
+    stats:[["1.4", "hospital beds per 1,000 people (2020)", "in_beds"], ["20%+", "of Indians will be 60 or over by 2050", "in_age"], ["63%", "of deaths are from noncommunicable diseases", "in_ncd"]],
     subs:[
       {id:"lin-dem-beds", label:"The bed gap", st:"now", d:"About 1.4 beds per 1,000 people against a policy target of 2.", p:"New capacity, but planned as a network across cities and districts.", s:["in_beds"]},
       {id:"lin-dem-age", label:"An ageing India", st:"now", d:"The 60+ share doubles to over 20% by 2050.", p:"Frailty, rehabilitation and long-term care need space of their own.", s:["in_age"]},
@@ -3938,16 +4082,18 @@ const LIN = {
     ]
   },
   {
-    id:"lin-fin", label:"Who Pays, Who Provides", lead:"Mostly private beds, rising public money and insurance at scale.",
+    id:"lin-fin",
+    label:"Who Pays, Who Provides",
+    lead:"Mostly private beds, rising public money and insurance at scale.",
     what:"Most hospital beds are private. Public spending is rising but low, and households still pay a large share of costs directly. PM-JAY, the national insurance scheme, now pays for hospital care for 12 crore families.",
     why:"Out-of-pocket costs push families into poverty, so the state is paying for hospital care through insurance rather than only building and running hospitals itself.",
     solves:"Insurance turns demand into paying patients in places that had too few hospitals, which is why private chains are moving into smaller cities.",
     planning:"Payment now follows the patient, so hospitals compete on access, quality and accreditation. Business cases and briefs are tied to scheme packages and patient volumes.",
-    examples:[["Government health spending is 1.48% of GDP (2022-23, new GDP series), up from 1.15% in 2013-14 (old series).","in_nha"],["Out-of-pocket spending fell to 39.4% of total health spending in 2021-22.","in_nha21"],["PM-JAY covers 12 crore families, plus 6 crore senior citizens aged 70 and over.","in_jay26"],["By December 2025: 10.98 crore hospital admissions worth ₹1.60 lakh crore, across 32,574 empanelled hospitals.","in_jay"]],
+    examples:[["Government health spending is 1.48% of GDP (2022-23, new GDP series), up from 1.15% in 2013-14 (old series).", "in_nha"], ["Out-of-pocket spending fell to 39.4% of total health spending in 2021-22.", "in_nha21"], ["PM-JAY covers 12 crore families, plus 6 crore senior citizens aged 70 and over.", "in_jay26"], ["By December 2025: 10.98 crore hospital admissions worth ₹1.60 lakh crore, across 32,574 empanelled hospitals.", "in_jay"]],
     arch:"Expect briefs shaped by insurance packages: high-volume procedures, short stays and efficient day-care flows.",
     bim:"Room and equipment data linked to accreditation and scheme requirements makes audits faster.",
     next:"More public money through insurance, more private capacity in tier-2 and tier-3 cities, and stronger pressure on quality standards.",
-    stats:[["1.48%","of GDP is government health spending (2022-23)","in_nha"],["39.4%","of health spending is paid out of pocket (2021-22)","in_nha21"],["12 crore","families covered by PM-JAY","in_jay26"]],
+    stats:[["1.48%", "of GDP is government health spending (2022-23)", "in_nha"], ["39.4%", "of health spending is paid out of pocket (2021-22)", "in_nha21"], ["12 crore", "families covered by PM-JAY", "in_jay26"]],
     subs:[
       {id:"lin-fin-jay", label:"PM-JAY insurance", st:"now", d:"10.98 crore admissions worth ₹1.60 lakh crore by December 2025.", p:"Demand follows the scheme: plan for its high-volume packages.", s:["in_jay"]},
       {id:"lin-fin-pvt", label:"Private hospital chains", st:"now", d:"18 large chains plan 34,000+ beds between FY26 and FY30, about ₹40,000 crore.", p:"A wave of new projects with short programmes and repeatable designs.", s:["in_beds"]},
@@ -3955,16 +4101,18 @@ const LIN = {
     ]
   },
   {
-    id:"lin-pub", label:"Building the Public System", lead:"Primary care everywhere, and critical care in every district.",
+    id:"lin-pub",
+    label:"Building the Public System",
+    lead:"Primary care everywhere, and critical care in every district.",
     what:"The government is building a tiered public network: Ayushman Arogya Mandirs for primary care close to home, block public health units, district labs and critical care blocks, backed by PM-ABHIM's ₹64,180 crore outlay.",
     why:"COVID-19 exposed gaps in critical care, testing and surveillance, especially outside big cities.",
     solves:"It keeps routine care near home and gives every district surge capacity and diagnostics, so tertiary hospitals are not the first stop.",
     planning:"Facilities are planned as tiers of one system, to national norms such as the Indian Public Health Standards, rather than as standalone buildings.",
-    examples:[["1,80,906 Ayushman Arogya Mandirs were operational by 31 October 2025.","in_aam"],["PM-ABHIM has approved 19,983 infrastructure units, including 631 critical care blocks, 744 integrated public health labs and 2,151 block public health units (Nov 2026).","in_abhim"]],
+    examples:[["1,80,906 Ayushman Arogya Mandirs were operational by 31 October 2025.", "in_aam"], ["PM-ABHIM has approved 19,983 infrastructure units, including 631 critical care blocks, 744 integrated public health labs and 2,151 block public health units (Nov 2026).", "in_abhim"]],
     arch:"Standard, repeatable designs for primary and critical care, built quickly and to a consistent quality.",
     bim:"Type designs as BIM templates, with room data checked against the standards, save design time across hundreds of sites.",
     next:"Expect the network to be filled in and linked digitally, with district hospitals acting as hubs for their blocks.",
-    stats:[["1.8 lakh","Ayushman Arogya Mandirs operational (Oct 2025)","in_aam"],["631","critical care blocks approved (Nov 2026)","in_abhim"],["₹64,180 cr","PM-ABHIM outlay","in_abhim"]],
+    stats:[["1.8 lakh", "Ayushman Arogya Mandirs operational (Oct 2025)", "in_aam"], ["631", "critical care blocks approved (Nov 2026)", "in_abhim"], ["₹64,180 cr", "PM-ABHIM outlay", "in_abhim"]],
     subs:[
       {id:"lin-pub-aam", label:"Ayushman Arogya Mandirs", st:"now", d:"1,80,906 primary care centres operational by October 2025.", p:"Small, repeatable buildings close to home.", s:["in_aam"]},
       {id:"lin-pub-ccb", label:"Critical care blocks", st:"now", d:"631 approved under PM-ABHIM.", p:"Surge-ready ICU capacity at district level.", s:["in_abhim"]},
@@ -3972,16 +4120,18 @@ const LIN = {
     ]
   },
   {
-    id:"lin-dig", label:"Digital at National Scale", lead:"Health IDs and linked records for most of the country.",
+    id:"lin-dig",
+    label:"Digital at National Scale",
+    lead:"Health IDs and linked records for most of the country.",
     what:"The Ayushman Bharat Digital Mission gives people a health ID (ABHA) and links their records across providers with consent, alongside registries of facilities and professionals.",
     why:"Records were scattered across paper and private systems; a shared digital backbone makes care continuous across a huge, mixed system.",
     solves:"Patients carry their history between providers, and planners get real data on demand and capacity.",
     planning:"Hospitals plug into national digital rails, so digital readiness becomes part of the brief.",
-    examples:[["Over 93 crore ABHA accounts, with over 104 crore health records linked (July 2026).","in_abdm"],["41.14 crore teleconsultations had been held at Ayushman Arogya Mandirs by October 2025.","in_aam"]],
+    examples:[["Over 93 crore ABHA accounts, with over 104 crore health records linked (July 2026).", "in_abdm"], ["41.14 crore teleconsultations had been held at Ayushman Arogya Mandirs by October 2025.", "in_aam"]],
     arch:"Plan teleconsultation rooms, digital front doors and data-ready spaces from the start.",
     bim:"Facility and room data that matches national registries makes the building itself part of the data system.",
     next:"Expect national data to inform where new capacity goes, and digital twins of public facilities to follow.",
-    stats:[["93 crore","ABHA health IDs (Jul 2026)","in_abdm"],["104 crore","health records linked","in_abdm"],["41 crore","teleconsultations at primary care centres (Oct 2025)","in_aam"]],
+    stats:[["93 crore", "ABHA health IDs (Jul 2026)", "in_abdm"], ["104 crore", "health records linked", "in_abdm"], ["41 crore", "teleconsultations at primary care centres (Oct 2025)", "in_aam"]],
     subs:[
       {id:"lin-dig-abha", label:"ABHA health IDs", st:"now", d:"Over 93 crore accounts and 104 crore linked records.", p:"Patient data that follows the patient.", s:["in_abdm"]},
       {id:"lin-dig-tele", label:"Teleconsultation", st:"now", d:"41.14 crore teleconsultations at primary care centres.", p:"Consult rooms designed for video, not only for exams.", s:["in_aam"]},
@@ -3993,21 +4143,21 @@ const LIN = {
 
 Object.assign(IG, {
   "lin": [
-    {type:"bars", title:"Hospital beds per 1,000 people", items:[["All hospitals (2020)",1.4,"1.4"],["Government hospitals",0.6,"0.6"],["Policy target (NHP 2017)",2,"2.0"]], src:["in_beds"]}
+    {type:"bars", title:"Hospital beds per 1,000 people", items:[["All hospitals (2020)", 1.4, "1.4"], ["Government hospitals", 0.6, "0.6"], ["Policy target (NHP 2017)", 2, "2.0"]], src:["in_beds"]}
   ],
   "lin-dem": [
-    {type:"bars", title:"Hospital beds per 1,000 people", items:[["All hospitals (2020)",1.4,"1.4"],["Government hospitals",0.6,"0.6"],["Policy target (NHP 2017)",2,"2.0"]], src:["in_beds"]},
+    {type:"bars", title:"Hospital beds per 1,000 people", items:[["All hospitals (2020)", 1.4, "1.4"], ["Government hospitals", 0.6, "0.6"], ["Policy target (NHP 2017)", 2, "2.0"]], src:["in_beds"]},
     {type:"ring", title:"Deaths from noncommunicable diseases", value:63, label:"63%", src:["in_ncd"]}
   ],
   "lin-fin": [
     {type:"ring", title:"Health spending paid out of pocket, 2021-22", value:39.4, label:"39.4%", src:["in_nha21"]}
   ],
   "lin-pub": [
-    {type:"steps", title:"The public network, from home to district", items:["Ayushman Arogya Mandir","Block public health unit","District lab and critical care block","District and medical college hospitals"]},
-    {type:"bars", title:"PM-ABHIM units approved (Nov 2026)", items:[["Block public health units",2151,"2,151"],["Integrated public health labs",744,"744"],["Critical care blocks",631,"631"]], src:["in_abhim"]}
+    {type:"steps", title:"The public network, from home to district", items:["Ayushman Arogya Mandir", "Block public health unit", "District lab and critical care block", "District and medical college hospitals"]},
+    {type:"bars", title:"PM-ABHIM units approved (Nov 2026)", items:[["Block public health units", 2151, "2,151"], ["Integrated public health labs", 744, "744"], ["Critical care blocks", 631, "631"]], src:["in_abhim"]}
   ],
   "lin-dig": [
-    {type:"bars", title:"Ayushman Bharat Digital Mission (crore)", items:[["Health records linked",104,"104"],["ABHA health IDs",93,"93"],["Teleconsultations at AAMs",41,"41"]], src:["in_abdm","in_aam"]}
+    {type:"bars", title:"Ayushman Bharat Digital Mission (crore)", items:[["Health records linked", 104, "104"], ["ABHA health IDs", 93, "93"], ["Teleconsultations at AAMs", 41, "41"]], src:["in_abdm", "in_aam"]}
   ]
 });
 
@@ -4026,13 +4176,7 @@ const wrap = (s, n) => { const w = s.split(" "), out = []; let cur = ""; for (co
 const ease = t => 1 - (1 - t) ** 4;
 
 /* ---------- graph ---------- */
-// reorder L1 so the challenges branch faces Part 1's challenges branch across the gap
-{ const ch = L1.branches.find(b => b.id === "l1-ch"), med = L1.branches.find(b => b.id === "l1-med"); L1.branches = L1.branches.filter(b => b !== ch && b !== med); L1.branches.splice(4, 0, ch, med); }
-{ const c = L0.branches.find(b => b.id === "l0-chal"); L0.branches = L0.branches.filter(b => b !== c); L0.branches.splice(2, 0, c); }
-L1.title = "What’s Changing in Healthcare"; L1.kicker = "Part 2 · What’s changing";
-L1.branches.find(b => b.id === "l1-ch").label = "Challenges We Face";
-L1.branches.find(b => b.id === "l1-ch").kicker = L0.branches.find(b => b.id === "l0-chal").kicker = "Part 3 · The challenges we face";
-L2.kicker = "Part 4 · The future of the hospital"; L3.kicker = "Part 4 · The future of design and delivery";
+// branch order, titles and kickers come straight from the data files (edited through the deck)
 const HAS_IN = typeof LIN !== "undefined"; // optional India context section (src/data-india.js)
 const LEVELS = [...(HAS_IN ? [LIN] : []), L0, L1, L2, L3];
 if (HAS_IN) { const r = document.getElementById("introRoute"); if (r) r.textContent = "A quick look at healthcare in India, then how we plan hospitals today, what is changing and the challenges we face, then the future: the hospital, its design and delivery, and Hospital 2035. Click any node."; }
@@ -4112,7 +4256,7 @@ Object.values(N).forEach(n => {
     el("circle", {class: "halo", cx: n.x, cy: n.y, r: 230}, g);
     el("circle", {class: "ring", cx: n.x, cy: n.y, r: 118}, g);
     const k = el("text", {class: "k", x: n.x, y: n.y - 50}, g); k.textContent = LVNAME[n.id];
-    const lines = {lin: ["Healthcare", "in India"], l0: ["Hospital Planning", "Today"], l1: ["What’s Changing", "in Healthcare"], l2: ["Reimagining", "the Hospital"], l3: ["The Future of", "Design & BIM"]}[n.id];
+    const lines = n.data.map || wrap(n.data.title, 18);
     textLines(g, lines, n.x, n.y - 8, 35, "t").style.transformOrigin = `${n.x}px ${n.y}px`;
     k.style.transformOrigin = `${n.x}px ${n.y}px`;
   } else if (n.type === "branch") {
@@ -4530,7 +4674,7 @@ const art = `
 vs.innerHTML = art;
 const hsL = vs.querySelector("#hsL");
 const pos = [[480,108],[455,232],[105,388],[610,168],[445,505],[915,180],[455,300],[915,330],[690,318],[915,460]];
-VISION.forEach((v, i) => { v.x = pos[i][0]; v.y = pos[i][1]; });
+VISION.forEach((v, i) => { const q = pos[i] || [80 + (i - pos.length) * 70, 580]; v.x = q[0]; v.y = q[1]; });
 VISION.forEach((v, i) => {
   const g = document.createElementNS(NS, "g"); g.setAttribute("class", "hs eco"); g.setAttribute("tabindex", 0); g.setAttribute("role", "button"); g.setAttribute("aria-label", v.k); g.dataset.i = i;
   el("circle", {class: "hr", cx: v.x, cy: v.y, r: 12}, g); el("circle", {class: "h", cx: v.x, cy: v.y, r: 8}, g);
@@ -4582,21 +4726,10 @@ $("#visionBtn").onclick = () => { if (S.tour >= 0) endTour(); showVision(); };
 const P0 = "Context · Healthcare in India", P1 = "Part 1 · How we plan today", P2 = "Part 2 · What’s changing", P3 = "Part 3 · The challenges we face", P4 = "Part 4 · The future";
 const nodeStep = (id, part) => ({k: "node", id, part, t: N[id].label === N[id].data.title ? N[id].data.title : N[id].label, s: N[id].type === "hub" ? N[id].data.intro : N[id].data.lead || N[id].data.d});
 const chainStep = (id, part) => { const c = CHAINS.find(x => x.id === id); return {k: "chain", id, part, t: "Connecting the dots: " + c.title, s: c.steps.map(x => x[1]).slice(0, 4).join(" → ") + " → …"}; };
-const TOUR = [
-  {k: "home", part: "Introduction", t: "What will the hospital of the future look like?", s: HAS_IN ? "A quick look at India, then how we plan today, what is changing, the challenges we face, and finally the future." : "First how we plan today, then what is changing, the challenges we face, and finally the future."},
-  ...(HAS_IN ? [nodeStep("lin", P0), ...LIN.branches.map(b => nodeStep(b.id, P0))] : []),
-  nodeStep("l0", P1), ...["l0-proc", "l0-std", "l0-model", "l0-tools", "l0-deliv"].map(id => nodeStep(id, P1)),
-  nodeStep("l1", P2), ...["l1-demo", "l1-tech", "l1-del", "l1-med", "l1-eco"].map(id => nodeStep(id, P2)), chainStep("ch-home", P2),
-  nodeStep("l0-chal", P3), nodeStep("l1-ch", P3), chainStep("ch-resil", P3),
-  {k: "future", part: P4, t: "Now we switch to the future", s: "How the hospital itself is being reimagined, and how we will design, build and operate it."},
-  nodeStep("l2", P4), ...L2.branches.map(b => nodeStep(b.id, P4)), chainStep("ch-robot", P4),
-  nodeStep("l3", P4), ...L3.branches.flatMap(b => [nodeStep(b.id, P4), ...b.subs.filter(s => s.case).flatMap(s => [nodeStep(s.id, P4), {k: "journey", part: P4, t: "Case study", s: "A full model of every trade. Next: systems and assets linked."}, {k: "plans", part: P4, t: "How the case study is planned", s: "One repeatable floor plate, ICU beside telemetry, and shell floors for growth."}, {k: "equip", part: P4, t: "the case study: equipment coordination", s: "Patient rooms, headwalls, imaging and nourishment rooms, equipment placed and tagged."}, {k: "cuts", part: P4, t: "From cut sheet to model", s: "Every cut sheet checked against the equipment schedule, then placed and serviced in the model."}])]), chainStep("ch-ai", P4), chainStep("ch-carbon", P4),
-  {k: "vision", part: "Hospital 2035", t: "From a static building…", s: "Designed for a fixed brief; data trapped in drawings.", v: "then"},
-  {k: "vision", part: "Hospital 2035", t: "…to an intelligent healthcare ecosystem", s: "Hospital, home, community and digital twin share one data thread.", v: "now"},
-  {k: "vision", part: "Hospital 2035", t: "How the hospital evolves", s: "Building → connected building → intelligent ecosystem.", v: "evo"},
-  {k: "vision", part: "Hospital 2035", t: "Three questions for our profession", s: "Today’s requirements or tomorrow’s models? Drawings or data environments? How do we prepare?", v: "qs"},
-  {k: "vision", part: "Hospital 2035", t: "The central idea", s: "It is not how we design buildings, but how intelligently we connect healthcare, people, space, technology and data.", v: "close"}
-];
+// the presenting order lives in data-flow.js (FLOW); steps for nodes not on the map are skipped
+const flowStep = f => f.k === "node" ? nodeStep(f.id, f.part) : f.k === "chain" ? chainStep(f.id, f.part)
+  : f.k === "vision" ? {k: "vision", part: f.part, t: f.t, s: f.s, v: f.v} : {k: f.k, part: f.part, t: f.t, v: f.v, s: f.k === "home" && !HAS_IN && f.s0 ? f.s0 : f.s};
+const TOUR = FLOW.filter(f => f.k === "node" ? !!N[f.id] : f.k === "chain" ? CHAINS.some(c => c.id === f.id) : true).map(flowStep);
 const cap = $("#caption");
 let tourPrev = -1;
 function tourGo(i) {
@@ -4604,7 +4737,7 @@ function tourGo(i) {
   const newPart = i > tourPrev && tourPrev >= 0 && TOUR[tourPrev].part !== st.part;
   if (newPart && (st.part.includes(" · ") || /2035/.test(st.part))) { const [k, t] = st.part.includes(" · ") ? st.part.split(" · ") : ["The convergence", st.part]; fxInterlude(k, t, /Part 4|2035/.test(st.part)); }
   else { $("#interlude").hidden = true; }
-  tourPrev = i; S.tour = i;
+  const back = i < tourPrev, same = i === tourPrev; tourPrev = i; S.tour = i;
   $("#cstep").textContent = `${st.part} · ${i + 1} of ${TOUR.length}`; $("#ctitle").textContent = st.t; $("#csub").textContent = st.s;
   $("#prev").disabled = i === 0; $("#next").setAttribute("aria-label", i === TOUR.length - 1 ? "Finish" : "Next step");
   if (st.k !== "vision") closeVision();
@@ -4612,6 +4745,7 @@ function tourGo(i) {
   if (st.k === "plans") { cap.hidden = false; showPlans(); } else hidePlans();
   if (st.k === "equip") { cap.hidden = false; showPlans("equip"); } else hidePlans("equip");
   if (st.k === "cuts") { cap.hidden = false; showPlans("cuts"); } else hidePlans("cuts");
+  if (st.k === "room" && typeof roomShow === "function") { cap.hidden = false; showPlans("room"); roomShow(st.v, same ? "keep" : back ? "last" : 0); } else { hidePlans("room"); if (typeof roomStop === "function") roomStop(); }
   if (st.k === "home") { cap.hidden = false; home(); }
   if (st.k === "node") { cap.hidden = false; go(st.id); }
   if (st.k === "chain") { cap.hidden = false; showChain(st.id); }
@@ -4619,12 +4753,13 @@ function tourGo(i) {
   if (st.k === "vision") { if (S.chain) { S.chain = null; draw(); } showVision(st.v); }
   renderNotes(); sendSlide();
 }
+function tourBack() { if (typeof roomBack === "function" && roomBack()) return; tourGo(S.tour - 1); }
 function startTour() { hideIntro(); document.body.classList.add("touring"); cap.hidden = false; t0 = Date.now(); $("#notesBtn").hidden = true; tourGo(0);
   // notes window first: opening a window would knock the page out of full screen
   const popped = openNotes();
   if (popped) { const r = document.documentElement, f = r.requestFullscreen || r.webkitRequestFullscreen; let ok = false; try { const pr = f && f.call(r); ok = !!pr; if (pr && pr.catch) pr.catch(() => toast("Speaker notes opened in a separate window. Move it to your own screen, then click Full screen or press Shift+F.")); } catch (e) {} if (!ok) toast("Speaker notes opened in a separate window. Move it to your own screen, then click Full screen or press Shift+F."); }
   else enterFs(); }
-function endTour() { S.tour = -1; tourPrev = -1; hideJourney(); hidePlans(); hidePlans("equip"); hidePlans("cuts"); cap.hidden = true; document.body.classList.remove("touring"); $("#dock").hidden = true; exitFs(); renderNotes(); }
+function endTour() { S.tour = -1; tourPrev = -1; hideJourney(); hidePlans(); hidePlans("equip"); hidePlans("cuts"); hidePlans("room"); if (typeof roomStop === "function") roomStop(); cap.hidden = true; document.body.classList.remove("touring"); $("#dock").hidden = true; exitFs(); renderNotes(); }
 
 /* ---------- full screen ---------- */
 const toast = msg => { const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.h); toast.h = setTimeout(() => t.hidden = true, 5200); };
@@ -4641,7 +4776,7 @@ $("#fsBtn").onclick = () => fsEl() ? exitFs() : enterFs();
 
 /* ---------- speaker notes (separate window, with in-page fallback) ---------- */
 let nw = null, t0 = Date.now();
-const noteKey = st => st.k === "journey" ? "journey" : st.k === "plans" ? "plans" : st.k === "equip" ? "equip" : st.k === "cuts" ? "cuts" : st.k === "home" ? "home" : st.k === "future" ? "future" : st.k === "vision" ? "v-" + st.v : st.id;
+const noteKey = st => st.k === "room" ? "room-" + st.v : st.k === "journey" ? "journey" : st.k === "plans" ? "plans" : st.k === "equip" ? "equip" : st.k === "cuts" ? "cuts" : st.k === "home" ? "home" : st.k === "future" ? "future" : st.k === "vision" ? "v-" + st.v : st.id;
 const notesHTML = `<!DOCTYPE html><html><head><meta charset="utf-8"><title>Speaker notes · The future of hospital planning</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
 body{margin:0;background:#080c22;color:#f6f1ea;font:18px/1.55 Inter,-apple-system,"Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;height:100vh}
 header{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid rgba(255,255,255,.1)}
@@ -4662,9 +4797,9 @@ function openNotes() {
   nw.document.open(); nw.document.write(notesHTML); nw.document.close();
   const d = nw.document;
   d.getElementById("n").onclick = () => $("#next").click();
-  d.getElementById("p").onclick = () => tourGo(S.tour - 1);
+  d.getElementById("p").onclick = () => tourBack();
   d.getElementById("rs").onclick = () => { t0 = Date.now(); tick(); };
-  d.addEventListener("keydown", e => { if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); $("#next").click(); } if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); tourGo(S.tour - 1); } });
+  d.addEventListener("keydown", e => { if (["ArrowRight", "PageDown", " "].includes(e.key)) { e.preventDefault(); $("#next").click(); } if (["ArrowLeft", "PageUp"].includes(e.key)) { e.preventDefault(); tourBack(); } });
   $("#dock").hidden = true;
   renderNotes();
   return true;
@@ -4701,8 +4836,8 @@ $("#dockX").onclick = () => $("#dock").hidden = true;
 addEventListener("beforeunload", () => { if (nw && !nw.closed) nw.close(); });
 $("#presentBtn").onclick = () => S.tour >= 0 ? endTour() : startTour();
 $("#startTour").onclick = startTour;
-$("#prev").onclick = () => tourGo(S.tour - 1);
-$("#next").onclick = () => S.tour === TOUR.length - 1 ? (endTour(), closeVision(), home()) : tourGo(S.tour + 1);
+$("#prev").onclick = () => tourBack();
+$("#next").onclick = () => typeof roomFwd === "function" && roomFwd() ? 0 : S.tour === TOUR.length - 1 ? (endTour(), closeVision(), home()) : tourGo(S.tour + 1);
 $("#exitTour").onclick = endTour;
 // caption also floats over the vision overlay during the tour
 new MutationObserver(() => { cap.style.zIndex = !$("#vision").hidden && S.tour >= 0 ? 40 : 16; }).observe($("#vision"), {attributes: true});
@@ -4712,7 +4847,7 @@ addEventListener("keydown", e => {
   if (e.target.matches("input")) return;
   const k = e.key;
   if (S.tour >= 0 && (k === "ArrowRight" || k === "PageDown" || (k === " " && !e.target.closest("button,.n,.hs")))) { e.preventDefault(); $("#next").click(); return; }
-  if (S.tour >= 0 && (k === "ArrowLeft" || k === "PageUp")) { e.preventDefault(); tourGo(S.tour - 1); return; }
+  if (S.tour >= 0 && (k === "ArrowLeft" || k === "PageUp")) { e.preventDefault(); tourBack(); return; }
   if (S.tour >= 0 && (k === "n" || k === "N")) { openNotes(); return; }
   if (k === "F" && e.shiftKey) { fsEl() ? exitFs() : enterFs(); return; }
   if (k === "Escape") { if (!$("#vision").hidden) { closeVision(); return; } if (S.tour >= 0) { endTour(); return; } if (!panel.hidden) { closePanel(); S.sel = null; S.chain = null; draw(); return; } home(); return; }
@@ -4916,7 +5051,7 @@ const cardFor = st => {
   const head = (k, t, s) => `<p class="pk">${esc(k)}</p><h2>${esc(t)}</h2>${s ? `<p class="lead">${esc(s)}</p>` : ""}`;
   if (st.k === "node") { const n = N[st.id]; return n.type === "hub" ? hubHTML(n.data) : n.type === "branch" ? branchHTML(n.data) : subHTML(n.data); }
   if (st.k === "chain") return chainHTML(CHAINS.find(c => c.id === st.id));
-  if (st.k === "plans" || st.k === "equip" || st.k === "cuts") { const j = $("#" + st.k); if (!j) return head(st.part, st.t); const c = j.cloneNode(true); c.querySelectorAll(".x").forEach(x => x.remove()); return `<section class="journey plans phj">${c.innerHTML}</section>`; }
+  if (st.k === "plans" || st.k === "equip" || st.k === "cuts" || st.k === "room") { const j = $("#" + st.k); if (!j) return head(st.part, st.t); const c = j.cloneNode(true); c.querySelectorAll(".x").forEach(x => x.remove()); return `<section class="journey plans phj">${c.innerHTML}</section>`; }
   if (st.k === "journey") { const j = $("#journey").cloneNode(true); j.querySelectorAll(".x").forEach(x => x.remove()); j.querySelectorAll("[data-n]").forEach(b => b.removeAttribute("data-n")); return `<section class="journey phj">${j.innerHTML}</section>`; }
   if (st.k === "vision") {
     if (st.v === "evo") return head(st.part, st.t) + `<div class="evo">${$("#evo").innerHTML}</div>`;
@@ -5020,6 +5155,7 @@ if (RELAY && window.crypto && crypto.subtle && !LOCAL_ONLY()) {
     }).catch(() => {});
   }
 }
+
 
 /* ---------- start ---------- */
 applyCam(); draw();
