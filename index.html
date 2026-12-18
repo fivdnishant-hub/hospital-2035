@@ -681,6 +681,21 @@ html{background:#060918}
 .room.go .rgrid{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
 @media (max-height:860px) and (min-width:761px){.room .rgrid{margin-top:10px;height:clamp(250px,calc(100vh - 425px),560px)}.journey .rsteps b{font-size:15px}.rsteps span{font-size:13px}}
 @media (max-width:760px){.room .rgrid{grid-template-columns:1fr;height:auto}.rview{height:260px}}
+/* digital readiness tower: seven compact steps, each with a readiness meter */
+.room.tw .rplan{width:clamp(150px,27%,250px);top:auto;bottom:12px}
+.room.tw ol.rsteps{gap:3px}
+.room.tw .rsteps li{padding:6px 10px;align-items:center}
+.room.tw .rsteps li.on{align-items:flex-start}
+.room.tw .rsteps li i{width:22px;height:22px;font-size:11px}
+.room.tw .rsteps b{font-size:15px}
+.room.tw .rsteps li:not(.done):not(.on){opacity:.48}
+.rsteps u.rd{margin-left:auto;flex:none;display:flex;align-items:center;gap:4px;text-decoration:none;padding-top:1px}
+.rsteps li.on u.rd{padding-top:4px}
+.rsteps u.rd s{width:8px;height:8px;border-radius:50%;background:rgba(246,241,234,.16);text-decoration:none}
+.rsteps u.r3 s.f{background:#7fd8e6}.rsteps u.r2 s.f{background:#b8a9ff}.rsteps u.r1 s.f{background:#f3c896}
+.rsteps u.rd small{font-size:11px;color:var(--mute);min-width:42px;margin-left:4px}
+@media (max-height:860px) and (min-width:761px){.room.tw .rstats{display:none}.room.tw .rsteps li{padding:4px 10px}.room.tw .rsteps b{font-size:14px}}
+@media (max-height:760px) and (min-width:761px){.room.tw .rsteps li{padding:3px 10px}.room.tw ol.rsteps{gap:1px}.room.tw .rsteps p{margin-top:5px}.room.tw .rsteps span{margin-top:1px}}
 
 </style>
 </head>
@@ -4029,6 +4044,7 @@ const FLOW = [
   {k:"room", v:"pr", part:"Part 4 · The future", t:"the case study: the patient room", s:"One room layout, mirrored in pairs, ready for higher acuity."},
   {k:"room", v:"icu", part:"Part 4 · The future", t:"the case study: the ICU room", s:"Bed on the side wall, services on both sides, a nurse alcove for every two rooms."},
   {k:"room", v:"aii", part:"Part 4 · The future", t:"the case study: the isolation room", s:"Corridor, anteroom, room: air that flows one way."},
+  {k:"room", v:"twin", part:"Part 4 · The future", t:"the case study: digital readiness", s:"Seven twin layers, campus to component. Building and room are strong today."},
   {k:"node", id:"l3-ai", part:"Part 4 · The future"},
   {k:"node", id:"l3-data", part:"Part 4 · The future"},
   {k:"node", id:"l3-con", part:"Part 4 · The future"},
